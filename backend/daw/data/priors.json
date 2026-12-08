@@ -1,0 +1,29 @@
+{
+  "dataset": "MUSDB18-7",
+  "songs": 144,
+  "date": "2026-12-07",
+  "definition": "LUFS(stem) - LUFS(mix - stem), integrated loudness",
+  "roles": {
+    "lead_vocal": {
+      "median": -2.2,
+      "p25": -4.4,
+      "p75": -0.83,
+      "n": 144,
+      "source": "measured"
+    },
+    "drums": {
+      "median": -6.54,
+      "p25": -9.12,
+      "p75": -4.66,
+      "n": 144,
+      "source": "measured"
+    },
+    "bass": {
+      "median": -8.45,
+      "p25": -10.61,
+      "p75": -4.93,
+      "n": 144,
+      "source": "measured"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+numpy
+scipy
+soundfile
+pyloudnorm
+pedalboard
+google-genai
+musdb
+pytest
+httpx
+av

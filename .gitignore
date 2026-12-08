@@ -1,0 +1,25 @@
+# Secrets: copy .env.example to .env and fill it in
+.env
+.env.*
+!.env.example
+
+# User projects (imported audio, renders, caches). Location set by DAW_PROJECTS_DIR
+/projects/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+._*
+.vscode/
+.idea/
