@@ -1,6 +1,8 @@
 import { createContext, useContext, useSyncExternalStore } from "react";
-import type { Analysis, Audition, ChangeSet, Health, Op, Project, Step } from "./api";
+import type { Analysis, Audition, ChangeSet, Clip, Health, Op, Project, Step } from "./api";
 import { engine } from "./audio/engine";
+import type { ClickMode } from "./audio/metronome";
+import type { InputSpec } from "./audio/recorder";
 
 export type Run = <T>(label: string, fn: () => Promise<T>, pick: (r: T) => Project | null) => Promise<T | null>;
 
@@ -10,7 +12,16 @@ export type Activity = {
   steps: Step[]; running: boolean; failed: boolean; startedAt: number; endedAt?: number;
 };
 /** Background analysis after an import: the tracks already play while this runs. */
-export type Importing = { runId: string; pid: string; files: number; steps: Step[]; done: boolean; failed: boolean };
+export type Importing = { runId: string; pid: string; files: number; steps: Step[]; done: boolean; failed: boolean; label?: string };
+
+/** Recording preferences (kept in this browser). */
+export type RecSettings = { deviceId: string; monitor: boolean; latencyMs: number; click: ClickMode; countIn: number };
+/** A recording in progress: where it started, which tracks (or a new one) and inputs it feeds. */
+export type RecState = {
+  status: "idle" | "starting" | "recording" | "saving";
+  startPos: number; songStart: number; cycle: [number, number] | null;
+  targets: { target: string; tid: string | null; spec: InputSpec }[];
+};
 
 /** Like Run, but for agent work: fn gets a run id to pass to the API, and progress streams into `activity`. */
 export type Agent = <T>(kind: Activity["kind"], title: string, fn: (runId: string) => Promise<T>,
@@ -35,6 +46,21 @@ export type Studio = {
   audition: Audition | null;
   checkedOps: Op[];
   upload: (files: FileList | File[]) => void;
+  /** clip editing: one undoable step over one or more tracks */
+  editClips: (edits: { track: string; clips: Clip[] }[], label?: string) => Promise<Project | null>;
+  selClips: Set<string>;
+  setSelClips: (ids: Set<string>) => void;
+  /** recording */
+  armed: string[];
+  toggleArm: (tid: string) => void;
+  inputOf: (tid: string) => InputSpec;
+  setInput: (tid: string, spec: InputSpec) => void;
+  rec: RecState;
+  record: () => void;
+  stopRecord: (keep: boolean) => void;
+  recSettings: RecSettings;
+  setRecSettings: (p: Partial<RecSettings>) => void;
+  setError: (msg: string | null) => void;
 };
 
 export const StudioCtx = createContext<Studio | null>(null);

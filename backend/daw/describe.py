@@ -2,13 +2,17 @@
 from .mix.rules import fmt_hz
 
 NAMES = {"gain_db": "Fader", "pan": "Pan", "reverb_send": "Reverb send", "hpf": "High-pass",
-         "compressor": "Compressor", "deesser": "De-esser"}
+         "compressor": "Compressor", "deesser": "De-esser", "clips": "Clips", "track": "Track"}
 
 
 def value(path: str, v) -> str:
     if v is None:
         return "—"
     group = path.split(".")[0]
+    if group == "clips":
+        return f"{len(v)} clip{'' if len(v) == 1 else 's'}"
+    if group == "track":
+        return v["track"]["name"]
     if group == "gain_db":
         return f"{v:+.1f} dB"
     if group == "pan":

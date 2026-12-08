@@ -5,7 +5,7 @@ import asyncio
 import copy
 import json
 
-from fastapi import FastAPI, File, HTTPException, Request, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
@@ -47,7 +47,7 @@ def _cs_view(project: dict, cs: dict) -> dict:
 
 
 def view(project: dict) -> dict:
-    v = {k: project[k] for k in ("id", "name", "intent", "locks", "history", "redo", "version")}
+    v = {k: project[k] for k in ("id", "name", "intent", "locks", "history", "redo", "version", "tempo")}
     v["tracks"] = [dict(t, stem_key=engine.chain_key(t)) for t in project["tracks"]]
     v["chat"] = project["memory"]["chat"][-40:]
     v["rejected"] = project["memory"]["rejected"]
@@ -126,13 +126,8 @@ async def upload_tracks(pid: str, files: list[UploadFile] = File(...), run: str 
     def add(p):
         new_ids = []
         for filename, data in blobs:
-            try:
-                h, n = io.store_asset(state.project_dir(pid), filename, data)
-            except Exception as exc:
-                raise HTTPException(400, f"could not read {filename}: {exc}")
-            sug = roles.suggest_role(filename)
-            name = filename.rsplit(".", 1)[0]
-            t = state.new_track(name, filename, h, n, sug["role"], "filename" if sug["confident"] else "default", False)
+            h, n = _store(pid, filename, data)
+            t = _new_track(filename.rsplit(".", 1)[0], filename, h, n)
             p["tracks"].append(t)
             new_ids.append(t["id"])
         return {"added": new_ids}
@@ -142,15 +137,156 @@ async def upload_tracks(pid: str, files: list[UploadFile] = File(...), run: str 
     return {"project": view(p), **result, "analyzing": True, "changeset": None}
 
 
+def _store(pid: str, filename: str, data: bytes) -> tuple[str, int]:
+    try:
+        return io.store_asset(state.project_dir(pid), filename, data)
+    except Exception as exc:
+        raise HTTPException(400, f"could not read {filename}: {exc}")
+
+
+def _new_track(name: str, filename: str, h: str, n: int) -> dict:
+    """A track for new audio, its role guessed from the name (to be confirmed by the user)."""
+    sug = roles.suggest_role(filename)
+    return state.new_track(name, filename, h, n, sug["role"], "filename" if sug["confident"] else "default", False)
+
+
+def _take_clips(h: str, n: int, start_s: float, cycle: tuple[float, float] | None, lane0: int,
+                min_s: float) -> list[dict]:
+    """Clips for one recorded file. `start_s` is the song position of its first sample (negative
+    when recording began in a count-in). Linear: one clip. Cycle (L, R): the file runs on through
+    each loop, so it becomes one clip per pass, all starting at L, newest on top, each on its own
+    lane (Cubase's cycle takes); a last pass shorter than `min_s` is dropped."""
+    sr = config.SR
+    start = round(start_s * sr)
+    if cycle is None:
+        offset = max(0, -start)
+        return [state.make_clip(h, n, start=max(0, start), offset=offset, lane=lane0)] if offset < n else []
+    lo, hi = round(cycle[0] * sr), round(cycle[1] * sr)
+    out, file_pos, song_pos, k = [], 0, start, 0
+    while file_pos < n:
+        end = hi if song_pos < hi else song_pos  # first pass may start before L (pre-roll)
+        length = min(end - song_pos, n - file_pos)
+        a, off = song_pos, file_pos
+        if a < 0:  # count-in: keep only what falls on the timeline
+            off, length, a = off - a, length + a, 0
+        if length > 0 and (length >= min_s * sr or not out):
+            out.append(state.make_clip(h, n, start=a, offset=off, length=length, lane=lane0 + k))
+            k += 1
+        file_pos += end - song_pos
+        song_pos = lo
+        if hi - lo <= 0:
+            break
+    return out
+
+
+@app.post("/api/projects/{pid}/record")
+async def record(pid: str, files: list[UploadFile] = File(...), targets: list[str] = Form(...),
+                 start_s: float = Form(...), cycle_start_s: float | None = Form(None),
+                 cycle_end_s: float | None = Form(None), run: str | None = None):
+    """Recorded takes, one file per armed input. Each target is a track id (the take is laid on
+    top of that track's clips; nothing is overwritten) or "new:<name>" (a new track). The whole
+    recording is one undoable step. Analysis continues in the background like an import."""
+    if len(files) != len(targets):
+        raise HTTPException(400, "one target per file")
+    cycle = None
+    if cycle_start_s is not None and cycle_end_s is not None:
+        if cycle_end_s - cycle_start_s < 0.1 or cycle_start_s < 0:
+            raise HTTPException(400, "the cycle range is too short")
+        cycle = (cycle_start_s, cycle_end_s)
+    blobs = [(f.filename or "take.wav", await f.read()) for f in files]
+
+    def rec(p):
+        ops, tids = [], []
+        bpm = p.get("tempo", {}).get("bpm", 120)
+        for (filename, data), target in zip(blobs, targets):
+            h, n = _store(pid, filename, data)
+            if target.startswith("new:"):
+                name = target[4:].strip() or f"Audio {len(p['tracks']) + 1}"
+                clips = _take_clips(h, n, start_s, cycle, 0, 60.0 / bpm)
+                if not clips:
+                    continue
+                t = _new_track(name, name + ".wav", h, n)
+                t["clips"] = clips
+                state.sync_length(t)
+                ops.append(state.track_op(p, track=t, index=len(p["tracks"]) + sum(op["path"] == "track" for op in ops)))
+                tids.append(t["id"])
+            else:
+                try:
+                    t = state.track_by_id(p, target)
+                except KeyError:
+                    raise HTTPException(404, f"track {target} not found")
+                lane0 = max((c["lane"] for c in t["clips"]), default=-1) + 1
+                clips = _take_clips(h, n, start_s, cycle, lane0, 60.0 / bpm)
+                if not clips:
+                    continue
+                ops.append({"track": t["id"], "path": "clips", "from": copy.deepcopy(t["clips"]),
+                            "to": t["clips"] + clips})
+                tids.append(t["id"])
+        if not ops:
+            raise HTTPException(400, "nothing was recorded after the start position")
+        names = ", ".join(op["to"]["track"]["name"] if op["path"] == "track" else state.track_by_id(p, op["track"])["name"]
+                          for op in ops)
+        state.apply_user_ops(p, ops, f"Recorded {names}"[:90], trigger="record")
+        return {"tracks": tids, "new": [op["track"] for op in ops if op["path"] == "track"]}
+
+    p, result = await run_in_threadpool(_mutate, pid, rec)
+    events.analyze_in_background(pid, result["tracks"], run, propose_for=result.pop("new"))
+    return {"project": view(p), **result, "analyzing": True}
+
+
+class NewTrack(BaseModel):
+    name: str = ""
+
+
+@app.post("/api/projects/{pid}/tracks/empty")
+def empty_track(pid: str, body: NewTrack):
+    """An audio track with no clips yet, to arm and record into (undoable)."""
+    def add(p):
+        name = body.name.strip() or f"Audio {len(p['tracks']) + 1}"
+        sug = roles.suggest_role(name)
+        t = state.new_track(name, name + ".wav", "0" * 16, 1, sug["role"], "filename" if sug["confident"] else "default", False)
+        t["clips"] = []
+        state.sync_length(t)
+        state.apply_user_ops(p, [state.track_op(p, track=t)], f"New track {name}")
+        return t["id"]
+    p, tid = _mutate(pid, add)
+    return {"project": view(p), "track": tid}
+
+
+@app.get("/api/projects/{pid}/assets/{asset}/peaks")
+def asset_peaks(pid: str, asset: str):
+    """Waveform overview of one recording: int8 pairs (min, max) per 256 samples, mono.
+    Clips draw from these, so a take shows its own audio even where another clip covers it."""
+    import numpy as np
+    from fastapi import Response
+    if not state._ASSET_RE.fullmatch(asset) or not io.asset_exists(state.project_dir(pid), asset):
+        raise HTTPException(404, "recording not found")
+    a = io.load_asset(state.project_dir(pid), asset).mean(axis=1)
+    b = 256
+    n = -(-len(a) // b)
+    pad = np.zeros(n * b, dtype=np.float32)
+    pad[:len(a)] = a
+    blocks = pad.reshape(n, b)
+    out = np.empty((n, 2), dtype=np.int8)
+    out[:, 0] = np.clip(np.round(blocks.min(axis=1) * 127), -127, 127)
+    out[:, 1] = np.clip(np.round(blocks.max(axis=1) * 127), -127, 127)
+    return Response(out.tobytes(), media_type="application/octet-stream",
+                    headers={"Cache-Control": "max-age=31536000, immutable", "X-Bucket": str(b)})
+
+
 @app.post("/api/projects/{pid}/tracks/{tid}/replace")
 async def replace_track(pid: str, tid: str, file: UploadFile = File(...)):
     data = await file.read()
 
     def rep(p):
-        h, n = io.store_asset(state.project_dir(pid), file.filename or "track.wav", data)
-        changed = events.replace_asset(p, tid, h, n)
-        cs = events.on_tracks_changed(p, [tid]) if changed else None
-        return {"changed": changed, "changeset": cs["id"] if cs else None}
+        h, n = _store(pid, file.filename or "track.wav", data)
+        t = state.track_by_id(p, tid)
+        if state.plain_asset(t) == h:
+            return {"changed": False, "changeset": None}
+        state.apply_user_ops(p, [{"track": tid, "path": "clips", "from": copy.deepcopy(t["clips"]),
+                                  "to": [state.make_clip(h, n)]}], f"Replaced audio of {t['name']}")
+        cs = events.on_tracks_changed(p, [tid])
+        return {"changed": True, "changeset": cs["id"] if cs else None}
 
     p, result = _mutate(pid, rep)
     return {"project": view(p), **result}
@@ -189,14 +325,57 @@ def patch_track(pid: str, tid: str, body: TrackPatch):
 @app.delete("/api/projects/{pid}/tracks/{tid}")
 def delete_track(pid: str, tid: str):
     def rm(p):
-        state.track_by_id(p, tid)
-        p["tracks"] = [t for t in p["tracks"] if t["id"] != tid]
-        p["locks"] = [l for l in p["locks"] if l["track"] != tid]
+        try:
+            name = state.track_by_id(p, tid)["name"]
+        except KeyError:
+            raise HTTPException(404, "track not found")
+        state.apply_user_ops(p, [state.track_op(p, tid=tid)], f"Deleted track {name}")
         for cs in p["changesets"].values():
             if cs["status"] == "proposed" and any(op["track"] == tid for op in cs["ops"]):
                 cs["status"] = "rejected"
     p, _ = _mutate(pid, rm)
     return view(p)
+
+
+# ---------- tempo ----------
+
+class Tempo(BaseModel):
+    bpm: float
+    sig: list[int] = [4, 4]
+    offset_s: float = 0.0
+
+
+@app.put("/api/projects/{pid}/tempo")
+def set_tempo(pid: str, body: Tempo):
+    if not (20 <= body.bpm <= 300):
+        raise HTTPException(400, "tempo must be 20-300 BPM")
+    if len(body.sig) != 2 or not (1 <= body.sig[0] <= 16) or body.sig[1] not in (2, 4, 8, 16):
+        raise HTTPException(400, "time signature must look like 4/4, 3/4, 6/8")
+    if body.offset_s < 0:
+        raise HTTPException(400, "bar 1 can't start before 0:00")
+    tempo = {"bpm": round(body.bpm, 3), "sig": body.sig, "offset_s": round(body.offset_s, 4)}
+    p, _ = _mutate(pid, lambda p: p.update(tempo=tempo))
+    return view(p)
+
+
+@app.post("/api/projects/{pid}/tempo/detect")
+def detect_tempo(pid: str):
+    """Estimate the tempo from the rhythm section (drums, bass), or from everything if there is none.
+    Returns the estimate; nothing changes until the user applies it."""
+    import numpy as np
+    from .audio import tempo
+    with state.project_lock(pid):
+        p = _load(pid)
+        if not p["tracks"]:
+            raise HTTPException(400, "no audio to detect a tempo from")
+        ctx = engine.MixContext(p)
+        rhythm = [t for t in p["tracks"] if t["role"] in ("drums", "kick", "snare", "overheads", "bass")] or p["tracks"]
+        parts = [ctx.raw(t) for t in rhythm]
+    n = max(len(a) for a in parts)
+    mix = np.zeros((n, 2), dtype=np.float32)
+    for a in parts:
+        mix[:len(a)] += a
+    return tempo.estimate(mix, config.SR)
 
 
 # ---------- intent, locks, manual edits ----------
@@ -234,7 +413,7 @@ def set_lock(pid: str, body: Lock):
 class Edit(BaseModel):
     track: str
     path: str
-    to: float | dict
+    to: float | dict | list
 
 
 class Edits(BaseModel):
@@ -244,6 +423,12 @@ class Edits(BaseModel):
 @app.post("/api/projects/{pid}/edit")
 def edit(pid: str, body: Edits):
     def do(p):
+        for e in body.edits:  # clips may only refer to audio stored in this project
+            if e.path == "clips" and isinstance(e.to, list):
+                for c in e.to:
+                    if not (isinstance(c, dict) and isinstance(c.get("asset"), str)
+                            and state._ASSET_RE.fullmatch(c["asset"]) and io.asset_exists(state.project_dir(pid), c["asset"])):
+                        raise HTTPException(400, "clip refers to audio that isn't in this project")
         try:
             names = [f"{state.track_by_id(p, e.track)['name']} · {setting(e.path)}" for e in body.edits]
             return state.apply_user_edit(p, [e.model_dump() for e in body.edits], title=", ".join(names)[:90])

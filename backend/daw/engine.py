@@ -15,7 +15,7 @@ import soundfile as sf
 
 from . import config, progress, state
 from .audio import analysis, masking, render
-from .audio.io import load_asset
+from .audio.io import load_asset, load_clips
 from .mix import rules
 
 _processed: OrderedDict[str, np.ndarray] = OrderedDict()
@@ -46,7 +46,7 @@ def _write_atomic(path, write) -> None:
 
 
 def chain_key(track: dict, chain: dict | None = None) -> str:
-    return state.stable_hash({"asset": track["asset_hash"], "chain": chain or track["chain"]})
+    return state.stable_hash({"asset": state.source_key(track), "chain": chain or track["chain"]})
 
 
 class MixContext:
@@ -61,7 +61,10 @@ class MixContext:
 
     # ----- audio and analysis -----
     def raw(self, track: dict) -> np.ndarray:
-        return load_asset(self.pdir, track["asset_hash"])
+        plain = state.plain_asset(track)
+        if plain:
+            return load_asset(self.pdir, plain)
+        return load_clips(self.pdir, state.source_key(track), track["clips"])
 
     def processed(self, track: dict, chain: dict | None = None) -> np.ndarray:
         key = f"{self.pdir.name}/{chain_key(track, chain)}"

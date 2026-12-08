@@ -1,7 +1,10 @@
 import { useMemo, useRef, useState } from "react";
-import { api, type Chain, type EqBand, type Track } from "../api";
+import { api, SR, type Chain, type Clip, type EqBand, type Track } from "../api";
 import { engine } from "../audio/engine";
 import { withOps } from "../lib/chain";
+import { toFront } from "../lib/clips";
+import { fmtTime } from "../lib/format";
+import { barBeat } from "../lib/grid";
 import { bandOn, bandResponse, chainResponse, logFreqs } from "../lib/eq";
 import { clamp, fmtDb, fmtHz, roleColor } from "../lib/format";
 import { useEngine, useStudio } from "../studio";
@@ -110,8 +113,45 @@ function Section({ title, children, right }: { title: string; children: React.Re
 
 const LOCKS: [string, string][] = [["gain_db", "Fader"], ["pan", "Pan"], ["hpf", "High-pass"], ["eq", "EQ"], ["compressor", "Compressor"], ["deesser", "De-esser"], ["reverb_send", "Reverb send"]];
 
+/** The selected clip (audio event): where it sits, what it plays, and quick actions. */
+function ClipInfo({ t, clip }: { t: Track; clip: Clip }) {
+  const { project, editClips, setSelClips } = useStudio();
+  const set = (clips: Clip[], label: string) => void editClips([{ track: t.id, clips }], label);
+  const top = t.clips[t.clips.length - 1]?.id === clip.id;
+  return (
+    <Section title="Clip" right={<span className="dim">{clip.lane > 0 ? `take ${clip.lane + 1}` : ""}</span>}>
+      <table className="kv clip-kv"><tbody>
+        <tr><td>Start</td><td>{fmtTime(clip.start / SR)} <span className="dim">bar {barBeat(clip.start / SR, project.tempo)}</span></td></tr>
+        <tr><td>Length</td><td>{(clip.length / SR).toFixed(3)} s</td></tr>
+        <tr><td>Plays</td><td>{fmtTime(clip.offset / SR)}–{fmtTime((clip.offset + clip.length) / SR)} <span className="dim">of a {(clip.asset_len / SR).toFixed(1)} s recording</span></td></tr>
+        {clip.env.length > 0 && <tr><td>Volume</td><td>{clip.env.length} point{clip.env.length > 1 ? "s" : ""}</td></tr>}
+      </tbody></table>
+      <div className="row">
+        <button className="btn sm" disabled={top} title="Bring this clip on top of overlapping ones, so it is the one heard"
+          onClick={() => set(toFront(t.clips, clip.id), "Clip to front")}>To front</button>
+        <button className="btn sm" onClick={() => set(t.clips.map((c) => (c.id === clip.id ? { ...c, mute: !c.mute } : c)), clip.mute ? "Unmute clip" : "Mute clip")}>{clip.mute ? "Unmute" : "Mute"}</button>
+        {clip.env.length > 0 && <button className="btn sm" onClick={() => set(t.clips.map((c) => (c.id === clip.id ? { ...c, env: [] } : c)), "Reset clip volume")}>Reset volume</button>}
+        <button className="btn sm" onClick={() => { set(t.clips.filter((c) => c.id !== clip.id), "Erase clip"); setSelClips(new Set()); }}>Delete</button>
+      </div>
+    </Section>
+  );
+}
+
+function TrackName({ t }: { t: Track }) {
+  const { project, run } = useStudio();
+  const [v, setV] = useState(t.name);
+  const [editing, setEditing] = useState(false);
+  if (!editing) return <div className="insp-name" title="Double-click to rename" onDoubleClick={() => { setV(t.name); setEditing(true); }}>{t.name}</div>;
+  const done = () => {
+    setEditing(false);
+    if (v.trim() && v.trim() !== t.name) void run("Renaming track", () => api.patchTrack(project.id, t.id, { name: v.trim() }), (p) => p);
+  };
+  return <input className="insp-name-edit" autoFocus value={v} onChange={(e) => setV(e.target.value)} onBlur={done}
+    onKeyDown={(e) => { if (e.key === "Enter") done(); if (e.key === "Escape") setEditing(false); }} />;
+}
+
 export default function Inspector() {
-  const { project, analysis, run, selected, checkedOps, audition, health } = useStudio();
+  const { project, analysis, run, selected, checkedOps, audition, health, selClips } = useStudio();
   useEngine();
   const t0 = project.tracks.find((t) => t.id === selected) ?? null;
   const [liveChain, setLiveChain] = useState<{ id: string; chain: Chain } | null>(null);
@@ -136,11 +176,15 @@ export default function Inspector() {
       <div className="insp-head">
         <div className="insp-color" />
         <div>
-          <div className="insp-name">{t.name}</div>
+          <TrackName key={t.id} t={t} />
           <div className="dim">{health?.role_labels[t.role] ?? t.role}{t.role_confirmed ? "" : " · unconfirmed"}</div>
         </div>
       </div>
       {inB && <div className="b-banner">Showing B — the proposed settings. Switch to A to edit.</div>}
+      {selClips.size === 1 && (() => {
+        const clip = t0.clips.find((c) => selClips.has(c.id));
+        return clip ? <ClipInfo t={t0} clip={clip} /> : null;
+      })()}
 
       <Section title="Channel EQ" right={chain.hpf.enabled || chain.eq.some(bandOn) ? <span className="led on" /> : <span className="led" />}>
         <EqGraph chain={chain} compare={!inB && changed ? tB.chain : null} color={color} disabled={inB}

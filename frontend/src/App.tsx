@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { api, newRunId, watchProgress, type Analysis, type Audition, type Health, type Project } from "./api";
+import { api, newRunId, watchProgress, type Analysis, type Audition, type Clip, type Health, type Project } from "./api";
 import { engine } from "./audio/engine";
-import { StudioCtx, type Activity, type Agent, type Importing, type Run, type Studio } from "./studio";
+import { metronome } from "./audio/metronome";
+import { encodeWav, pick, recorder, type InputSpec } from "./audio/recorder";
+import { barSec } from "./lib/grid";
+import { isTyping } from "./lib/keys";
+import { StudioCtx, type Activity, type Agent, type Importing, type RecSettings, type RecState, type Run, type Studio } from "./studio";
 import Transport from "./components/Transport";
 import Arrange from "./components/Arrange";
 import Mixer from "./components/Mixer";
@@ -27,6 +31,16 @@ export default function App() {
   const analyzingPid = useRef<string | null>(null); // skip analysis refreshes while the import job measures
   const currentPid = useRef<string | null>(null);
   const loadingStems = useRef(new Set<string>());
+  const [selClips, setSelClips] = useState<Set<string>>(new Set());
+  const [armed, setArmed] = useState<string[]>([]);
+  const [inputs, setInputs] = useState<Record<string, InputSpec>>(() => JSON.parse(localStorage.getItem("inputs") ?? "{}"));
+  const [recSettings, setRecSettingsState] = useState<RecSettings>(() => ({
+    deviceId: "", monitor: false, latencyMs: 0, click: "record", countIn: 1, ...JSON.parse(localStorage.getItem("recSettings") ?? "{}"),
+  }));
+  const IDLE: RecState = { status: "idle", startPos: 0, songStart: 0, cycle: null, targets: [] };
+  const [rec, setRec] = useState<RecState>(IDLE);
+  const recRef = useRef(rec);
+  recRef.current = rec;
 
   useEffect(() => {
     api.health().then(setHealth).catch((e) => setError(`Backend not reachable (${e.message}). Start it with: cd app/backend && ../../.venv/bin/uvicorn daw.api:app --port 8000`));
@@ -70,6 +84,7 @@ export default function App() {
     engine.stop(); engine.keep([]); engine.clearAllB();
     loadingStems.current.clear();
     setProject(p); setHub(false); setActivity(null); select(p.tracks[0]?.id ?? null); setChecks({}); setAuditionCsId(null);
+    setSelClips(new Set()); setArmed([]); engine.setCycle({ on: false });
     void refreshAnalysis(p.id);
   }, [refreshAnalysis]);
 
@@ -86,17 +101,17 @@ export default function App() {
     if (pid) api.get(pid).then(open).catch(() => localStorage.removeItem("lastProject"));
   }, [open]);
 
-  // Import: the server stores the audio and returns, so the tracks appear and play right away.
-  // Measuring them continues in the background; its steps show in the Tracks bar.
-  const upload = useCallback((files: FileList | File[]) => {
-    if (!project || !files.length) return;
-    const list = Array.from(files), pid = project.id, runId = newRunId();
+  // Import and recording: the server stores the audio and returns, so the tracks appear and play
+  // right away. Measuring them continues in the background; its steps show in the Tracks bar.
+  const trackJob = useCallback(<T extends { project: Project }>(label: string, count: number, fn: (runId: string) => Promise<T>) => {
+    if (!project) return Promise.resolve(null);
+    const pid = project.id, runId = newRunId();
     const mine = (i: Importing | null) => i?.runId === runId;
     analyzingPid.current = pid;
-    setImporting({ runId, pid, files: list.length, steps: [], done: false, failed: false });
+    setImporting({ runId, pid, files: count, steps: [], done: false, failed: false, label });
     let failed = false;
     let stop = () => {};
-    const uploaded = run(`Importing ${list.length} file(s)`, () => api.upload(pid, list, runId), (r) => r.project).then((r) => {
+    const uploaded = run(label, () => fn(runId), (r) => r.project).then((r) => {
       if (!r) { // the upload itself failed: nothing is analyzing
         stop();
         if (analyzingPid.current === pid) analyzingPid.current = null;
@@ -118,7 +133,103 @@ export default function App() {
       if (step.failed) failed = true;
       setImporting((i) => (mine(i) ? { ...i!, steps: [...i!.steps, step] } : i));
     }, () => void finish());
+    return uploaded;
   }, [project, run, refreshAnalysis]);
+
+  const upload = useCallback((files: FileList | File[]) => {
+    if (!project || !files.length) return;
+    const list = Array.from(files), pid = project.id;
+    void trackJob(`Importing ${list.length} file(s)`, list.length, (runId) => api.upload(pid, list, runId));
+  }, [project, trackJob]);
+
+  const editClips = useCallback((edits: { track: string; clips: Clip[] }[], label = "Editing clips") => {
+    if (!project) return Promise.resolve(null);
+    const pid = project.id;
+    return run(label, () => api.editClips(pid, edits), (p) => p);
+  }, [project, run]);
+
+  // ---- recording ----
+  const setRecSettings = useCallback((p: Partial<RecSettings>) => setRecSettingsState((s) => {
+    const next = { ...s, ...p };
+    localStorage.setItem("recSettings", JSON.stringify(next));
+    return next;
+  }), []);
+  const inputOf = useCallback((tid: string): InputSpec => inputs[tid] ?? { ch: 0, stereo: false }, [inputs]);
+  const setInput = useCallback((tid: string, spec: InputSpec) => setInputs((m) => {
+    const next = { ...m, [tid]: spec };
+    localStorage.setItem("inputs", JSON.stringify(next));
+    return next;
+  }), []);
+  const toggleArm = useCallback((tid: string) => {
+    void engine.unlock();
+    setArmed((a) => (a.includes(tid) ? a.filter((x) => x !== tid) : [...a, tid]));
+    if (!recorder.isOpen) recorder.open(recSettings.deviceId).catch((e) => setError((e as Error).message));
+  }, [recSettings.deviceId]);
+  useEffect(() => { // hear armed inputs through the app only when asked to
+    recorder.setMonitor(recSettings.monitor ? armed.map(inputOf) : []);
+  }, [armed, inputOf, recSettings.monitor, rec.status]);
+  useEffect(() => { // forget armed tracks that no longer exist
+    if (project) setArmed((a) => a.filter((tid) => project.tracks.some((t) => t.id === tid)));
+  }, [project]);
+  useEffect(() => { metronome.mode = recSettings.click; }, [recSettings.click]);
+  useEffect(() => { if (project) metronome.tempo = project.tempo; }, [project]);
+
+  const record = useCallback(async () => {
+    if (!project || recRef.current.status !== "idle") return;
+    const audio = engine.unlock(); // now, while this click or key press still allows audio to start
+    setRec({ ...IDLE, status: "starting" });
+    try { await recorder.open(recSettings.deviceId); } catch (e) {
+      setError((e as Error).message); setRec(IDLE); return;
+    }
+    if (!(await audio) && !(await engine.unlock())) {
+      setError("The browser kept audio paused while it asked for the microphone. Press Record again.");
+      setRec(IDLE); return;
+    }
+    const live = project.tracks.filter((t) => armed.includes(t.id));
+    const targets = live.length
+      ? live.map((t) => ({ target: t.id, tid: t.id as string | null, spec: inputOf(t.id) }))
+      : [{ target: `new:Audio ${project.tracks.length + 1}`, tid: null, spec: { ch: 0, stereo: false } }];
+    const startPos = engine.position();
+    const { on, L, R } = engine.cycle;
+    const cycle: [number, number] | null = on && R - L > 0.05 && startPos < R ? [L, R] : null;
+    const wasPlaying = engine.playing;
+    engine.recording = true;
+    recorder.start();
+    if (!wasPlaying) {
+      const countIn = recSettings.countIn > 0 ? recSettings.countIn * barSec(project.tempo) : 0;
+      await engine.play(countIn);
+      if (!engine.playing) {
+        engine.recording = false; await recorder.stop();
+        setError("Playback couldn't start, so nothing was recorded. Press Record again.");
+        setRec(IDLE); return;
+      }
+      if (countIn) metronome.countIn(engine.songStart + startPos, recSettings.countIn);
+    }
+    setRec({ status: "recording", startPos, songStart: engine.songStart, cycle, targets });
+  }, [project, armed, inputOf, recSettings]);
+
+  const stopRecord = useCallback(async (keep: boolean) => {
+    const r = recRef.current;
+    if (r.status !== "recording" || !project) return;
+    setRec({ ...r, status: "saving" });
+    const take = await recorder.stop();
+    engine.pause();
+    engine.recording = false;
+    engine.seek(r.startPos); // back to where recording started, as in Cubase
+    if (!keep || !take.channels[0]?.length) { setRec(IDLE); return; }
+    // song position of the first captured sample; anything before the record position (the
+    // count-in, or the latency lead when punching in on the fly) is not part of the take
+    let startS = take.firstFrame / take.sr - r.songStart - recorder.latency(recSettings.latencyMs);
+    const skip = Math.max(0, Math.round((r.startPos - startS) * take.sr));
+    const kept = { ...take, channels: take.channels.map((c) => c.subarray(Math.min(skip, c.length))) };
+    startS += skip / take.sr;
+    if (!kept.channels[0]?.length) { setRec(IDLE); return; }
+    const takes = r.targets.map((t) => ({ file: encodeWav(pick(kept, t.spec), take.sr), target: t.target }));
+    const pid = project.id;
+    await trackJob(`Saving recording`, takes.length, (runId) => api.record(pid, takes, startS, r.cycle, runId));
+    setRec(IDLE);
+  }, [project, recSettings.latencyMs, trackJob]);
+
   useEffect(() => { currentPid.current = project?.id ?? null; }, [project?.id]);
 
   // ---- keep the playback engine in step with the project ----
@@ -178,11 +289,16 @@ export default function App() {
   // ---- keyboard ----
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const el = e.target as HTMLElement;
-      if (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable) return;
+      if (isTyping(e.target, e)) return;
       if (!project) return;
       const mod = e.metaKey || e.ctrlKey;
-      if (e.code === "Space") { e.preventDefault(); engine.toggle(); }
+      const recording = recRef.current.status === "recording";
+      if (e.code === "Space") { e.preventDefault(); if (recording) void stopRecord(true); else engine.toggle(); }
+      else if ((e.key.toLowerCase() === "r" && !mod) || e.code === "NumpadMultiply") {
+        e.preventDefault();
+        if (recording) void stopRecord(true); else void record();
+      }
+      else if (e.key === "Escape" && recording) { e.preventDefault(); void stopRecord(false); }
       else if (e.key === "Enter" || e.key === "Home") { e.preventDefault(); engine.seek(0); }
       else if (e.key.toLowerCase() === "x" && !mod) setMixerOpen((m) => !m);
       else if (e.key.toLowerCase() === "c" && !mod && audition) engine.setSlot(engine.slot === "A" ? "B" : "A");
@@ -194,12 +310,15 @@ export default function App() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [project, run, audition]);
+  }, [project, run, audition, record, stopRecord]);
 
   const studio: Studio | null = project && {
     project, analysis, health, run, agent, activity, importing, selected, select, auditionCs, checked, checkedOps, audition, upload,
     setChecked: (csId, ids) => setChecks((c) => ({ ...c, [csId]: ids })),
     auditionCsId, setAuditionCsId,
+    editClips, selClips, setSelClips,
+    armed, toggleArm, inputOf, setInput, rec, record: () => void record(), stopRecord: (keep) => void stopRecord(keep),
+    recSettings, setRecSettings, setError,
   };
 
   return (

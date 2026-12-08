@@ -54,10 +54,30 @@ The layout follows the usual DAW layout: transport on top, inspector on the left
 | C | Compare: A (current) ↔ B (proposed), loudness-matched |
 | X | Show / hide mixer |
 | ⌘Z / ⇧⌘Z | Undo / redo |
+| G / H | Zoom out / in (or pinch on the trackpad) |
+| R (or numpad *) | Record / stop and keep the take |
+| Esc | While recording: discard the take |
+| 1 2 3 4 5 7 8 9 | Tools: Object, Range, Split, Glue, Erase, Mute, Draw, Comp (Cubase's keys) |
+| Delete | Erase selected clips, or the audio in a range |
+| ⌥X | Split selected clips at the playhead, or at the edges of a range |
+| ⌘C / ⌘V / ⌘D | Copy / paste at the playhead / duplicate clips |
+| J | Snap on/off |
+| / | Cycle (loop) on/off |
+| P | Set the cycle to the range or selected clips |
 
 Faders, pan and send knobs, and EQ nodes change the sound live while you drag; letting go commits one undo step. Double-click a fader or knob to reset it; in the EQ, double-click empty space to add a band, a node to remove it, and use the wheel on a node for Q. Proposed changes show as amber outlines and ghost fader caps until you apply them. If you change a setting by hand, any pending AI change to that setting is withdrawn.
 
 Playback runs in the browser from per-track stems rendered by the backend (high-pass, EQ, compressor, de-esser), with the same pan law and reverb impulse response as the export. Export also normalises to −14 LUFS and limits to −1 dBTP.
+
+### Recording and editing
+
+Tracks hold clips (audio events), like Cubase. Recording never overwrites anything: a take is laid **on top** of the track's clips and the topmost clip is what you hear, the way Cubase's default "Keep History" mode works. Everything you do to clips, including recording, deleting a track, and replacing a file, is one step on the same undo stack as the mix. The assistant can't touch clips.
+
+- **Record.** Arm tracks with ● on the track header and pick each one's input (In 1, In 1/2, …); several tracks can record different inputs of one interface at once. With nothing armed, R records into a new track. `+ Track` adds an empty track to arm. The first time, the browser asks for microphone access; echo cancellation, noise suppression and auto gain are switched off.
+- **🎙 Input** (toolbar): device and per-channel meters, monitoring through the app (off by default; use headphones), click (off / while recording / always), count-in (0–2 bars), and a latency offset. Takes are aligned using the latency the browser reports; if a clap test lands consistently early or late, adjust the offset once.
+- **Tempo and grid.** `♩ 120 · 4/4` sets tempo, meter and where bar 1 starts, with Tap and Detect (estimated from drums and bass). The ruler shows bars or time; Snap uses the grid (bar, beat, 1/8, 1/16) and clip edges.
+- **Cycle.** Drag in the top strip of the ruler to set the locators. Playback loops; recording in cycle makes one clip per pass, each on its own take lane. Open lanes with ≡ on a track and use the Comp tool to pick the best part of each take (drag over it), or click a take to bring it all to the front.
+- **Draw** sets a clip's volume curve (0 dB sits a quarter of the way down the clip).
 
 Gemini calls time out after 45 s (`DAW_LLM_TIMEOUT_S`) and fall back to the rule-based assistant, saying so in the reply.
 

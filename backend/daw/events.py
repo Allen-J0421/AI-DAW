@@ -11,15 +11,19 @@ log = logging.getLogger(__name__)
 
 
 def on_tracks_changed(project: dict, track_ids: list[str]) -> dict | None:
-    if not track_ids or not project["history"]:
+    if not track_ids or not state.is_mixing(project):
         return None
     return loop.plan_mix(project, trigger="new_track", scope=track_ids)
 
 
-def analyze_in_background(pid: str, track_ids: list[str], run_id: str | None) -> threading.Thread:
+def analyze_in_background(pid: str, track_ids: list[str], run_id: str | None,
+                          propose_for: list[str] | None = None) -> threading.Thread:
     """After an import: measure the new tracks, then (in a project already being mixed) propose
     settings for them. Runs on its own thread so the tracks can be played while this works;
-    steps go to the progress stream run_id. Holds the project lock only for the proposal."""
+    steps go to the progress stream run_id. Holds the project lock only for the proposal.
+    propose_for: the tracks that are new to the mix (default: all of track_ids); a take recorded
+    onto an existing track is measured but doesn't start a new proposal."""
+    propose = track_ids if propose_for is None else propose_for
     def work():
         with progress.running(run_id):
             try:
@@ -33,7 +37,7 @@ def analyze_in_background(pid: str, track_ids: list[str], run_id: str | None) ->
                 engine.measurements(p)
                 with state.project_lock(pid):
                     p = state.load(pid)
-                    still_there = [t["id"] for t in p["tracks"] if t["id"] in track_ids]
+                    still_there = [t["id"] for t in p["tracks"] if t["id"] in propose]
                     cs = on_tracks_changed(p, still_there)
                     if cs:
                         state.save(p)
@@ -53,8 +57,8 @@ def analyze_in_background(pid: str, track_ids: list[str], run_id: str | None) ->
 def replace_asset(project: dict, tid: str, asset_hash: str, n_samples: int) -> bool:
     """Swap a track's audio. Returns False when the content is identical (nothing to re-analyze)."""
     t = state.track_by_id(project, tid)
-    if t["asset_hash"] == asset_hash:
+    if state.plain_asset(t) == asset_hash:
         return False
-    t["asset_hash"], t["n_samples"] = asset_hash, n_samples
-    t["duration_s"] = round(n_samples / config.SR, 2)
+    t["clips"] = [state.make_clip(asset_hash, n_samples)]
+    state.sync_length(t)
     return True

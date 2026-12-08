@@ -7,11 +7,18 @@ export type Chain = {
   compressor: { enabled: boolean; threshold_db: number; ratio: number; attack_ms: number; release_ms: number; makeup_db: number };
   deesser: { enabled: boolean; freq: number; threshold_db: number; ratio: number };
 };
+/** An audio event on a track's timeline (samples at SR). Later in the list = on top = heard. */
+export type Clip = {
+  id: string; asset: string; asset_len: number; start: number; offset: number; length: number;
+  mute: boolean; lane: number; env: [number, number][];
+};
 export type Track = {
   id: string; name: string; filename: string; role: string; role_source: string; role_confirmed: boolean;
   gain_db: number; pan: number; reverb_send: number; mute: boolean; chain: Chain; duration_s: number;
-  asset_hash: string; stem_key: string;
+  n_samples: number; clips: Clip[]; stem_key: string;
 };
+export type Tempo = { bpm: number; sig: [number, number]; offset_s: number };
+export const SR = 44100;
 export type Stem = { url: string; gain_db: number; key: string };
 export type Audition = {
   tracks: Record<string, { gain_db: number; pan: number; reverb_send: number; stem: Stem | null }>;
@@ -33,7 +40,7 @@ export type Step = { kind: "step" | "detail" | "thought"; text: string; t: numbe
 export type ChatMsg = { role: "user" | "assistant"; text: string; changeset_id?: string | null; question?: { question: string; options: string[] } | null; trace_id?: string; steps?: Step[] };
 export type Project = {
   id: string; name: string; intent: string; tracks: Track[]; locks: { track: string; group: string }[];
-  history: string[]; redo: string[]; chat: ChatMsg[]; pending: ChangeSet[];
+  history: string[]; redo: string[]; chat: ChatMsg[]; pending: ChangeSet[]; tempo: Tempo;
   applied: { id: string; title: string; author: string; ops: number }[];
   rejected: { track: string; path: string; direction: string }[];
 };
@@ -80,11 +87,25 @@ export const api = {
     Array.from(files).forEach((f) => fd.append("files", f));
     return call<{ project: Project; added: string[]; analyzing: boolean; changeset: string | null }>("POST", `${P(pid)}/tracks${run ? `?run=${run}` : ""}`, fd);
   },
-  patchTrack: (pid: string, tid: string, body: { role?: string; mute?: boolean }) => call<Project>("PATCH", `${P(pid)}/tracks/${tid}`, body),
+  patchTrack: (pid: string, tid: string, body: { role?: string; mute?: boolean; name?: string }) => call<Project>("PATCH", `${P(pid)}/tracks/${tid}`, body),
   deleteTrack: (pid: string, tid: string) => call<Project>("DELETE", `${P(pid)}/tracks/${tid}`),
   intent: (pid: string, intent: string) => call<Project>("PUT", `${P(pid)}/intent`, { intent }),
   lock: (pid: string, track: string, group: string, locked: boolean) => call<Project>("POST", `${P(pid)}/locks`, { track, group, locked }),
   edit: (pid: string, track: string, path: string, to: number | object) => call<Project>("POST", `${P(pid)}/edit`, { edits: [{ track, path, to }] }),
+  /** Several tracks' clip lists in one undoable step (e.g. moving a clip to another track). */
+  editClips: (pid: string, edits: { track: string; clips: Clip[] }[]) =>
+    call<Project>("POST", `${P(pid)}/edit`, { edits: edits.map((e) => ({ track: e.track, path: "clips", to: e.clips })) }),
+  emptyTrack: (pid: string, name = "") => call<{ project: Project; track: string }>("POST", `${P(pid)}/tracks/empty`, { name }),
+  /** Recorded takes: one WAV per target (a track id, or "new:<name>"). One undoable step. */
+  record: (pid: string, takes: { file: Blob; target: string }[], startS: number, cycle: [number, number] | null, run?: string) => {
+    const fd = new FormData();
+    takes.forEach((t, i) => { fd.append("files", t.file, `take${i + 1}.wav`); fd.append("targets", t.target); });
+    fd.append("start_s", String(startS));
+    if (cycle) { fd.append("cycle_start_s", String(cycle[0])); fd.append("cycle_end_s", String(cycle[1])); }
+    return call<{ project: Project; tracks: string[]; analyzing: boolean }>("POST", `${P(pid)}/record${run ? `?run=${run}` : ""}`, fd);
+  },
+  setTempo: (pid: string, t: Tempo) => call<Project>("PUT", `${P(pid)}/tempo`, t),
+  detectTempo: (pid: string) => call<{ bpm: number | null; offset_s: number; confidence: number }>("POST", `${P(pid)}/tempo/detect`),
   stem: (pid: string, tid: string) => call<Stem>("GET", `${P(pid)}/tracks/${tid}/stem`),
   audition: (pid: string, op_ids: string[]) => call<Audition>("POST", `${P(pid)}/audition`, { op_ids }),
   analysis: (pid: string) => call<Analysis>("GET", `${P(pid)}/analysis`),

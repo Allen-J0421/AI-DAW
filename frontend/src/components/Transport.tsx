@@ -16,16 +16,33 @@ function Clock() {
   return <span ref={ref} className="lcd-time">00:00.000</span>;
 }
 
+/** "count-in…" while the count-in clicks, then "● recording" (updated every frame). */
+function RecStatus() {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => { if (ref.current) ref.current.textContent = engine.countingIn ? "count-in…" : "● recording"; raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  return <span ref={ref} className="rec-status" />;
+}
+
 export default function Transport({ busy, onHub, mixerOpen, toggleMixer }: { busy: string | null; onHub: () => void; mixerOpen: boolean; toggleMixer: () => void }) {
-  const { project, analysis, health, run, audition, agent } = useStudio();
+  const { project, analysis, health, run, audition, agent, rec, record, stopRecord, armed } = useStudio();
   useEngine();
   const [exp, setExp] = useState<{ wav: string; json: string; report: Record<string, number | boolean> } | null>(null);
   const pid = project.id;
+  const recording = rec.status === "recording";
+  const armedNames = project.tracks.filter((t) => armed.includes(t.id)).map((t) => t.name);
   const canMix = project.tracks.length > 0 && project.tracks.every((t) => t.role_confirmed);
 
   useEffect(() => { // stop at the end of the song
     let raf = 0;
-    const tick = () => { if (engine.playing && engine.position() >= engine.duration - 0.01) engine.stop(); raf = requestAnimationFrame(tick); };
+    const tick = () => {
+      if (engine.playing && !engine.recording && !(engine.cycle.on && engine.cycle.R > engine.cycle.L) && engine.position() >= engine.duration - 0.01) engine.stop();
+      raf = requestAnimationFrame(tick);
+    };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, []);
@@ -37,16 +54,23 @@ export default function Transport({ busy, onHub, mixerOpen, toggleMixer }: { bus
 
       <div className="tp-group">
         <button className="tp-btn" title="Go to start (Return)" onClick={() => engine.seek(0)}>⏮</button>
-        <button className="tp-btn" title="Stop" onClick={() => engine.stop()}>■</button>
-        <button className={`tp-btn play ${engine.playing ? "on" : ""}`} title="Play / pause (Space)" onClick={() => engine.toggle()} disabled={!engine.duration}>
+        <button className="tp-btn" title="Stop" onClick={() => (recording ? stopRecord(true) : engine.stop())}>■</button>
+        <button className={`tp-btn play ${engine.playing ? "on" : ""}`} title="Play / pause (Space)" onClick={() => (recording ? stopRecord(true) : engine.toggle())}
+          disabled={!engine.duration && !recording}>
           {engine.playing ? "❚❚" : "▶"}
         </button>
+        <button className={`tp-btn rec ${recording ? "on" : ""} ${rec.status === "starting" ? "wait" : ""}`} disabled={rec.status === "starting" || rec.status === "saving"}
+          title={recording ? "Stop recording and keep the take (R, Space). Esc discards it."
+            : `Record (R) → ${armedNames.length ? armedNames.join(", ") : "a new track"}${engine.cycle.on ? ", cycling" : ""}`}
+          onClick={() => (recording ? stopRecord(true) : record())}>●</button>
       </div>
 
       <div className="lcd">
         <Clock />
         <div className="lcd-sub">
-          <span>{engine.duration ? `/ ${fmtTime(engine.duration)}` : "no audio"}</span>
+          {recording ? <RecStatus /> : rec.status === "starting" ? <span className="rec-status" title="Allow microphone access if the browser asks (look for the prompt by the address bar)">waiting for microphone…</span>
+            : rec.status === "saving" ? <span className="rec-status">saving take…</span>
+            : <span>{engine.duration ? `/ ${fmtTime(engine.duration)}` : "no audio"}</span>}
           <span>{analysis?.mix_lufs_estimate != null ? `mix ≈ ${analysis.mix_lufs_estimate.toFixed(1)} LUFS` : ""}</span>
         </div>
       </div>

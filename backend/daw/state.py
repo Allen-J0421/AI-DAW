@@ -4,6 +4,9 @@ Every change, from the AI or the user, is an op inside a changeset:
     op = {id, track, path, from, to, reason, evidence, expect?}
 Paths are whole groups so a change reads as one setting:
     gain_db | pan | reverb_send | hpf | eq.<n> | compressor | deesser
+User-only paths (the assistant may never touch them):
+    clips  the track's audio events, a whole list (see "clips" below)
+    track  the track itself: {track, index} or None (create / delete, so both can be undone)
 """
 import copy
 import hashlib
@@ -18,6 +21,7 @@ from pathlib import Path
 from . import config
 
 GROUPS = ["gain_db", "pan", "reverb_send", "hpf", "eq", "compressor", "deesser"]
+USER_ONLY = {"clips", "track"}
 EQ_SLOTS = 4
 
 _locks: dict[str, threading.RLock] = {}
@@ -48,14 +52,108 @@ def default_chain() -> dict:
 
 
 def new_track(name: str, filename: str, asset_hash: str, n_samples: int, role: str,
-              role_source: str, role_confirmed: bool) -> dict:
-    return {
-        "id": new_id("t"), "name": name, "filename": filename, "asset_hash": asset_hash,
-        "n_samples": n_samples, "duration_s": round(n_samples / config.SR, 2),
+              role_source: str, role_confirmed: bool, start: int = 0, offset: int = 0) -> dict:
+    t = {
+        "id": new_id("t"), "name": name, "filename": filename,
+        "clips": [make_clip(asset_hash, n_samples, start=start, offset=offset)],
         "role": role, "role_source": role_source, "role_confirmed": role_confirmed,
         "gain_db": 0.0, "pan": 0.0, "reverb_send": 0.0, "mute": False,
         "chain": default_chain(), "added_at": now(),
     }
+    sync_length(t)
+    return t
+
+
+# ---------- clips ----------
+# A track's audio is a list of events ("clips") on its timeline, like Cubase's audio events:
+#   {id, asset, asset_len, start, offset, length, mute, lane, env}
+# all positions in samples at config.SR. A clip plays asset[offset : offset + length] from
+# `start` on. List order is stacking order: the last clip is on top and is the one heard where
+# clips overlap. Nothing is ever overwritten: recording adds a clip on top, and editing only
+# rearranges clips. `lane` is the take-lane row it is shown in; `env` is a volume envelope
+# [[position in clip, gain dB], ...].
+
+def make_clip(asset: str, asset_len: int, start: int = 0, offset: int = 0, length: int | None = None,
+              lane: int = 0, clip_id: str | None = None) -> dict:
+    offset = int(offset)
+    return {"id": clip_id or new_id("c"), "asset": asset, "asset_len": int(asset_len), "start": int(start),
+            "offset": offset, "length": int(asset_len - offset if length is None else length),
+            "mute": False, "lane": int(lane), "env": []}
+
+
+def clips_end(clips: list[dict]) -> int:
+    return max((c["start"] + c["length"] for c in clips), default=0)
+
+
+def sync_length(track: dict) -> None:
+    n = clips_end(track["clips"])
+    track["n_samples"], track["duration_s"] = n, round(n / config.SR, 2)
+
+
+def plain_asset(track: dict) -> str | None:
+    """The asset hash when the track is exactly one untouched file from 0:00, else None."""
+    cs = track["clips"]
+    if len(cs) == 1:
+        c = cs[0]
+        if (c["start"] == 0 and c["offset"] == 0 and c["length"] == c["asset_len"]
+                and not c["mute"] and not c["env"]):
+            return c["asset"]
+    return None
+
+
+def source_key(track: dict) -> str:
+    """Identifies what the track's clips sound like (ids and lanes don't change the sound).
+    A single plain file keeps its asset hash so caches from before clips existed stay valid."""
+    plain = plain_asset(track)
+    if plain:
+        return plain
+    return stable_hash([{k: c[k] for k in ("asset", "start", "offset", "length", "mute", "env")}
+                        for c in track["clips"]])
+
+
+def migrate(project: dict) -> dict:
+    """Bring a project saved by an older version up to date (in memory)."""
+    project.setdefault("tempo", default_tempo())
+    for t in project["tracks"]:
+        if "clips" not in t:  # one file from 0:00
+            t["clips"] = [make_clip(t.pop("asset_hash"), t["n_samples"], clip_id="c_" + t["id"][2:])]
+            sync_length(t)
+    return project
+
+
+_ASSET_RE = re.compile(r"[0-9a-f]{16}")
+
+
+def normalize_clips(clips) -> list[dict]:
+    """Validate a clip list from outside and return it in canonical form. Raises ValueError."""
+    if not isinstance(clips, list):
+        raise ValueError("clips expects a list")
+    out, ids = [], set()
+    for c in clips:
+        if not isinstance(c, dict):
+            raise ValueError("each clip must be an object")
+        try:
+            clip = {"id": str(c["id"]), "asset": str(c["asset"]), "asset_len": int(c["asset_len"]),
+                    "start": int(c["start"]), "offset": int(c["offset"]), "length": int(c["length"]),
+                    "mute": bool(c.get("mute", False)), "lane": int(c.get("lane", 0)),
+                    "env": [[int(p), float(g)] for p, g in c.get("env", [])]}
+        except (KeyError, TypeError, ValueError):
+            raise ValueError("clip is missing a field or has a wrong type")
+        if not _ASSET_RE.fullmatch(clip["asset"]):
+            raise ValueError("clip refers to an unknown recording")
+        if clip["id"] in ids:
+            raise ValueError("two clips share an id")
+        ids.add(clip["id"])
+        if clip["start"] < 0 or clip["offset"] < 0 or clip["length"] <= 0 or clip["lane"] < 0:
+            raise ValueError("clip start, offset and length must be positive")
+        if clip["offset"] + clip["length"] > clip["asset_len"]:
+            raise ValueError("clip runs past the end of its recording")
+        for pos, gain in clip["env"]:
+            if not (0 <= pos <= clip["length"]) or not (-60.0 <= gain <= 12.0):
+                raise ValueError("envelope point outside the clip or outside -60..+12 dB")
+        clip["env"].sort()
+        out.append(clip)
+    return out
 
 
 def new_project(name: str) -> dict:
@@ -64,7 +162,13 @@ def new_project(name: str) -> dict:
         "tracks": [], "locks": [],              # locks: [{track, group}]
         "memory": {"rejected": [], "chat": []},  # rejected: [{track, path, direction, value, at}]
         "changesets": {}, "history": [], "redo": [], "version": 0,
+        "tempo": default_tempo(),
     }
+
+
+def default_tempo() -> dict:
+    """One tempo and meter for the whole song. offset_s is where bar 1 starts."""
+    return {"bpm": 120.0, "sig": [4, 4], "offset_s": 0.0}
 
 
 # ---------- storage ----------
@@ -86,7 +190,7 @@ def load(pid: str) -> dict:
     path = project_dir(pid) / "state.json"
     if not path.exists():
         raise KeyError(pid)
-    return json.loads(path.read_text())
+    return migrate(json.loads(path.read_text()))
 
 
 _PID_RE = re.compile(r"p_[0-9a-f]{8}")
@@ -134,6 +238,8 @@ def group_of(path: str) -> str:
 
 
 def get_value(track: dict, path: str):
+    if path == "clips":
+        return copy.deepcopy(track["clips"])
     if path in ("gain_db", "pan", "reverb_send"):
         return track[path]
     if path.startswith("eq."):
@@ -142,7 +248,10 @@ def get_value(track: dict, path: str):
 
 
 def set_value(track: dict, path: str, value) -> None:
-    if path in ("gain_db", "pan", "reverb_send"):
+    if path == "clips":
+        track["clips"] = copy.deepcopy(value)
+        sync_length(track)
+    elif path in ("gain_db", "pan", "reverb_send"):
         track[path] = float(value)
     elif path.startswith("eq."):
         track["chain"]["eq"][int(path.split(".")[1])] = copy.deepcopy(value)
@@ -152,7 +261,7 @@ def set_value(track: dict, path: str, value) -> None:
 
 def render_params(track: dict) -> dict:
     """Everything that affects how a track sounds."""
-    return {"asset": track["asset_hash"], "gain_db": track["gain_db"], "pan": track["pan"],
+    return {"asset": source_key(track), "gain_db": track["gain_db"], "pan": track["pan"],
             "reverb_send": track["reverb_send"], "mute": track["mute"], "chain": track["chain"]}
 
 
@@ -190,6 +299,12 @@ def _check_range(key: str, value) -> str | None:
 
 
 def check_op_value(path: str, value) -> str | None:
+    if path == "clips":
+        try:
+            normalize_clips(value)
+        except ValueError as exc:
+            return str(exc)
+        return None
     group = group_of(path)
     if group in ("gain_db", "pan", "reverb_send"):
         return _check_range(group, value)
@@ -224,7 +339,7 @@ def is_locked(project: dict, track_id: str, path: str) -> bool:
 def direction(path: str, before, after) -> str:
     """Coarse direction of a change, used to remember rejections."""
     def scalar(v):
-        if v is None:
+        if v is None or isinstance(v, list):
             return 0.0
         if isinstance(v, dict):
             if not v.get("enabled"):
@@ -249,6 +364,9 @@ def validate(project: dict, ops: list[dict], author: str, mode: str) -> tuple[li
     ok, blocked, warnings = [], [], []
     seen = set()
     for op in ops:
+        if op["path"] in USER_ONLY and author != "user":
+            blocked.append({"op": op, "reason": "only you can edit audio clips and tracks"})
+            continue
         try:
             track = track_by_id(project, op["track"])
         except KeyError:
@@ -277,8 +395,46 @@ def validate(project: dict, ops: list[dict], author: str, mode: str) -> tuple[li
 
 def apply_ops(project: dict, ops: list[dict], reverse: bool = False) -> None:
     for op in (reversed(ops) if reverse else ops):
-        track = track_by_id(project, op["track"])
-        set_value(track, op["path"], op["from"] if reverse else op["to"])
+        target = op["from"] if reverse else op["to"]
+        if op["path"] == "track":
+            _put_track(project, op["track"], target)
+            continue
+        try:
+            track = track_by_id(project, op["track"])
+        except KeyError:
+            continue  # the track was deleted before deletes were undoable: nothing to change
+        set_value(track, op["path"], target)
+
+
+def _put_track(project: dict, tid: str, value: dict | None) -> None:
+    project["tracks"] = [t for t in project["tracks"] if t["id"] != tid]
+    if value is not None:
+        project["tracks"].insert(min(value["index"], len(project["tracks"])), copy.deepcopy(value["track"]))
+
+
+def track_op(project: dict, track: dict | None = None, tid: str | None = None, index: int | None = None) -> dict:
+    """An op that creates `track` (at `index`, default last) or, with `tid`, deletes that track."""
+    if track is not None:
+        at = len(project["tracks"]) if index is None else index
+        return {"track": track["id"], "path": "track", "from": None, "to": {"track": copy.deepcopy(track), "index": at}}
+    i = next(i for i, t in enumerate(project["tracks"]) if t["id"] == tid)
+    return {"track": tid, "path": "track", "from": {"track": copy.deepcopy(project["tracks"][i]), "index": i}, "to": None}
+
+
+def is_mixing(project: dict) -> bool:
+    """Has any mix setting been applied yet (as opposed to only recording and clip edits)?"""
+    for cs_id in project["history"]:
+        cs = project["changesets"][cs_id]
+        if any(op["path"] not in USER_ONLY for op in cs["ops"] if op["id"] in cs["applied_op_ids"]):
+            return True
+    return False
+
+
+def apply_user_ops(project: dict, ops: list[dict], title: str, trigger: str = "manual") -> dict:
+    """Apply ops the user made (recording, clip edits, deleting a track) as one undoable step.
+    Ops carry their own 'from' values."""
+    cs = make_changeset(project, "user", trigger, title, ops, status="proposed")
+    return accept(project, cs["id"], [op["id"] for op in ops])
 
 
 def with_ops(project: dict, ops: list[dict]) -> dict:
@@ -304,7 +460,8 @@ def make_changeset(project: dict, author: str, trigger: str, title: str, ops: li
 def refresh_from_values(project: dict, ops: list[dict]) -> None:
     """Re-read 'from' values against the current state (pending changesets may be stale)."""
     for op in ops:
-        op["from"] = get_value(track_by_id(project, op["track"]), op["path"])
+        if op["path"] != "track":
+            op["from"] = get_value(track_by_id(project, op["track"]), op["path"])
 
 
 def accept(project: dict, cs_id: str, accepted_op_ids: list[str]) -> dict:
@@ -332,8 +489,9 @@ def apply_user_edit(project: dict, edits: list[dict], title: str | None = None) 
     ops = []
     for e in edits:
         track = track_by_id(project, e["track"])
+        to = normalize_clips(e["to"]) if e["path"] == "clips" else e["to"]
         ops.append({"track": e["track"], "path": e["path"], "from": get_value(track, e["path"]),
-                    "to": e["to"], "reason": "manual edit"})
+                    "to": to, "reason": "manual edit"})
     ok, blocked, _ = validate(project, ops, author="user", mode="instruction")
     if blocked:
         raise ValueError("; ".join(b["reason"] for b in blocked))

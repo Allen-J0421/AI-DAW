@@ -19,6 +19,7 @@ class Channel {
   peaks: Peaks | null = null;
   loading = false;
   src: AudioBufferSourceNode | null = null;
+  next: AudioBufferSourceNode | null = null; // the next cycle pass, already scheduled
   readonly stemGain: GainNode; readonly fader: GainNode; readonly gL: GainNode; readonly gR: GainNode;
   readonly muteGain: GainNode; readonly sendGain: GainNode; readonly anL: AnalyserNode; readonly anR: AnalyserNode;
 
@@ -76,9 +77,16 @@ export class MixEngine {
   private readonly decoded = new Map<string, AudioBuffer>();
   private readonly tmp = new Float32Array(1024);
   private listeners = new Set<() => void>();
-  private startAt = 0;     // ctx time at which position 0 would have played
+  private startAt = 0;     // ctx time at which position 0 would have played (this cycle pass)
   private pausedAt = 0;
+  private startWhen = 0;   // ctx time playback actually begins (after a count-in)
+  private pendingLoop: { T: number; startAt: number } | null = null; // next cycle pass, from ctx time T
+  private loopTimer = 0;
   playing = false;
+  /** While recording the transport may run past the end of the song (or with no song at all). */
+  recording = false;
+  /** Cycle (loop) between the left and right locators, in seconds. */
+  cycle = { on: false, L: 0, R: 0 };
   slot: Slot = "A";
   trimDb = 0;              // loudness match applied while hearing B
   masterDb = 0;
@@ -112,7 +120,7 @@ export class MixEngine {
   }
   keep(ids: string[]) {
     for (const [tid, c] of this.channels) if (!ids.includes(tid)) {
-      c.src?.stop(); c.muteGain.disconnect(); this.channels.delete(tid);
+      c.src?.stop(); c.next?.stop(); c.muteGain.disconnect(); this.channels.delete(tid);
     }
   }
   hasKey(tid: string, key: string) { return this.channels.get(tid)?.keyA === key; }
@@ -192,41 +200,108 @@ export class MixEngine {
   }
 
   // ---- transport ----
+  private get cycling() { return this.cycle.on && this.cycle.R - this.cycle.L > 0.05; }
+  /** Ctx time at which song position 0 plays in the current pass (for aligning recordings). */
+  get songStart() { this.commitLoop(); return this.startAt; }
+  get countingIn() { return this.playing && this.ctx.currentTime < this.startWhen; }
+
+  private commitLoop() {
+    const pl = this.pendingLoop;
+    if (pl && this.ctx.currentTime >= pl.T) {
+      this.startAt = pl.startAt;
+      this.pendingLoop = null;
+      for (const c of this.channels.values()) { c.src = c.next; c.next = null; }
+    }
+  }
   position(): number {
-    const p = this.playing ? this.ctx.currentTime - this.startAt : this.pausedAt;
-    return Math.max(0, Math.min(p, this.duration || 0));
+    if (!this.playing) return this.pausedAt;
+    this.commitLoop();
+    if (this.ctx.currentTime < this.startWhen) return this.pausedAt; // count-in
+    const p = Math.max(0, this.ctx.currentTime - this.startAt);
+    return this.recording || this.cycling ? p : Math.min(p, this.duration || 0);
+  }
+  /** Start every channel at ctx time `when` from song position `from` (as the next pass if `next`).
+   *  In cycle mode a source that starts before R also stops exactly at R. */
+  private startSources(when: number, from: number, next: boolean) {
+    for (const c of this.channels.values()) {
+      const buf = this.activeBuf(c);
+      let s: AudioBufferSourceNode | null = null;
+      if (buf && from < buf.duration) {
+        s = this.ctx.createBufferSource();
+        s.buffer = buf; s.connect(c.stemGain); s.start(when, Math.max(0, from));
+        if (this.cycling && from < this.cycle.R) s.stop(when + (this.cycle.R - from));
+      }
+      if (next) c.next = s; else c.src = s;
+    }
+  }
+  /** Schedule the next cycle pass shortly before the current one reaches R. */
+  private loopTick() {
+    if (!this.playing) return;
+    this.commitLoop();
+    if (!this.cycling || this.pendingLoop) return;
+    const now = this.ctx.currentTime, endT = this.startAt + this.cycle.R;
+    if (now - this.startAt >= this.cycle.R || endT - now > 0.2) return; // past R (started after it) or not yet
+    this.pendingLoop = { T: endT, startAt: endT - this.cycle.L };
+    this.startSources(endT, this.cycle.L, true);
+  }
+  /** Ctx-time → song-position pieces over [t0, t1) (for the metronome): {from, to, startAt}. */
+  timeline(t0: number, t1: number): { from: number; to: number; startAt: number }[] {
+    if (!this.playing) return [];
+    const from = Math.max(t0, this.startWhen), out: { from: number; to: number; startAt: number }[] = [];
+    if (from >= t1) return out;
+    const pl = this.pendingLoop;
+    const cut = (a: number, b: number, startAt: number) => {
+      if (this.cycling && a - startAt < this.cycle.R) b = Math.min(b, startAt + this.cycle.R);
+      if (b > a) out.push({ from: a, to: b, startAt });
+    };
+    if (pl && pl.T < t1) { cut(from, Math.min(t1, pl.T), this.startAt); cut(Math.max(from, pl.T), t1, pl.startAt); }
+    else cut(from, t1, this.startAt);
+    return out;
   }
   private restart(c: Channel) {
     c.src?.stop(); c.src?.disconnect(); c.src = null;
     const buf = this.activeBuf(c);
     if (!buf || !this.playing) return;
-    const when = this.ctx.currentTime + 0.02, offset = when - this.startAt;
+    const when = Math.max(this.ctx.currentTime + 0.02, this.startWhen), offset = when - this.startAt;
     if (offset >= buf.duration) return;
     const s = this.ctx.createBufferSource();
     s.buffer = buf; s.connect(c.stemGain); s.start(when, Math.max(0, offset));
+    if (this.cycling && offset < this.cycle.R) s.stop(when + (this.cycle.R - offset));
     c.src = s;
   }
-  async play() {
-    if (this.playing || !this.duration) return;
-    await this.ctx.resume();
-    if (this.pausedAt >= this.duration - 0.01) this.pausedAt = 0;
-    const when = this.ctx.currentTime + 0.03;
+  /** Play from the playhead. `delay` (s) holds the song back, e.g. for a count-in. */
+  /** Start the audio clock. Call it straight from a click or key press: browsers only allow
+   *  audio to start during one, and that permission lapses a few seconds later (for example
+   *  while a microphone prompt is open). Resolves false if the browser keeps audio blocked. */
+  async unlock(): Promise<boolean> {
+    if (this.ctx.state === "running") return true;
+    const resumed = this.ctx.resume().then(() => true, () => false);
+    return Promise.race([resumed, new Promise<boolean>((r) => setTimeout(() => r(this.ctx.state === "running"), 1500))]);
+  }
+  async play(delay = 0) {
+    if (this.playing || (!this.duration && !this.recording)) return;
+    if (!(await this.unlock())) return;
+    if (!this.recording && !this.cycling && this.pausedAt >= this.duration - 0.01) this.pausedAt = 0;
+    const when = this.ctx.currentTime + 0.03 + delay;
+    this.startWhen = when;
     this.startAt = when - this.pausedAt;
     this.playing = true;
-    for (const c of this.channels.values()) {
-      const buf = this.activeBuf(c);
-      if (!buf || this.pausedAt >= buf.duration) continue;
-      const s = this.ctx.createBufferSource();
-      s.buffer = buf; s.connect(c.stemGain); s.start(when, this.pausedAt);
-      c.src = s;
-    }
+    this.pendingLoop = null;
+    this.startSources(when, this.pausedAt, false);
+    clearInterval(this.loopTimer);
+    this.loopTimer = window.setInterval(() => this.loopTick(), 25);
     this.emit();
   }
   pause() {
     if (!this.playing) return;
     this.pausedAt = this.position();
     this.playing = false;
-    for (const c of this.channels.values()) { c.src?.stop(); c.src?.disconnect(); c.src = null; }
+    this.pendingLoop = null;
+    clearInterval(this.loopTimer);
+    for (const c of this.channels.values()) {
+      c.src?.stop(); c.src?.disconnect(); c.src = null;
+      c.next?.stop(); c.next?.disconnect(); c.next = null;
+    }
     this.emit();
   }
   toggle() { if (this.playing) this.pause(); else void this.play(); }
@@ -234,7 +309,16 @@ export class MixEngine {
   seek(t: number) {
     const was = this.playing;
     if (was) this.pause();
-    this.pausedAt = Math.max(0, Math.min(t, this.duration));
+    this.pausedAt = Math.max(0, t); // past the end is fine: you may record there
+    this.emit();
+    if (was) void this.play();
+  }
+  setCycle(c: Partial<{ on: boolean; L: number; R: number }>) {
+    const next = { ...this.cycle, ...c };
+    if (next.R < next.L) [next.L, next.R] = [next.R, next.L];
+    const was = this.playing && !this.recording;
+    if (was) this.pause();
+    this.cycle = next;
     this.emit();
     if (was) void this.play();
   }

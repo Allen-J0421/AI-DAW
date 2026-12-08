@@ -69,9 +69,85 @@ def store_asset(project_dir: Path, filename: str, data: bytes) -> tuple[str, int
             audio = decode(tmp)
         finally:
             tmp.unlink(missing_ok=True)
-        sf.write(str(target), audio, config.SR, subtype="FLOAT")
+        if not len(audio):
+            raise ValueError("the audio is empty")
+        part = assets / f"{h}.{threading.get_ident()}.part.wav"
+        sf.write(str(part), audio, config.SR, subtype="FLOAT")
+        part.replace(target)
     n = sf.info(str(target)).frames
     return h, n
+
+
+def asset_exists(project_dir: Path, asset_hash: str) -> bool:
+    return (project_dir / "assets" / f"{asset_hash}.wav").is_file()
+
+
+# ---------- clips ----------
+
+FADE = 64  # samples (~1.5 ms) of fade at a cut, so an edit point never clicks
+
+
+def _seamless(a: dict, b: dict, at: int) -> bool:
+    """Does clip b continue clip a's audio exactly at timeline position `at`? (e.g. a split)"""
+    return (a["asset"] == b["asset"] and a["offset"] - a["start"] == b["offset"] - b["start"]
+            and a["env"] == b["env"] == [])
+
+
+def _env_gain(clip: dict, pos: np.ndarray) -> np.ndarray | None:
+    if not clip["env"]:
+        return None
+    xs = np.array([p for p, _ in clip["env"]], dtype=np.float64)
+    db = np.array([g for _, g in clip["env"]], dtype=np.float64)
+    return (10.0 ** (np.interp(pos, xs, db) / 20.0)).astype(np.float32)
+
+
+def compose(project_dir: Path, clips: list[dict]) -> np.ndarray:
+    """Render a track's clips to one stereo array: at every moment the topmost unmuted clip
+    plays (later in the list = on top), silence where there is none. Where the audio switches
+    between clips, or a clip starts or stops mid-recording, both sides get a FADE-sample fade.
+    Seamless joins (the two halves of a split) and a file's own start and end are left exact."""
+    n = max((c["start"] + c["length"] for c in clips), default=0)
+    if not any(not c["mute"] for c in clips):  # nothing audible: a second of silence keeps analysis valid
+        return np.zeros((max(n, config.SR), 2), dtype=np.float32)
+    out = np.zeros((n, 2), dtype=np.float32)
+    owner = np.full(n, -1, dtype=np.int32)
+    for i, c in enumerate(clips):
+        if not c["mute"]:
+            owner[c["start"]:c["start"] + c["length"]] = i
+    edges = np.flatnonzero(np.diff(owner)) + 1
+    bounds = [0, *edges.tolist(), n]
+    runs = [(bounds[k], bounds[k + 1], int(owner[bounds[k]])) for k in range(len(bounds) - 1)]
+    for k, (a, b, i) in enumerate(runs):
+        if i < 0:
+            continue
+        c = clips[i]
+        src = load_asset(project_dir, c["asset"])
+        lo = c["offset"] + (a - c["start"])
+        seg = np.zeros((b - a, 2), dtype=np.float32)
+        avail = src[lo:lo + (b - a)]
+        seg[:len(avail)] = avail
+        gain = _env_gain(c, np.arange(a, b, dtype=np.float64) - c["start"])
+        if gain is not None:
+            seg *= gain[:, None]
+        prev = runs[k - 1][2] if k > 0 else -1
+        nxt = runs[k + 1][2] if k + 1 < len(runs) else -1
+        f = min(FADE, (b - a) // 2)
+        if f > 0:
+            cut_in = (prev < 0 and lo > 0) or (prev >= 0 and not _seamless(clips[prev], c, a))
+            cut_out = ((nxt < 0 and lo + (b - a) < c["asset_len"])
+                       or (nxt >= 0 and not _seamless(c, clips[nxt], b)))
+            ramp = (np.arange(1, f + 1, dtype=np.float32) / (f + 1))[:, None]
+            if cut_in:
+                seg[:f] *= ramp
+            if cut_out:
+                seg[-f:] *= ramp[::-1]
+        out[a:b] = seg
+    return out
+
+
+def load_clips(project_dir: Path, key: str, clips: list[dict]) -> np.ndarray:
+    """compose(), cached like an asset under the track's source key."""
+    return _assets.get(f"{project_dir.name}/{key}", lambda: compose(project_dir, clips))
 
 
 class _AudioCache:
