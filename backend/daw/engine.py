@@ -16,7 +16,7 @@ import soundfile as sf
 from . import config, progress, state
 from .audio import analysis, masking, render
 from .audio.io import load_asset, load_clips
-from .mix import rules
+from .mix import rules, solver
 
 _processed: OrderedDict[str, np.ndarray] = OrderedDict()
 _PROCESSED_MAX_BYTES = 1_200_000_000
@@ -238,8 +238,19 @@ def verify(before: dict, after: dict, ops: list[dict]) -> list[dict]:
                 s0 = bctx.summary(state.track_by_id(before, tid))[metric]
                 s1 = actx.summary(track)[metric]
                 measured = None if s0 is None or s1 is None else s1 - s0
+            elif metric == "spot_db":  # height of the diagnosed spot after the change (same measure as the diagnosis)
+                a1 = actx.analysis0(track)[1]
+                measured = solver.spot_height(a1["psd_freqs"].astype(float), a1["psd"], chk["hz"], 2000, 5000)
+            elif metric == "harsh_peak_db":  # highest spot anywhere in 2-5 kHz after the change
+                measured = actx.analysis0(track)[0]["harsh_peak_db"]
+            elif metric == "top_share_db":  # 5-16 kHz share of the track: the 'dull' measure
+                measured = rules.band_rel_db(actx.analysis0(track)[1], 5000, 16000)
             if measured is None:
                 ok = None
+            elif "max_value" in chk:
+                ok = measured <= chk["max_value"] + chk.get("tol", 0.0) + 1e-6
+            elif "min_value" in chk:
+                ok = measured >= chk["min_value"] - chk.get("tol", 0.0) - 1e-6
             elif "change_db" in chk:
                 ok = abs(measured - chk["change_db"]) <= chk.get("tol", 0.75)
             elif "max_change_db" in chk:

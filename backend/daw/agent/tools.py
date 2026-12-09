@@ -32,7 +32,8 @@ def specs(project: dict) -> list[dict]:
              "symptom": {"type": "string", "enum": rules.SYMPTOMS}}, "required": ["track", "symptom"]}},
         {"name": "solve",
          "description": "Turn targets into exact settings (ops). Applies nothing. Target types: "
-                        "band {track, band_hz:[lo,hi], change_db}; level {track, rel_level_lu | change_db}; "
+                        "band {track, band_hz:[lo,hi], change_db}; spot {track, symptom: harsh, peak_hz, target_db} "
+                        "(a narrow cut aimed at one bright spot, checked on the spot itself); level {track, rel_level_lu | change_db}; "
                         "balance {shifts:[{track, shift_lu}], focus_track?}; sibilance {track, reduce_db}; "
                         "dynamics {track, amount: light|medium|heavy|off}; highpass {track, freq_hz}; "
                         "reverb {track, amount: none|low|medium|high}; tone {track, descriptor}; pan {track, position -1..1}.",
@@ -42,6 +43,9 @@ def specs(project: dict) -> list[dict]:
                  "track": track,
                  "band_hz": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
                  "change_db": {"type": "number", "minimum": -12, "maximum": 6},
+                 "symptom": {"type": "string", "enum": ["harsh"]},
+                 "peak_hz": {"type": "number", "minimum": 2000, "maximum": 5000},
+                 "target_db": {"type": "number", "minimum": 0, "maximum": 3},
                  "rel_level_lu": {"type": "number", "minimum": -30, "maximum": 10},
                  "reduce_db": {"type": "number", "minimum": 1, "maximum": 10},
                  "amount": {"type": "string", "enum": ["light", "medium", "heavy", "off", "none", "low", "high"]},

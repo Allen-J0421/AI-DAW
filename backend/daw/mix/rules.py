@@ -61,6 +61,12 @@ SYMPTOMS = ["muddy", "boomy", "boxy", "harsh", "sibilant", "thin", "dull", "buri
 SIBILANT_PAR_DB = 15.0
 BASELINE_SIBILANT_PAR_DB = 18.0
 HARSH_PEAK_DB = 3.0
+# Experiment 1: a harsh spot is fixed by aiming at the spot itself. Goal: the spot ends 1 dB under the harsh
+# line, and no spot in 2-5 kHz is left at or above the line. Too much 2-5 kHz overall is fixed as a range,
+# sized by how far the range is over its limit.
+HARSH_SPOT_GOAL_DB = HARSH_PEAK_DB - 1.0
+HARSH_SHARE_LIMIT_DB = -8.0
+DULL_TOP_DB = -22.0
 BOXY_PEAK_DB = 4.0
 BOOM_PEAK_DB = 5.0
 COMPRESS_LRA = {"lead_vocal": 6.0, "backing_vocal": 7.0, "bass": 6.0}
@@ -234,6 +240,35 @@ def eq_band_op(b: Builder, t: dict, lo: float, hi: float, change_db: float, reas
                    [{"metric": "band_db", "track": t["id"], "band": [lo, hi], "change_db": res["predicted_change_db"],
                      "tol": 0.75}],
                    predicted={"band_change_db": res["predicted_change_db"]})
+
+
+def spot_op(b: Builder, t: dict, peak_hz: float, target_db: float) -> dict | None:
+    """A cut aimed at one bright spot in 2-5 kHz. Its checks measure the spot itself, that no new spot
+    crosses the harsh line, and that the track does not end up measuring as dull."""
+    slot = free_eq_slot(t)
+    if slot is None:
+        b.skipped.append({"op": {"track": t["id"], "path": "eq"}, "reason": f"{t['name']}: all 4 EQ bands in use"})
+        return None
+    _, arrays = b.ctx().analysis0(t)
+    peak_hz = float(np.clip(peak_hz, 2000, 5000))
+    res = solver.eq_for_spot(arrays["psd_freqs"].astype(float), arrays["psd"], peak_hz, 2000, 5000,
+                             target_db, HARSH_PEAK_DB, config.SR)
+    if abs(res["gain_db"]) < 0.3:
+        return None
+    top0 = band_rel_db(arrays, 5000, 16000)
+    to = {"enabled": True, "type": "peak", "freq": res["freq"], "gain_db": res["gain_db"], "q": res["q"]}
+    expect = [
+        {"metric": "spot_db", "track": t["id"], "hz": peak_hz, "max_value": target_db, "tol": 0.3},
+        {"metric": "harsh_peak_db", "track": t["id"], "max_value": HARSH_PEAK_DB - 0.01},
+        {"metric": "top_share_db", "track": t["id"], "min_value": round(min(top0 - 1.0, DULL_TOP_DB), 2)},
+    ]
+    return make_op(t, f"eq.{slot}", to,
+                   f"Narrow cut at {fmt_hz(res['freq'])}: brings the bright spot from {res['spot_before_db']:+.1f} dB down to "
+                   f"about {res['predicted_spot_db']:+.1f} dB above its surroundings, while the rest of 2–5 kHz changes only "
+                   f"{res['predicted_change_db']:+.1f} dB.",
+                   f"Bright spot {res['spot_before_db']:+.1f} dB above its surroundings at {fmt_hz(peak_hz)} "
+                   f"(harsh from {HARSH_PEAK_DB:.0f} dB).",
+                   expect, predicted={"spot_db": res["predicted_spot_db"], "band_change_db": res["predicted_change_db"]})
 
 
 def tone_ops(b: Builder, t: dict, descriptor: str) -> list[dict]:
@@ -427,11 +462,20 @@ def check_symptom(project: dict, tid: str, symptom: str) -> dict:
     if symptom == "harsh":
         f, peak, var = s["harsh_peak_hz"], s["harsh_peak_db"], s["harsh_variation_db"]
         share = band_rel_db(arrays, 2000, 5000)
-        likely = peak >= HARSH_PEAK_DB or share > -8
+        likely = peak >= HARSH_PEAK_DB or share > HARSH_SHARE_LIMIT_DB
+        targets = []
+        if peak >= HARSH_PEAK_DB:  # one narrow bright spot: aim at the spot itself
+            targets.append({"type": "spot", "track": tid, "symptom": "harsh", "peak_hz": round(f, 1),
+                            "target_db": HARSH_SPOT_GOAL_DB})
+        if share > HARSH_SHARE_LIMIT_DB:  # the whole range too loud: a range goal sized by how far over it is
+            targets.append({"type": "band", "track": tid, "band_hz": [2000, 5000],
+                            "change_db": round(float(np.clip(HARSH_SHARE_LIMIT_DB - 1.0 - share, -6.0, -1.0)), 1)})
+        kind = " and ".join(k for k, on in (("one narrow bright spot", peak >= HARSH_PEAK_DB),
+                                            ("too much 2–5 kHz overall", share > HARSH_SHARE_LIMIT_DB)) if on) or "neither"
         return verdict(likely, max(peak / 8, (share + 14) / 10),
                        f"Peak {peak:+.1f} dB above the smoothed spectrum at {fmt_hz(f)}; 2–5 kHz holds {share:.1f} dB of the "
-                       f"track's energy; it varies {var:.1f} dB over time ({'comes and goes' if var > 6 else 'fairly constant'}).",
-                       [{"type": "band", "track": tid, "band_hz": [max(2000, f / 1.4), min(5000, f * 1.4)], "change_db": -3.0}])
+                       f"track's energy; it varies {var:.1f} dB over time ({'comes and goes' if var > 6 else 'fairly constant'}). "
+                       f"Kind: {kind}.", targets)
     if symptom == "sibilant":
         par = s["sibilance_par_db"]
         return verdict(par >= SIBILANT_PAR_DB, (par - 10) / 12,
@@ -532,7 +576,7 @@ def _check_mix(ctx, symptom: str) -> dict:
 # ---------- targets → ops (the solve tool) ----------
 
 PREFERENCE_SYMPTOMS = {"buried", "too_loud", "dry", "washy"}
-TARGET_TYPES = ["band", "level", "balance", "sibilance", "dynamics", "highpass", "reverb", "tone", "pan"]
+TARGET_TYPES = ["band", "spot", "level", "balance", "sibilance", "dynamics", "highpass", "reverb", "tone", "pan"]
 REVERB_AMOUNTS = {"none": 0.0, "low": 0.06, "medium": 0.14, "high": 0.25}
 
 
@@ -562,6 +606,10 @@ def solve_targets(project: dict, targets: list[dict]) -> tuple[list[dict], list[
                                  tg.get("reason") or f"{change:+.1f} dB in {fmt_hz(lo)}–{fmt_hz(hi)} on {t['name']}.",
                                  f"Band {fmt_hz(lo)}–{fmt_hz(hi)} holds {band_rel_db(b.ctx().analysis0(t)[1], lo, hi):.1f} dB "
                                  "of the track's energy."))
+            elif kind == "spot":
+                if tg.get("symptom", "harsh") != "harsh":
+                    raise ValueError("spot targets support symptom 'harsh'")
+                b.add(spot_op(b, t, float(tg["peak_hz"]), float(tg.get("target_db", HARSH_SPOT_GOAL_DB))))
             elif kind == "level":
                 b.add(level_op(b, t, rel_target=tg.get("rel_level_lu"), change_db=tg.get("change_db")))
             elif kind == "sibilance":

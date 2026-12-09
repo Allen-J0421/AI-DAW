@@ -44,7 +44,8 @@ def op_line(op: dict, track_name: str) -> str:
 
 
 METRIC_TEXT = {"band_db": "energy", "rel_level": "level vs rest of mix", "sibilance_par_db": "sibilance peaks",
-               "loudness_range": "loudness range"}
+               "loudness_range": "loudness range", "spot_db": "bright spot above its surroundings",
+               "harsh_peak_db": "highest spot in 2–5 kHz", "top_share_db": "5–16 kHz share (dull below −22)"}
 
 
 def verification_line(v: dict) -> str:
@@ -58,6 +59,10 @@ def verification_line(v: dict) -> str:
         target = f"target {e['change_db']:+.1f} ±{e.get('tol', 0.75)}"
     elif "max_change_db" in e:
         target = f"target ≤ {e['max_change_db']:+.1f}"
+    elif "max_value" in e:
+        target = f"target ≤ {e['max_value'] + e.get('tol', 0):+.1f}"
+    elif "min_value" in e:
+        target = f"target ≥ {e['min_value'] - e.get('tol', 0):+.1f}"
     elif "range" in e:
         target = f"target {e['range'][0]:+.1f} to {e['range'][1]:+.1f}"
     else:

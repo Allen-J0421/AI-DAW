@@ -76,6 +76,75 @@ def eq_for_band(freqs: np.ndarray, psd: np.ndarray, lo: float, hi: float, change
             "predicted_change_db": round(pred, 2)}
 
 
+def _spot_model(freqs: np.ndarray, psd: np.ndarray, lo: float, hi: float):
+    """Precompute what's needed to predict the 'spot' measure (analysis._residual_peak): how far the
+    1/12-octave-smoothed spectrum stands above the 1-octave-smoothed one, at the analysis grid points in
+    [lo, hi). Returns (grid, fine_idx, coarse_idx, sub_freqs, sub_psd) over the frequencies that matter."""
+    from ..audio.analysis import SPEC_FREQS
+    grid = SPEC_FREQS[(SPEC_FREQS >= lo) & (SPEC_FREQS < hi)]
+    keep = (freqs >= lo / 1.5) & (freqs < hi * 1.5)
+    sub_f, sub_p = freqs[keep], psd[keep]
+    fine = [np.where((sub_f >= f * 2 ** (-1 / 24)) & (sub_f < f * 2 ** (1 / 24)))[0] for f in grid]
+    coarse = [np.where((sub_f >= f * 2 ** -0.5) & (sub_f < f * 2 ** 0.5))[0] for f in grid]
+    return grid, fine, coarse, sub_f, sub_p
+
+
+def _spot_profile(model, gain_lin: np.ndarray | None = None) -> np.ndarray:
+    """Height in dB of every grid point above its surroundings, optionally after an EQ with power gain gain_lin."""
+    grid, fine, coarse, sub_f, sub_p = model
+    p = sub_p if gain_lin is None else sub_p * gain_lin
+    return np.array([float(dsp.db(p[fi].mean()) - dsp.db(p[ci].mean())) if len(fi) and len(ci) else -120.0
+                     for fi, ci in zip(fine, coarse)])
+
+
+def _spot_at(model, profile: np.ndarray, hz: float) -> float:
+    """Height of the spot at hz: the highest of the nearest grid point and its two neighbours."""
+    i = int(np.argmin(np.abs(np.log(model[0] / hz))))
+    return float(profile[max(0, i - 1): i + 2].max())
+
+
+def eq_for_spot(freqs: np.ndarray, psd: np.ndarray, peak_hz: float, lo: float, hi: float,
+                target_db: float, ceiling_db: float, sr: int) -> dict:
+    """Find a peaking cut that brings the spot at peak_hz down to target_db, without leaving any spot in
+    [lo, hi) at or above ceiling_db. It predicts the same spot measure the analysis uses (a narrow peak
+    against its surroundings), not a band's energy. Among cuts that reach the goal, it picks the one that
+    changes the [lo, hi) area least, so the sound around the spot is left alone; if none reaches it within
+    -12 dB, the one that gets closest."""
+    model = _spot_model(freqs, psd, lo, hi)
+    prof0 = _spot_profile(model)
+    sub_f, sub_p = model[3], model[4]
+    band = _band_mask(sub_f, lo, hi)
+    e0 = float(np.sum(sub_p[band]))
+    best, best_key = None, None
+    for f in peak_hz * 2 ** np.linspace(-1 / 12, 1 / 12, 5):
+        for q in (2.0, 3.0, 4.0, 6.0, 8.0, 10.0):
+            for g in np.arange(-0.5, -12.01, -0.25):
+                sos = dsp.rbj_sos("peak", float(f), float(g), q, sr)
+                gain_lin = 10 ** (dsp.response_db(sos, sub_f, sr) / 10)
+                prof = _spot_profile(model, gain_lin)
+                spot, top = _spot_at(model, prof, peak_hz), float(prof.max())
+                band_change = float(dsp.db(np.sum(sub_p[band] * gain_lin[band])) - dsp.db(e0))
+                reached = spot <= target_db and top < ceiling_db
+                # reached first; then the least change to the area; then the smallest cut
+                key = (0, -band_change, -g) if reached else (1, max(spot - target_db, top - ceiling_db), -band_change)
+                if best_key is None or key < best_key:
+                    best_key = key
+                    best = {"type": "peak", "freq": round(float(f), 1), "gain_db": round(float(g), 2),
+                            "q": round(float(q), 2), "predicted_spot_db": round(spot, 2),
+                            "predicted_top_db": round(top, 2), "predicted_change_db": round(band_change, 2),
+                            "reached": bool(reached)}
+                if reached:
+                    break  # deeper cuts at this frequency and width only change the area more
+    best["spot_before_db"] = round(_spot_at(model, prof0, peak_hz), 2)
+    return best
+
+
+def spot_height(freqs: np.ndarray, psd: np.ndarray, hz: float, lo: float, hi: float) -> float:
+    """Measured height of the spot at hz (used by verification, same measure as above)."""
+    model = _spot_model(freqs, psd, lo, hi)
+    return _spot_at(model, _spot_profile(model), hz)
+
+
 def _powsum(levels: np.ndarray) -> float:
     return float(dsp.db(np.sum(10 ** (levels / 10))))
 
