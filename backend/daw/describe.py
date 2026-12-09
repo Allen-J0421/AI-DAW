@@ -44,7 +44,8 @@ def op_line(op: dict, track_name: str) -> str:
 
 
 METRIC_TEXT = {"band_db": "energy", "rel_level": "level vs rest of mix", "sibilance_par_db": "sibilance peaks",
-               "loudness_range": "loudness range"}
+               "loudness_range": "loudness range",
+               "group_level": "group level (learned scale, lead vocal = 0)"}
 
 
 def verification_line(v: dict) -> str:

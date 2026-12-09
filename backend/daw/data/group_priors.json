@@ -1,0 +1,161 @@
+{
+ "dataset": "AlbumDB stems_mixed_dry",
+ "songs": [
+  "02 No More Mr Nice Guy",
+  "03 Karma",
+  "05 Diva",
+  "06 Let The Light In",
+  "07 Take On The Seas",
+  "08 An Evening To Myself",
+  "09 Great British Summer",
+  "10 It Ain't Easy (To Mend A Heart)"
+ ],
+ "excluded": [
+  "01 Extraordinary",
+  "04 Magistrates"
+ ],
+ "date": "2026-12-08",
+ "anchor": "lead_vocal",
+ "definition": "LUFS(sum of the group's processed stems) - LUFS(lead vocal), integrated loudness",
+ "groups": {
+  "backing_vocals": {
+   "median": -3.73,
+   "p25": -5.01,
+   "p75": -2.68,
+   "n": 7
+  },
+  "kick": {
+   "median": -2.68,
+   "p25": -3.64,
+   "p75": -2.19,
+   "n": 7
+  },
+  "snare": {
+   "median": -5.23,
+   "p25": -6.73,
+   "p75": -4.98,
+   "n": 7
+  },
+  "cymbals": {
+   "median": -10.09,
+   "p25": -11.42,
+   "p75": -9.41,
+   "n": 7
+  },
+  "drums_other": {
+   "median": -12.76,
+   "p25": -15.33,
+   "p75": -11.48,
+   "n": 7
+  },
+  "bass": {
+   "median": -1.83,
+   "p25": -2.69,
+   "p75": -1.6,
+   "n": 8
+  },
+  "guitars": {
+   "median": -1.12,
+   "p25": -1.44,
+   "p75": -0.11,
+   "n": 8
+  },
+  "keys": {
+   "median": -14.96,
+   "p25": -19.63,
+   "p75": -12.3,
+   "n": 7
+  },
+  "other": {
+   "median": -1.51,
+   "p25": -1.51,
+   "p75": -1.51,
+   "n": 1
+  }
+ },
+ "per_song": {
+  "02 No More Mr Nice Guy": {
+   "bass": -1.2,
+   "kick": -2.38,
+   "cymbals": -9.96,
+   "snare": -4.94,
+   "drums_other": -10.42,
+   "guitars": 0.94,
+   "keys": -9.91,
+   "backing_vocals": -5.54,
+   "lead_vocal": 0.0
+  },
+  "03 Karma": {
+   "bass": -1.81,
+   "drums_other": -19.83,
+   "kick": -4.11,
+   "cymbals": -13.44,
+   "snare": -11.68,
+   "guitars": -1.32,
+   "keys": -10.11,
+   "backing_vocals": -4.48,
+   "lead_vocal": 0.0
+  },
+  "05 Diva": {
+   "bass": -0.05,
+   "drums_other": -14.83,
+   "kick": -3.17,
+   "cymbals": -10.09,
+   "snare": -4.52,
+   "guitars": 0.95,
+   "keys": -27.7,
+   "backing_vocals": -2.76,
+   "lead_vocal": 0.0
+  },
+  "06 Let The Light In": {
+   "bass": -3.52,
+   "kick": -0.8,
+   "cymbals": -8.85,
+   "drums_other": -12.55,
+   "snare": -5.71,
+   "guitars": -1.07,
+   "keys": -17.63,
+   "backing_vocals": -2.41,
+   "lead_vocal": 0.0
+  },
+  "07 Take On The Seas": {
+   "bass": -2.42,
+   "drums_other": -9.29,
+   "kick": -2.68,
+   "cymbals": -12.02,
+   "snare": -7.76,
+   "guitars": -1.18,
+   "keys": -21.64,
+   "backing_vocals": -2.6,
+   "lead_vocal": 0.0
+  },
+  "08 An Evening To Myself": {
+   "bass": -1.86,
+   "kick": -4.22,
+   "drums_other": -15.83,
+   "cymbals": -7.01,
+   "snare": -5.23,
+   "guitars": -0.46,
+   "keys": -14.96,
+   "lead_vocal": 0.0
+  },
+  "09 Great British Summer": {
+   "bass": -1.73,
+   "kick": -2.0,
+   "cymbals": -10.82,
+   "snare": -5.02,
+   "drums_other": -12.76,
+   "guitars": -1.81,
+   "keys": -14.49,
+   "backing_vocals": -3.73,
+   "lead_vocal": 0.0
+  },
+  "10 It Ain't Easy (To Mend A Heart)": {
+   "bass": -5.27,
+   "other": -1.51,
+   "guitars": -3.27,
+   "lead_vocal": 0.0,
+   "backing_vocals": -5.62
+  }
+ }
+}

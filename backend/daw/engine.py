@@ -223,6 +223,7 @@ def verify(before: dict, after: dict, ops: list[dict]) -> list[dict]:
     """Render the changed tracks, re-measure, and check every op's expectations."""
     bctx, actx = MixContext(before), MixContext(after)
     rel_after = actx.rel_levels()
+    group_pos = None
     results = []
     for op in ops:
         for chk in op.get("expect", []) or []:
@@ -234,6 +235,12 @@ def verify(before: dict, after: dict, ops: list[dict]) -> list[dict]:
                 measured = _band_change(actx, track, chk["band"], op) if op["track"] == tid else None
             elif metric == "rel_level":
                 measured = rel_after.get(tid)
+            elif metric == "group_level":  # Experiment 2: the group's level relative to the others
+                if group_pos is None:
+                    lv = {t["id"]: actx.summary(t)["lufs"] for t in actx.live_tracks()}
+                    gmap = {t["id"]: rules.group_of(t) for t in actx.live_tracks()}
+                    group_pos = rules.group_positions(rules.group_levels(lv, gmap), chk.get("shifts"))
+                measured = group_pos.get(chk["group"])
             elif metric in ("sibilance_par_db", "loudness_range"):
                 s0 = bctx.summary(state.track_by_id(before, tid))[metric]
                 s1 = actx.summary(track)[metric]

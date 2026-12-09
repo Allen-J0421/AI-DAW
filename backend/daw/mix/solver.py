@@ -117,6 +117,43 @@ def balance_gains(items: list[dict], anchor_lufs: float = -18.0) -> dict[str, fl
     return {i: round(float(g), 1) for i, g in zip(ids, r.x)}
 
 
+def balance_groups(items: list[dict], targets: dict[str, dict], anchor_lufs: float = -18.0) -> dict[str, float]:
+    """items: {id, level0, gain, group, fixed}; targets: {group: {lo, hi, median, weight}} on the learned scale
+    (lead vocal = 0). Each group's level relative to the others is pulled into [lo, hi] and toward its median;
+    tracks of the same group are pulled toward equal loudness; a -18 LUFS mix is preferred, and among
+    equally good answers, smaller moves (kept weak: with dozens of tracks a strong move cost outweighs the group goals).
+    Returns new absolute gains per id."""
+    ids = [it["id"] for it in items]
+    L0 = np.array([it["level0"] for it in items])
+    g0 = np.array([it["gain"] for it in items])
+    fixed = np.array([it["fixed"] for it in items])
+    gnames = sorted({it["group"] for it in items})
+    member = np.array([[it["group"] == g for it in items] for g in gnames], dtype=float)  # groups x tracks
+    has_t = np.array([g in targets for g in gnames])
+    med = np.array([targets[g]["median"] if g in targets else 0.0 for g in gnames])
+    lo = np.array([targets[g]["lo"] if g in targets else 0.0 for g in gnames])
+    hi = np.array([targets[g]["hi"] if g in targets else 0.0 for g in gnames])
+    w = np.array([targets[g]["weight"] if g in targets else 0.0 for g in gnames])
+    count = member.sum(axis=1)
+
+    def objective(g):
+        L = L0 + g
+        p = 10 ** (L / 10)
+        G = 10 * np.log10(member @ p + 1e-20)
+        ref = np.mean((G - med)[has_t]) if has_t.any() else 0.0
+        x = G - ref
+        out = np.maximum(lo - x, 0) + np.maximum(x - hi, 0)
+        group_cost = np.sum((w * (out ** 2 + 0.25 * (x - med) ** 2))[has_t])
+        mean_in_group = (member @ L) / np.maximum(count, 1)
+        spread = np.sum((L - member.T @ mean_in_group) ** 2)
+        mix = 10 * np.log10(p.sum())
+        return float(group_cost + 0.3 * spread + 0.001 * np.sum((g - g0) ** 2) + 0.3 * (mix - anchor_lufs) ** 2)
+
+    bounds = [(gi, gi) if f else (-30.0, 12.0) for gi, f in zip(g0, fixed)]
+    r = optimize.minimize(objective, g0, method="L-BFGS-B", bounds=bounds)
+    return {i: round(float(g), 1) for i, g in zip(ids, r.x)}
+
+
 def deesser_params(audio: np.ndarray, sr: int, spectrum_freqs: np.ndarray, spectrum_db: np.ndarray,
                    reduce_db: float, ratio: float = 4.0) -> dict:
     """Crossover below the sibilance peak; threshold set so the loudest sibilants (99th pct of

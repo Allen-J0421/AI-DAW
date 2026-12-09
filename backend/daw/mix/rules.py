@@ -82,6 +82,58 @@ def measured_priors() -> dict:
     return _measured
 
 
+# Experiment 2: Auto mix balances groups, with targets learned from the engineer's mixes (group_priors.py).
+from .group_priors import ANCHOR as GROUP_ANCHOR, GROUP_LABELS, GROUP_OF_ROLE  # noqa: E402
+
+_groups = None
+ANCHOR_RANGE = (-1.0, 1.0)  # the anchor group (lead vocal) sits at 0 by definition; allow 1 dB either way
+
+
+def group_priors() -> dict:
+    global _groups
+    if _groups is None:
+        try:
+            _groups = json.loads((config.DATA_DIR / "group_priors.json").read_text())
+        except FileNotFoundError:
+            _groups = {"groups": {}}
+    return _groups
+
+
+def group_of(track: dict) -> str:
+    return GROUP_OF_ROLE.get(track["role"], "other")
+
+
+def group_target(group: str) -> dict | None:
+    """(p25, median, p75) of a group's level against the lead vocal, learned from real mixes.
+    Groups with no data use the 'other' group's numbers; None if there is nothing to use."""
+    if group == GROUP_ANCHOR:
+        return {"p25": ANCHOR_RANGE[0], "median": 0.0, "p75": ANCHOR_RANGE[1], "n": None}
+    g = group_priors().get("groups", {})
+    return g.get(group) or g.get("other")
+
+
+def group_levels(levels: dict[str, float], groups: dict[str, str]) -> dict[str, float]:
+    """Loudness of each group: the power sum of its tracks' levels."""
+    acc: dict[str, float] = {}
+    for tid, lv in levels.items():
+        if lv is None or not np.isfinite(lv):
+            continue
+        acc[groups[tid]] = acc.get(groups[tid], 0.0) + 10 ** (lv / 10)
+    return {g: float(10 * np.log10(v)) for g, v in acc.items() if v > 0}
+
+
+def group_positions(glev: dict[str, float], shifts: dict[str, float] | None = None) -> dict[str, float]:
+    """Each group's level relative to the others, on the learned scale: G_k minus the common reference
+    A = mean over groups of (G_k - target_k). A group exactly on its learned level reads its median."""
+    shifts = shifts or {}
+    tg = {g: group_target(g) for g in glev}
+    tg = {g: t for g, t in tg.items() if t}
+    if not tg:
+        return {}
+    ref = float(np.mean([glev[g] - (tg[g]["median"] + shifts.get(g, 0.0)) for g in tg]))
+    return {g: glev[g] - ref for g in tg}
+
+
 def prior_for(role: str) -> dict:
     m = measured_priors().get("roles", {}).get(role)
     if m:
@@ -349,37 +401,56 @@ def space_pass(b: Builder, tids: list[str]):
 
 
 def balance_pass(b: Builder, movable: list[str], shifts: dict[str, float] | None = None, anchor: float = -18.0):
+    """Experiment 2: balance by group. Each group (lead vocal, backing vocals, kick, snare, cymbals, other drums,
+    bass, guitars, keys, ...) is aimed at its level relative to the others as learned from the engineer's mixes
+    of other songs; tracks of the same group share the group's level equally. Intent shifts move a group."""
     shifts = shifts or {}
     ctx = b.ctx()
-    items, rel_before = [], ctx.rel_levels()
+    items = []
     for t in ctx.live_tracks():
         s0, _ = ctx.analysis0(t)
         if s0["lufs"] is None:
             continue
-        pr = prior_for(t["role"])
-        sh = shifts.get(t["id"], 0.0)
-        items.append({"id": t["id"], "level0": s0["lufs"], "gain": t["gain_db"], "lo": pr["p25"] + sh,
-                      "hi": pr["p75"] + sh, "target": pr["median"] + sh, "weight": ctx.priority(t),
+        items.append({"id": t["id"], "level0": s0["lufs"], "gain": t["gain_db"], "group": group_of(t),
+                      "weight": ctx.priority(t),
                       "fixed": t["id"] not in movable or state.is_locked(b.original, t["id"], "gain_db")})
     if len(items) < 2:
         return
-    gains = solver.balance_gains(items, anchor)
-    levels_after = {it["id"]: it["level0"] + gains[it["id"]] for it in items}
-    rel_after = solver.rel_levels(levels_after)
+    gshift: dict[str, list[float]] = {}
+    for it in items:
+        if it["id"] in shifts:
+            gshift.setdefault(it["group"], []).append(float(shifts[it["id"]]))
+    gshift_mean = {g: float(np.mean(v)) for g, v in gshift.items()}
+    targets = {}
+    for g in {it["group"] for it in items}:
+        tg = group_target(g)
+        if tg:
+            sh = gshift_mean.get(g, 0.0)
+            targets[g] = {"lo": tg["p25"] + sh, "hi": tg["p75"] + sh, "median": tg["median"] + sh,
+                          "weight": max(it["weight"] for it in items if it["group"] == g)}
+    gains = solver.balance_groups(items, targets, anchor)
+    groups = {it["id"]: it["group"] for it in items}
+    before = group_positions(group_levels({it["id"]: it["level0"] + it["gain"] for it in items}, groups), gshift_mean)
+    after = group_positions(group_levels({it["id"]: it["level0"] + gains[it["id"]] for it in items}, groups), gshift_mean)
+    sizes = {g: sum(1 for it in items if it["group"] == g) for g in targets}
     for it in items:
         if it["fixed"] or abs(gains[it["id"]] - it["gain"]) < 0.5:
             continue
-        t = b.track(it["id"])
-        pr = prior_for(t["role"])
-        sh = shifts.get(t["id"], 0.0)
-        status = ("below" if rel_before[t["id"]] < it["lo"] else "above" if rel_before[t["id"]] > it["hi"] else "inside")
+        t, g = b.track(it["id"]), it["group"]
+        if g not in targets:
+            continue
+        tg, sh = targets[g], gshift_mean.get(g, 0.0)
+        n = sizes[g]
         b.add(make_op(t, "gain_db", gains[it["id"]],
-                      f"Balance: set the {label(t)} to about {rel_after[t['id']]:+.1f} LU relative to the rest of the mix "
-                      f"(typical for {a_label(t)}: {pr['p25']:+.1f} to {pr['p75']:+.1f} LU"
-                      + (f", shifted {sh:+.1f} LU by your intent" if sh else "") + ").",
-                      f"Now {rel_before[t['id']]:+.1f} LU relative to the rest ({status} the range). Prior: {pr['source']}.",
-                      [{"metric": "rel_level", "track": t["id"], "range": [it["lo"], it["hi"]]}],
-                      predicted={"rel_level": round(rel_after[t["id"]], 2)}))
+                      f"Balance by group: the {GROUP_LABELS.get(g, g)}" + (f" ({n} tracks together)" if n > 1 else "")
+                      + f" set to about {after.get(g, 0):+.1f} dB on the learned scale (lead vocal = 0; typical "
+                      f"{tg['lo']:+.1f} to {tg['hi']:+.1f}" + (f", shifted {sh:+.1f} by your intent" if sh else "")
+                      + ")" + ("; tracks in the group share its level equally." if n > 1 else "."),
+                      f"Group now at {before.get(g, 0):+.1f}. Targets learned from the engineer's mixes of "
+                      f"{len(group_priors().get('songs', []))} other AlbumDB songs.",
+                      [{"metric": "group_level", "track": t["id"], "group": g, "range": [tg["lo"], tg["hi"]],
+                        "shifts": gshift_mean, "tol": 0.5}],
+                      predicted={"group_level": round(after.get(g, 0.0), 2)}))
 
 
 def baseline(project: dict, scope: list[str] | None = None, shifts: dict | None = None,
