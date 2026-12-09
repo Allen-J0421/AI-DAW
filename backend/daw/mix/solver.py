@@ -103,6 +103,13 @@ def _spot_at(model, profile: np.ndarray, hz: float) -> float:
     return float(profile[max(0, i - 1): i + 2].max())
 
 
+def _max_q() -> float:
+    """The narrowest EQ band the app's safe limits allow (state validation), so the solver never proposes a
+    setting the validator will block."""
+    from .. import state
+    return float(state.LIMITS["eq.q"][1])
+
+
 def eq_for_spot(freqs: np.ndarray, psd: np.ndarray, peak_hz: float, lo: float, hi: float,
                 target_db: float, ceiling_db: float, sr: int) -> dict:
     """Find a peaking cut that brings the spot at peak_hz down to target_db, without leaving any spot in
@@ -117,7 +124,7 @@ def eq_for_spot(freqs: np.ndarray, psd: np.ndarray, peak_hz: float, lo: float, h
     e0 = float(np.sum(sub_p[band]))
     best, best_key = None, None
     for f in peak_hz * 2 ** np.linspace(-1 / 12, 1 / 12, 5):
-        for q in (2.0, 3.0, 4.0, 6.0, 8.0, 10.0):
+        for q in [q for q in (2.0, 3.0, 4.0, 6.0, 8.0) if q <= _max_q()]:
             for g in np.arange(-0.5, -12.01, -0.25):
                 sos = dsp.rbj_sos("peak", float(f), float(g), q, sr)
                 gain_lin = 10 ** (dsp.response_db(sos, sub_f, sr) / 10)
