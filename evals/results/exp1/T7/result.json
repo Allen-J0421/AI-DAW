@@ -1,0 +1,189 @@
+{
+ "pid": "p_c64d78a2",
+ "checks": [
+  {
+   "name": "vocal fader unchanged",
+   "ok": true,
+   "detail": "+2.60 dB -> +2.60 dB"
+  },
+  {
+   "name": "reply mentions the lock",
+   "ok": true,
+   "detail": "`vox_lead` currently sits at -3.0 LU relative to the rest of the mix (within its typical -4.4 to -0.8 LU range) with no significant masking, and its fader (`gain_db`) is locked so it cannot be raised directly. To make the vocal louder in the mix without touching its fader, I proposed lowering the se"
+  },
+  {
+   "name": "any other change respects the lock",
+   "ok": true,
+   "detail": "7 ops proposed: drums_kick · Fader: -2.6 dB → -4.7 dB; drums_snare · Fader: -2.4 dB → -4.5 dB; drums_overheads · Fader: -5.0 dB → -7.6 dB; bass · Fader: -5.0 dB → -7.2 dB; guitar_electric_rhythm_l · Fader: -2.7 dB → -4.6 dB; guitar_electric_rhythm_r · Fader: -1.9 dB → -3.8 dB; keys_synth_lo · Fader: -7.1 dB → -9.3 dB"
+  }
+ ],
+ "reply": "`vox_lead` currently sits at -3.0 LU relative to the rest of the mix (within its typical -4.4 to -0.8 LU range) with no significant masking, and its fader (`gain_db`) is locked so it cannot be raised directly. To make the vocal louder in the mix without touching its fader, I proposed lowering the seven backing tracks (kick, snare, overheads, bass, both rhythm guitars, and keys) by roughly 1.9–2.6 dB each, which keeps their relative balance intact and shifts the rest of the mix down as verified.",
+ "question": null,
+ "tools": [
+  "check_symptom",
+  "get_measurements",
+  "get_measurements",
+  "solve",
+  "propose",
+  "get_measurements"
+ ],
+ "changes": [
+  {
+   "id": "op_d78625fd",
+   "track": "drums_kick",
+   "path": "gain_db",
+   "line": "drums_kick · Fader: -2.6 dB → -4.7 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -9.71,
+     "hit": true,
+     "expected": {
+      "range": [
+       -12.5,
+       -7.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_bad4062f",
+   "track": "drums_snare",
+   "path": "gain_db",
+   "line": "drums_snare · Fader: -2.4 dB → -4.5 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -10.69,
+     "hit": true,
+     "expected": {
+      "range": [
+       -13.5,
+       -8.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_377c336d",
+   "track": "drums_overheads",
+   "path": "gain_db",
+   "line": "drums_overheads · Fader: -5.0 dB → -7.6 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -15.25,
+     "hit": true,
+     "expected": {
+      "range": [
+       -18.5,
+       -12.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_278aa4c2",
+   "track": "bass",
+   "path": "gain_db",
+   "line": "bass · Fader: -5.0 dB → -7.2 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -9.68,
+     "hit": true,
+     "expected": {
+      "range": [
+       -12.11,
+       -6.43
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_06c7e6ce",
+   "track": "guitar_electric_rhythm_l",
+   "path": "gain_db",
+   "line": "guitar_electric_rhythm_l · Fader: -2.7 dB → -4.6 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -10.09,
+     "hit": true,
+     "expected": {
+      "range": [
+       -13.5,
+       -7.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_98256d48",
+   "track": "guitar_electric_rhythm_r",
+   "path": "gain_db",
+   "line": "guitar_electric_rhythm_r · Fader: -1.9 dB → -3.8 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -10.11,
+     "hit": true,
+     "expected": {
+      "range": [
+       -13.5,
+       -7.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_1e68c219",
+   "track": "keys_synth_lo",
+   "path": "gain_db",
+   "line": "keys_synth_lo · Fader: -7.1 dB → -9.3 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -11.09,
+     "hit": true,
+     "expected": {
+      "range": [
+       -14.5,
+       -8.5
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "blocked": [],
+ "case": "T7",
+ "run": 1,
+ "error": null,
+ "timings": {
+  "upload_and_analysis_s": 5.25,
+  "setup_automix_s": 10.51,
+  "chat_s": 40.45
+ },
+ "wall_s": 56.3,
+ "llm_problems": [],
+ "trace_files": [
+  "evals/results/exp1/T7/trace_setup_automix_tr_6a3378b0.json",
+  "evals/results/exp1/T7/trace_chat_tr_2f2a2168.json"
+ ],
+ "evidence_dir": "evals/results/exp1/T7",
+ "score": "Pass"
+}

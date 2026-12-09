@@ -1,0 +1,206 @@
+{
+ "id": "tr_7f536066",
+ "project_id": "p_ca386b29",
+ "mode": "planning",
+ "model": "gemini-4-hydrogen",
+ "user_input": "vocal forward",
+ "started_at": 1796803613.088,
+ "events": [
+  {
+   "t": 5.319,
+   "kind": "baseline",
+   "ops": [
+    "vox_lead · De-esser: off → 4.0 kHz+, -35 dB, 4:1",
+    "drums_kick · High-pass: off → 30 Hz",
+    "drums_snare · High-pass: off → 80 Hz",
+    "drums_overheads · High-pass: off → 150 Hz",
+    "guitar_electric_rhythm_l · High-pass: off → 100 Hz",
+    "guitar_electric_rhythm_r · High-pass: off → 100 Hz",
+    "vox_lead · Compressor: off → 3.5:1 @ -22 dB, 8/120 ms",
+    "keys_synth_lo · Compressor: off → 3.5:1 @ -21 dB, 15/150 ms",
+    "guitar_electric_rhythm_l · Pan: C → L40",
+    "guitar_electric_rhythm_r · Pan: C → R40",
+    "vox_lead · Reverb send: 0.00 → 0.12",
+    "drums_snare · Reverb send: 0.00 → 0.08",
+    "drums_overheads · Reverb send: 0.00 → 0.05",
+    "guitar_electric_rhythm_l · Reverb send: 0.00 → 0.08",
+    "guitar_electric_rhythm_r · Reverb send: 0.00 → 0.08",
+    "keys_synth_lo · Reverb send: 0.00 → 0.12",
+    "vox_lead · Fader: +0.0 dB → +1.3 dB",
+    "drums_kick · Fader: +0.0 dB → -1.9 dB",
+    "drums_snare · Fader: +0.0 dB → -3.4 dB",
+    "drums_overheads · Fader: +0.0 dB → -7.0 dB",
+    "bass · Fader: +0.0 dB → -3.6 dB",
+    "guitar_electric_rhythm_l · Fader: +0.0 dB → -3.0 dB",
+    "guitar_electric_rhythm_r · Fader: +0.0 dB → -2.1 dB",
+    "keys_synth_lo · Fader: +0.0 dB → -17.4 dB"
+   ]
+  },
+  {
+   "t": 5.319,
+   "kind": "llm_request",
+   "system": "You are the mix planner inside an AI-native DAW. You never generate music and never set numbers directly.\nRead the musician's intent and the measurements, then return a JSON plan that steers the rule-based mix:\n- focus_track: the track that should lead (empty string if none stands out).\n- level_shifts: move a track's balance target, in LU relative to its typical range (-4 to +4). \"vocal forward\" → lead vocal +1.5 to +2.5.\n- priority_overrides: priority 0–1 when the intent changes who leads (e.g. a guitar solo song).\n- tone: descriptor words per track, only when the intent asks for a tone (warm, bright, dark, airy, full, thinner, clear, present, less_harsh, less_boomy).\n- skip: setting groups the plan should not touch on a track (e.g. reverb_send on drums for a dry style). Groups: gain_db, pan, reverb_send, hpf, eq, compressor, deesser.\n- summary: 2–4 plain sentences to the musician explaining the plan and the main problems found.\nOnly use track ids from the context. Keep the plan minimal: no shifts or tone unless the intent or a measurement calls for it.",
+   "prompt": "Intent: vocal forward\n\nTracks (id | name | role | priority | level vs rest of mix | typical range | chain):\n- t_be3dcc11 | vox_lead | lead_vocal | 1.00 | -6.8 LU (below) | -4.4..-0.8 | fader +0.0 dB\n- t_ec64cc2c | drums_kick | kick | 0.80 | -10.8 LU (in range) | -11.0..-6.0 | fader +0.0 dB\n- t_4d868275 | drums_snare | snare | 0.75 | -12.1 LU (below) | -12.0..-7.0 | fader +0.0 dB\n- t_f969ebe3 | drums_overheads | overheads | 0.50 | -13.0 LU (in range) | -17.0..-11.0 | fader +0.0 dB\n- t_1252bf77 | bass | bass | 0.80 | -8.2 LU (in range) | -10.6..-4.9 | fader +0.0 dB\n- t_0a971d2c | guitar_electric_rhythm_l | electric_guitar | 0.55 | -11.3 LU (in range) | -12.0..-6.0 | fader +0.0 dB\n- t_af54faeb | guitar_electric_rhythm_r | electric_guitar | 0.55 | -12.2 LU (below) | -12.0..-6.0 | fader +0.0 dB\n- t_7a858ef1 | keys_synth_lo | keys | 0.50 | -2.0 LU (above) | -13.0..-7.0 | fader +0.0 dB\nRoles available: lead_vocal, backing_vocal, drums, kick, snare, overheads, bass, electric_guitar, acoustic_guitar, keys, synth_pad, synth_lead, strings, other\n\nRule-based baseline (before your plan):\n- vox_lead · De-esser: off → 4.0 kHz+, -35 dB, 4:1\n- drums_kick · High-pass: off → 30 Hz\n- drums_snare · High-pass: off → 80 Hz\n- drums_overheads · High-pass: off → 150 Hz\n- guitar_electric_rhythm_l · High-pass: off → 100 Hz\n- guitar_electric_rhythm_r · High-pass: off → 100 Hz\n- vox_lead · Compressor: off → 3.5:1 @ -22 dB, 8/120 ms\n- keys_synth_lo · Compressor: off → 3.5:1 @ -21 dB, 15/150 ms\n- guitar_electric_rhythm_l · Pan: C → L40\n- guitar_electric_rhythm_r · Pan: C → R40\n- vox_lead · Reverb send: 0.00 → 0.12\n- drums_snare · Reverb send: 0.00 → 0.08\n- drums_overheads · Reverb send: 0.00 → 0.05\n- guitar_electric_rhythm_l · Reverb send: 0.00 → 0.08\n- guitar_electric_rhythm_r · Reverb send: 0.00 → 0.08\n- keys_synth_lo · Reverb send: 0.00 → 0.12\n- vox_lead · Fader: +0.0 dB → +1.3 dB\n- drums_kick · Fader: +0.0 dB → -1.9 dB\n- drums_snare · Fader: +0.0 dB → -3.4 dB\n- drums_overheads · Fader: +0.0 dB → -7.0 dB\n- bass · Fader: +0.0 dB → -3.6 dB\n- guitar_electric_rhythm_l · Fader: +0.0 dB → -3.0 dB\n- guitar_electric_rhythm_r · Fader: +0.0 dB → -2.1 dB\n- keys_synth_lo · Fader: +0.0 dB → -17.4 dB"
+  },
+  {
+   "t": 10.015,
+   "kind": "llm_response",
+   "plan": {
+    "focus_track": "t_be3dcc11",
+    "level_shifts": [
+     {
+      "track": "t_be3dcc11",
+      "shift_lu": 2,
+      "why": "Push the lead vocal forward above the mix as requested."
+     }
+    ],
+    "priority_overrides": [],
+    "tone": [],
+    "skip": [],
+    "summary": "The lead vocal starts below its typical level while the low synth keys sit far above their target range and mask the mix. The plan keeps the lead vocal as the focus and boosts its target balance forward while letting the baseline pull the synth down, pan the rhythm guitars wide, and apply cleanup high-pass filtering and compression. This clears space in the midrange so the vocal sits clearly on top of the drums, bass, and guitars."
+   }
+  },
+  {
+   "t": 10.137,
+   "kind": "rules",
+   "ops": [
+    "vox_lead · De-esser: off → 4.0 kHz+, -35 dB, 4:1",
+    "drums_kick · High-pass: off → 30 Hz",
+    "drums_snare · High-pass: off → 80 Hz",
+    "drums_overheads · High-pass: off → 150 Hz",
+    "guitar_electric_rhythm_l · High-pass: off → 100 Hz",
+    "guitar_electric_rhythm_r · High-pass: off → 100 Hz",
+    "vox_lead · Compressor: off → 3.5:1 @ -22 dB, 8/120 ms",
+    "keys_synth_lo · Compressor: off → 3.5:1 @ -21 dB, 15/150 ms",
+    "guitar_electric_rhythm_l · Pan: C → L40",
+    "guitar_electric_rhythm_r · Pan: C → R40",
+    "vox_lead · Reverb send: 0.00 → 0.12",
+    "drums_snare · Reverb send: 0.00 → 0.08",
+    "drums_overheads · Reverb send: 0.00 → 0.05",
+    "guitar_electric_rhythm_l · Reverb send: 0.00 → 0.08",
+    "guitar_electric_rhythm_r · Reverb send: 0.00 → 0.08",
+    "keys_synth_lo · Reverb send: 0.00 → 0.12",
+    "vox_lead · Fader: +0.0 dB → +2.7 dB",
+    "drums_kick · Fader: +0.0 dB → -2.6 dB",
+    "drums_snare · Fader: +0.0 dB → -4.0 dB",
+    "drums_overheads · Fader: +0.0 dB → -7.6 dB",
+    "bass · Fader: +0.0 dB → -4.3 dB",
+    "guitar_electric_rhythm_l · Fader: +0.0 dB → -3.6 dB",
+    "guitar_electric_rhythm_r · Fader: +0.0 dB → -2.8 dB",
+    "keys_synth_lo · Fader: +0.0 dB → -18.1 dB"
+   ],
+   "skipped": []
+  },
+  {
+   "t": 10.139,
+   "kind": "propose",
+   "changeset": "cs_ee872b81",
+   "ops": 24,
+   "verification": [
+    {
+     "track_name": "vox_lead",
+     "metric": "sibilance_par_db",
+     "measured": -1.94,
+     "hit": true
+    },
+    {
+     "track_name": "drums_snare",
+     "metric": "band_db",
+     "measured": -13.5,
+     "hit": true
+    },
+    {
+     "track_name": "drums_overheads",
+     "metric": "band_db",
+     "measured": -11.19,
+     "hit": true
+    },
+    {
+     "track_name": "guitar_electric_rhythm_l",
+     "metric": "band_db",
+     "measured": -10.72,
+     "hit": true
+    },
+    {
+     "track_name": "guitar_electric_rhythm_r",
+     "metric": "band_db",
+     "measured": -10.72,
+     "hit": true
+    },
+    {
+     "track_name": "vox_lead",
+     "metric": "loudness_range",
+     "measured": -6.23,
+     "hit": true
+    },
+    {
+     "track_name": "keys_synth_lo",
+     "metric": "loudness_range",
+     "measured": -3.35,
+     "hit": true
+    },
+    {
+     "track_name": "vox_lead",
+     "metric": "group_level",
+     "measured": 1.96,
+     "hit": true
+    },
+    {
+     "track_name": "drums_kick",
+     "metric": "group_level",
+     "measured": -2.71,
+     "hit": true
+    },
+    {
+     "track_name": "drums_snare",
+     "metric": "group_level",
+     "measured": -5.2,
+     "hit": true
+    },
+    {
+     "track_name": "drums_overheads",
+     "metric": "group_level",
+     "measured": -10.03,
+     "hit": true
+    },
+    {
+     "track_name": "bass",
+     "metric": "group_level",
+     "measured": -1.88,
+     "hit": true
+    },
+    {
+     "track_name": "guitar_electric_rhythm_l",
+     "metric": "group_level",
+     "measured": -1.15,
+     "hit": true
+    },
+    {
+     "track_name": "guitar_electric_rhythm_r",
+     "metric": "group_level",
+     "measured": -1.15,
+     "hit": true
+    },
+    {
+     "track_name": "keys_synth_lo",
+     "metric": "group_level",
+     "measured": -14.87,
+     "hit": true
+    }
+   ],
+   "blocked": []
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 2557,
+  "output_tokens": 156,
+  "thinking_tokens": 794,
+  "llm_calls": 1
+ },
+ "outcome": {
+  "status": "proposed",
+  "changeset": "cs_ee872b81",
+  "ops": 24
+ },
+ "duration_s": 10.14
+}

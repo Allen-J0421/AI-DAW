@@ -1,0 +1,256 @@
+{
+ "id": "tr_e9fdaf29",
+ "project_id": "p_0e88061e",
+ "mode": "instruction",
+ "model": "gemini-4-hydrogen",
+ "user_input": "make it sound better",
+ "started_at": 1796803687.209,
+ "events": [
+  {
+   "t": 0.006,
+   "kind": "llm_request",
+   "system": "You are the mix engineer assistant inside an AI-native DAW. The musician makes creative decisions;\nyou handle production engineering (balance, EQ, dynamics, masking, space). You never generate music.\n\nHow you work:\n- You cannot hear audio. You see measurements as text. Trust them over guesses.\n- You never invent setting values. Numbers come from the `solve` tool; you choose targets (what should change and by how much, in dB or LU).\n- Level first: if a part is buried or too loud, fix its level before EQ. Each change must earn its place: prefer the smallest change that fixes the problem.\n- Conflicts are settled by priority: the less important part gives way. The lead vocal usually has the highest priority.\n- If a clash is between two parts in the same register and EQ can only reduce it, say it may be an arrangement issue.\n- Locked settings cannot be changed. If the user rejected a similar change before, mention it before proposing it again.\n- Changes are only proposed. The user accepts or rejects each one; you can never apply them.\n- If the request is ambiguous (which track? what problem?), ask one short question with `ask_user`.\n- Requests outside mixing (writing music, generating stems, unrelated topics): decline briefly and say what you can do.\n\nSymptom guide (what people say → likely cause → preferred fix):\n- muddy: low-mid build-up 200–500 Hz across parts → cut low-mids or high-pass lower-priority parts, not the focal part's body.\n- boomy: kick/bass overlap or low resonance → decide who owns the low end, cut the other; high-pass the rest.\n- boxy: narrow resonance 300–800 Hz → narrow cut.\n- harsh: upper-mid peaks 2–5 kHz → narrow cut (de-essing is the wrong tool).\n- sibilant: S/T sounds 5–10 kHz → de-esser (a static high cut dulls the part).\n- thin: missing body around the fundamental → undo high-pass, small boost 100–300 Hz.\n- dull: little energy above 5 kHz → tone 'bright'.\n- buried: too low or masked → level first, then make room on competing parts.\n- too_loud: above its typical range → lower the level.\n- flat / lifeless: over-compression → lighter compression.\n- dry / washy: too little / too much reverb send.\nDefects (muddy, harsh, sibilant...) need evidence: if check_symptom says likely=false, tell the user what was measured and ask before changing anything.\nPreferences (buried, too_loud, dry, washy; preference=true) are the user's call: propose the modest step check_symptom suggests even when measurements look typical, and mention where the track sits vs. its typical range.\n\nTools: get_measurements (numbers), check_symptom (evidence + suggested targets), solve (targets → proposed ops, applies nothing),\npropose (op ids → pending changeset for the user, automatically rendered and re-measured; returns hit/miss), ask_user.\nTypical flow: check_symptom → solve (its suggested targets, adjusted if needed) → propose → read the verification → stop, or adjust once.\nFinish with 1–3 plain sentences for the user: what you changed and why, what the measurement showed, anything you could not do.",
+   "prompt": "Intent: (none given)\n\nTracks (id | name | role | priority | level vs rest of mix | typical range | chain):\n- t_d7fdd2d5 | vox_lead | lead_vocal | 1.00 | -3.9 LU (in range) | -4.4..-0.8 | fader +1.3 dB, comp 3.5:1, de-esser, reverb 0.12\n- t_b98dc6c6 | drums_kick | kick | 0.80 | -7.2 LU (in range) | -11.0..-6.0 | fader -1.9 dB, HPF 30 Hz\n- t_bed81edd | drums_snare | snare | 0.75 | -10.1 LU (in range) | -12.0..-7.0 | fader -3.4 dB, HPF 80 Hz, reverb 0.08\n- t_3fc5cf75 | drums_overheads | overheads | 0.50 | -15.2 LU (in range) | -17.0..-11.0 | fader -7.0 dB, HPF 150 Hz, reverb 0.05\n- t_b4572c04 | bass | bass | 0.80 | -6.2 LU (in range) | -10.6..-4.9 | fader -3.6 dB\n- t_25ed4e12 | guitar_electric_rhythm_l | electric_guitar | 0.55 | -9.0 LU (in range) | -12.0..-6.0 | fader -3.0 dB, HPF 100 Hz, reverb 0.08\n- t_af203837 | guitar_electric_rhythm_r | electric_guitar | 0.55 | -8.9 LU (in range) | -12.0..-6.0 | fader -2.1 dB, HPF 100 Hz, reverb 0.08\n- t_b53a5368 | keys_synth_lo | keys | 0.50 | -20.1 LU (below) | -13.0..-7.0 | fader -17.4 dB, comp 3.5:1, reverb 0.12\nRoles available: lead_vocal, backing_vocal, drums, kick, snare, overheads, bass, electric_guitar, acoustic_guitar, keys, synth_pad, synth_lead, strings, other\n\nRecent conversation:\nuser: make it sound better\n\nUser instruction: make it sound better"
+  },
+  {
+   "t": 2.423,
+   "kind": "llm_response",
+   "step": 0,
+   "text": "",
+   "calls": [
+    {
+     "name": "get_measurements",
+     "args": {
+      "tracks": [
+       "all"
+      ],
+      "kind": "masking"
+     }
+    },
+    {
+     "name": "get_measurements",
+     "args": {
+      "tracks": [
+       "all"
+      ],
+      "kind": "levels"
+     }
+    }
+   ]
+  },
+  {
+   "t": 2.436,
+   "kind": "tool",
+   "name": "get_measurements",
+   "args": {
+    "tracks": [
+     "all"
+    ],
+    "kind": "masking"
+   },
+   "result": {
+    "result": "drums_snare masked by bass in 120–250 Hz: score 0.20, masker louder on 62% of frames, median diff +2.5 dB\ndrums_overheads masked by bass in 250–500 Hz: score 0.38, masker louder on 82% of frames, median diff +8.3 dB\ndrums_overheads masked by bass in 500–1k Hz: score 0.23, masker louder on 55% of frames, median diff +0.6 dB\nguitar_electric_rhythm_l masked by bass in 120–250 Hz: score 0.37, masker louder on 70% of frames, median diff +3.0 dB\nguitar_electric_rhythm_l masked by guitar_electric_rhythm_r in 120–250 Hz: score 0.24, masker louder on 42% of frames, median diff -0.7 dB\nguitar_electric_rhythm_l masked by guitar_electric_rhythm_r in 250–500 Hz: score 0.27, masker louder on 47% of frames, median diff -0.2 dB\nguitar_electric_rhythm_r masked by bass in 120–250 Hz: score 0.38, masker louder on 74% of frames, median diff +3.6 dB\nguitar_electric_rhythm_r masked by guitar_electric_rhythm_l in 120–250 Hz: score 0.27, masker louder on 51% of frames, median diff +0.0 dB\nguitar_electric_rhythm_r masked by guitar_electric_rhythm_l in 250–500 Hz: score 0.28, masker louder on 46% of frames, median diff -0.2 dB\nkeys_synth_lo masked by bass in 120–250 Hz: score 0.24, masker louder on 92% of frames, median diff +19.0 dB\nkeys_synth_lo masked by bass in 250–500 Hz: score 0.27, masker louder on 71% of frames, median diff +4.4 dB\nkeys_synth_lo masked by guitar_electric_rhythm_l in 250–500 Hz: score 0.30, masker louder on 77% of frames, median diff +10.8 dB\nkeys_synth_lo masked by guitar_electric_rhythm_r in 250–500 Hz: score 0.29, masker louder on 73% of frames, median diff +11.8 dB"
+   }
+  },
+  {
+   "t": 2.447,
+   "kind": "tool",
+   "name": "get_measurements",
+   "args": {
+    "tracks": [
+     "all"
+    ],
+    "kind": "levels"
+   },
+   "result": {
+    "result": "vox_lead: -23.26 LUFS, -3.9 LU vs rest (in range); typical -4.4 to -0.8 LU [measured (MUSDB18-7, n=144)]; peak -11.75 dBFS\ndrums_kick: -25.83 LUFS, -7.2 LU vs rest (in range); typical -11.0 to -6.0 LU [default (not measured)]; peak -5.68 dBFS\ndrums_snare: -28.42 LUFS, -10.1 LU vs rest (in range); typical -12.0 to -7.0 LU [default (not measured)]; peak -6.35 dBFS\ndrums_overheads: -33.25 LUFS, -15.2 LU vs rest (in range); typical -17.0 to -11.0 LU [default (not measured)]; peak -10.64 dBFS\nbass: -25.0 LUFS, -6.2 LU vs rest (in range); typical -10.6 to -4.9 LU [measured (MUSDB18-7, n=144)]; peak -12.82 dBFS\nguitar_electric_rhythm_l: -27.37 LUFS, -9.0 LU vs rest (in range); typical -12.0 to -6.0 LU [default (not measured)]; peak -11.43 dBFS\nguitar_electric_rhythm_r: -27.29 LUFS, -8.9 LU vs rest (in range); typical -12.0 to -6.0 LU [default (not measured)]; peak -12.08 dBFS\nkeys_synth_lo: -37.99 LUFS, -20.1 LU vs rest (below); typical -13.0 to -7.0 LU [default (not measured)]; peak -28.39 dBFS"
+   }
+  },
+  {
+   "t": 4.943,
+   "kind": "llm_response",
+   "step": 1,
+   "text": "",
+   "calls": [
+    {
+     "name": "check_symptom",
+     "args": {
+      "symptom": "muddy",
+      "track": "mix"
+     }
+    },
+    {
+     "name": "check_symptom",
+     "args": {
+      "track": "mix",
+      "symptom": "harsh"
+     }
+    },
+    {
+     "name": "check_symptom",
+     "args": {
+      "track": "mix",
+      "symptom": "boomy"
+     }
+    }
+   ]
+  },
+  {
+   "t": 4.943,
+   "kind": "tool",
+   "name": "check_symptom",
+   "args": {
+    "symptom": "muddy",
+    "track": "mix"
+   },
+   "result": {
+    "track": "mix",
+    "symptom": "muddy",
+    "likely": true,
+    "strength": 0.6,
+    "evidence": "Biggest contributors to 200 Hz–500 Hz: vox_lead -4.7 dB, guitar_electric_rhythm_l -6.3 dB, guitar_electric_rhythm_r -6.4 dB, drums_snare -9.4 dB.",
+    "suggested_targets": [
+     {
+      "type": "band",
+      "track": "t_25ed4e12",
+      "band_hz": [
+       200,
+       500
+      ],
+      "change_db": -2.5
+     },
+     {
+      "type": "band",
+      "track": "t_af203837",
+      "band_hz": [
+       200,
+       500
+      ],
+      "change_db": -2.5
+     }
+    ]
+   }
+  },
+  {
+   "t": 4.944,
+   "kind": "tool",
+   "name": "check_symptom",
+   "args": {
+    "track": "mix",
+    "symptom": "harsh"
+   },
+   "result": {
+    "track": "mix",
+    "symptom": "harsh",
+    "likely": true,
+    "strength": 0.6,
+    "evidence": "Biggest contributors to 2.0 kHz–5.0 kHz: drums_overheads -4.6 dB, vox_lead -6.2 dB, drums_snare -6.6 dB, drums_kick -12.1 dB.",
+    "suggested_targets": [
+     {
+      "type": "band",
+      "track": "t_3fc5cf75",
+      "band_hz": [
+       2000,
+       5000
+      ],
+      "change_db": -2.0
+     },
+     {
+      "type": "band",
+      "track": "t_bed81edd",
+      "band_hz": [
+       2000,
+       5000
+      ],
+      "change_db": -2.0
+     }
+    ]
+   }
+  },
+  {
+   "t": 4.944,
+   "kind": "tool",
+   "name": "check_symptom",
+   "args": {
+    "track": "mix",
+    "symptom": "boomy"
+   },
+   "result": {
+    "track": "mix",
+    "symptom": "boomy",
+    "likely": true,
+    "strength": 0.6,
+    "evidence": "Biggest contributors to 60 Hz–200 Hz: bass -2.4 dB, drums_kick -5.1 dB, guitar_electric_rhythm_l -13.5 dB, guitar_electric_rhythm_r -13.8 dB.",
+    "suggested_targets": [
+     {
+      "type": "band",
+      "track": "t_b4572c04",
+      "band_hz": [
+       60,
+       200
+      ],
+      "change_db": -2.5
+     },
+     {
+      "type": "band",
+      "track": "t_b98dc6c6",
+      "band_hz": [
+       60,
+       200
+      ],
+      "change_db": -2.5
+     }
+    ]
+   }
+  },
+  {
+   "t": 7.773,
+   "kind": "llm_response",
+   "step": 2,
+   "text": "",
+   "calls": [
+    {
+     "name": "ask_user",
+     "args": {
+      "options": [
+       "Bring up keys_synth_lo (currently quiet at -20.1 LU vs rest)",
+       "Clean up low-end/low-mid mud and masking",
+       "Tame upper-mid harshness on drums/overheads",
+       "Something else (describe the track or issue)"
+      ],
+      "question": "What would you like me to focus on improving first—balance, clarity, or a specific track?"
+     }
+    }
+   ]
+  },
+  {
+   "t": 7.773,
+   "kind": "tool",
+   "name": "ask_user",
+   "args": {
+    "options": [
+     "Bring up keys_synth_lo (currently quiet at -20.1 LU vs rest)",
+     "Clean up low-end/low-mid mud and masking",
+     "Tame upper-mid harshness on drums/overheads",
+     "Something else (describe the track or issue)"
+    ],
+    "question": "What would you like me to focus on improving first—balance, clarity, or a specific track?"
+   },
+   "result": {
+    "status": "question shown to the user; end your turn"
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 12603,
+  "output_tokens": 230,
+  "thinking_tokens": 633,
+  "llm_calls": 3
+ },
+ "outcome": {
+  "status": "question",
+  "changeset": null,
+  "reply": "What would you like me to focus on improving first—balance, clarity, or a specific track?"
+ },
+ "duration_s": 7.77
+}

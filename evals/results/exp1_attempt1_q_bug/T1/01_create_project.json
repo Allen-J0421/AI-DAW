@@ -1,0 +1,22 @@
+{
+ "id": "p_2199991c",
+ "name": "Eval T1 vocal forward",
+ "intent": "",
+ "locks": [],
+ "history": [],
+ "redo": [],
+ "version": 1,
+ "tempo": {
+  "bpm": 120.0,
+  "sig": [
+   4,
+   4
+  ],
+  "offset_s": 0.0
+ },
+ "tracks": [],
+ "chat": [],
+ "rejected": [],
+ "pending": [],
+ "applied": []
+}

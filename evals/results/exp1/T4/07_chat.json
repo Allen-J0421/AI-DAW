@@ -1,0 +1,90 @@
+{
+ "message": "make it sound better",
+ "seconds": 13.19,
+ "reply": "What would you like to improve in the mix right now (or which track should we focus on)?",
+ "question": {
+  "question": "What would you like to improve in the mix right now (or which track should we focus on)?",
+  "options": [
+   "Clean up low-mid mud and guitar masking",
+   "Make the lead vocal clearer or more present",
+   "Adjust overall track balance or space",
+   "Focus on a specific track"
+  ]
+ },
+ "changeset_id": null,
+ "trace_id": "tr_19f6803d",
+ "changeset": null,
+ "progress": [
+  {
+   "kind": "step",
+   "text": "Reading your message",
+   "t": 0.0
+  },
+  {
+   "kind": "step",
+   "text": "Measuring the mix (8 tracks)",
+   "t": 0.0
+  },
+  {
+   "kind": "step",
+   "text": "Asking Gemini what to do",
+   "t": 0.01
+  },
+  {
+   "kind": "step",
+   "text": "Looking at masking (what covers what) for the whole mix",
+   "t": 2.84,
+   "tool": "get_measurements"
+  },
+  {
+   "kind": "step",
+   "text": "Looking at tone (frequency bands) for the whole mix",
+   "t": 2.85,
+   "tool": "get_measurements"
+  },
+  {
+   "kind": "step",
+   "text": "Looking at dynamics for the whole mix",
+   "t": 2.86,
+   "tool": "get_measurements"
+  },
+  {
+   "kind": "step",
+   "text": "Looking at sibilance for the whole mix",
+   "t": 2.87,
+   "tool": "get_measurements"
+  },
+  {
+   "kind": "step",
+   "text": "Asking Gemini what to do (step 2)",
+   "t": 2.88
+  },
+  {
+   "kind": "step",
+   "text": "Checking whether the whole mix really sounds muddy",
+   "t": 6.42,
+   "tool": "check_symptom"
+  },
+  {
+   "kind": "detail",
+   "text": "Biggest contributors to 200 Hz–500 Hz: vox_lead -4.2 dB, guitar_electric_rhythm_l -6.8 dB, guitar_electric_rhythm_r -7.0 dB, drums_snare -9.2 dB.",
+   "t": 6.42
+  },
+  {
+   "kind": "step",
+   "text": "Asking Gemini what to do (step 3)",
+   "t": 6.42
+  },
+  {
+   "kind": "step",
+   "text": "Asking you a question",
+   "t": 13.19,
+   "tool": "ask_user"
+  },
+  {
+   "kind": "step",
+   "text": "Writing the reply",
+   "t": 13.19
+  }
+ ]
+}

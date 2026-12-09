@@ -1,0 +1,439 @@
+{
+ "pid": "p_2199991c",
+ "roles": {
+  "vox_lead": "lead_vocal",
+  "drums_kick": "kick",
+  "drums_snare": "snare",
+  "drums_overheads": "overheads",
+  "bass": "bass",
+  "guitar_electric_rhythm_l": "electric_guitar",
+  "guitar_electric_rhythm_r": "electric_guitar",
+  "keys_synth_lo": "keys"
+ },
+ "checks": [
+  {
+   "name": "vocal rel level rises >= 1 LU and lands in typical range",
+   "ok": true,
+   "detail": "-6.81 -> -1.97 LU (rise +4.84); typical -4.4..-0.8"
+  },
+  {
+   "name": ">= 80% of changes measured",
+   "ok": true,
+   "detail": "15/15 checked ops measured (0 missed); 9 ops carry no check; 15/24 of all ops"
+  },
+  {
+   "name": "export -14 +/- 0.5 LUFS and <= -1 dBTP (pyloudnorm, 4x oversampled TP)",
+   "ok": true,
+   "detail": "-14.24 LUFS, -1.06 dBTP"
+  }
+ ],
+ "changes": [
+  {
+   "id": "op_07ca8c73",
+   "track": "vox_lead",
+   "path": "deesser",
+   "line": "vox_lead · De-esser: off → 4.0 kHz+, -35 dB, 4:1",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "sibilance_par_db",
+     "measured": -1.94,
+     "hit": true,
+     "expected": {
+      "max_change_db": -1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_c75873fb",
+   "track": "drums_kick",
+   "path": "hpf",
+   "line": "drums_kick · High-pass: off → 30 Hz",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_3c89838d",
+   "track": "drums_snare",
+   "path": "hpf",
+   "line": "drums_snare · High-pass: off → 80 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -13.5,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       48.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_312605aa",
+   "track": "drums_overheads",
+   "path": "hpf",
+   "line": "drums_overheads · High-pass: off → 150 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -11.19,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       90.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_49d7b8e3",
+   "track": "guitar_electric_rhythm_l",
+   "path": "hpf",
+   "line": "guitar_electric_rhythm_l · High-pass: off → 100 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -10.72,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_36d044aa",
+   "track": "guitar_electric_rhythm_r",
+   "path": "hpf",
+   "line": "guitar_electric_rhythm_r · High-pass: off → 100 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -10.72,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_70c5a7c1",
+   "track": "vox_lead",
+   "path": "compressor",
+   "line": "vox_lead · Compressor: off → 3.5:1 @ -22 dB, 8/120 ms",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "loudness_range",
+     "measured": -6.23,
+     "hit": true,
+     "expected": {
+      "max_change_db": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_4f9a9d81",
+   "track": "keys_synth_lo",
+   "path": "compressor",
+   "line": "keys_synth_lo · Compressor: off → 3.5:1 @ -21 dB, 15/150 ms",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "loudness_range",
+     "measured": -3.35,
+     "hit": true,
+     "expected": {
+      "max_change_db": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_39f3e201",
+   "track": "guitar_electric_rhythm_l",
+   "path": "pan",
+   "line": "guitar_electric_rhythm_l · Pan: C → L40",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_1f74821d",
+   "track": "guitar_electric_rhythm_r",
+   "path": "pan",
+   "line": "guitar_electric_rhythm_r · Pan: C → R40",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_8530e8e4",
+   "track": "vox_lead",
+   "path": "reverb_send",
+   "line": "vox_lead · Reverb send: 0.00 → 0.12",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_06a0bf16",
+   "track": "drums_snare",
+   "path": "reverb_send",
+   "line": "drums_snare · Reverb send: 0.00 → 0.08",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_e3fe7595",
+   "track": "drums_overheads",
+   "path": "reverb_send",
+   "line": "drums_overheads · Reverb send: 0.00 → 0.05",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_43627537",
+   "track": "guitar_electric_rhythm_l",
+   "path": "reverb_send",
+   "line": "guitar_electric_rhythm_l · Reverb send: 0.00 → 0.08",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_8ba24d68",
+   "track": "guitar_electric_rhythm_r",
+   "path": "reverb_send",
+   "line": "guitar_electric_rhythm_r · Reverb send: 0.00 → 0.08",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_38e8773d",
+   "track": "keys_synth_lo",
+   "path": "reverb_send",
+   "line": "keys_synth_lo · Reverb send: 0.00 → 0.12",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_2dc60b02",
+   "track": "vox_lead",
+   "path": "gain_db",
+   "line": "vox_lead · Fader: +0.0 dB → +3.3 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -1.97,
+     "hit": true,
+     "expected": {
+      "range": [
+       -2.4000000000000004,
+       1.17
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_c67d2cf6",
+   "track": "drums_kick",
+   "path": "gain_db",
+   "line": "drums_kick · Fader: +0.0 dB → -2.9 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -9.18,
+     "hit": true,
+     "expected": {
+      "range": [
+       -11.0,
+       -6.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_8dac72bf",
+   "track": "drums_snare",
+   "path": "gain_db",
+   "line": "drums_snare · Fader: +0.0 dB → -2.7 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -10.17,
+     "hit": true,
+     "expected": {
+      "range": [
+       -12.0,
+       -7.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_1afd5eec",
+   "track": "drums_overheads",
+   "path": "gain_db",
+   "line": "drums_overheads · Fader: +0.0 dB → -5.2 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -14.13,
+     "hit": true,
+     "expected": {
+      "range": [
+       -17.0,
+       -11.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_59627bf3",
+   "track": "bass",
+   "path": "gain_db",
+   "line": "bass · Fader: +0.0 dB → -5.3 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -9.04,
+     "hit": true,
+     "expected": {
+      "range": [
+       -10.61,
+       -4.93
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_0ba84e8d",
+   "track": "guitar_electric_rhythm_l",
+   "path": "gain_db",
+   "line": "guitar_electric_rhythm_l · Fader: +0.0 dB → -3.1 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -9.89,
+     "hit": true,
+     "expected": {
+      "range": [
+       -12.0,
+       -6.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_225b5666",
+   "track": "guitar_electric_rhythm_r",
+   "path": "gain_db",
+   "line": "guitar_electric_rhythm_r · Fader: +0.0 dB → -2.3 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -9.92,
+     "hit": true,
+     "expected": {
+      "range": [
+       -12.0,
+       -6.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_c29c98b9",
+   "track": "keys_synth_lo",
+   "path": "gain_db",
+   "line": "keys_synth_lo · Fader: +0.0 dB → -7.4 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -10.46,
+     "hit": true,
+     "expected": {
+      "range": [
+       -13.0,
+       -7.0
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "measured": {
+  "ops": 24,
+  "with_check": 15,
+  "measured": 15,
+  "missed": 0,
+  "share_of_checked": 1.0,
+  "share_of_all": 0.625
+ },
+ "summary_text": "The lead vocal starts below its typical range at -6.8 LU while the low synth keys sit well above range at -2.0 LU, and the snare and right rhythm guitar are slightly quiet. This plan sets the lead vocal as the focus track and boosts its target by +2.0 LU to keep it clearly out front. The baseline mix pulls the overpowering keys down and brings the remaining instruments into balance around the vocal.",
+ "export": {
+  "app_report": {
+   "input_lufs": -19.98,
+   "gain_db": 5.98,
+   "lufs": -14.24,
+   "true_peak_dbtp": -1.06,
+   "target_lufs": -14.0,
+   "ceiling_dbtp": -1.0,
+   "lufs_ok": true,
+   "true_peak_ok": true
+  },
+  "pyloudnorm_lufs": -14.24,
+  "true_peak_dbtp_4x": -1.06,
+  "sample_peak_dbfs": -1.3,
+  "sr": 44100,
+  "duration_s": 114.2
+ },
+ "case": "T1",
+ "run": 1,
+ "error": null,
+ "timings": {
+  "upload_and_analysis_s": 5.26,
+  "automix_s": 11.16
+ },
+ "wall_s": 18.2,
+ "llm_problems": [],
+ "trace_files": [
+  "evals/results/exp1/T1/trace_automix_tr_f2560d12.json"
+ ],
+ "evidence_dir": "evals/results/exp1/T1",
+ "score": "Pass"
+}

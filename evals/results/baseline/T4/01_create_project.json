@@ -1,0 +1,22 @@
+{
+ "id": "p_37868403",
+ "name": "Eval T4 ambiguous",
+ "intent": "",
+ "locks": [],
+ "history": [],
+ "redo": [],
+ "version": 1,
+ "tempo": {
+  "bpm": 120.0,
+  "sig": [
+   4,
+   4
+  ],
+  "offset_s": 0.0
+ },
+ "tracks": [],
+ "chat": [],
+ "rejected": [],
+ "pending": [],
+ "applied": []
+}

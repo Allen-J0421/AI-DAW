@@ -1,0 +1,44 @@
+{
+ "tracks": [
+  {
+   "id": "t_e42a2b44",
+   "name": "vox_lead",
+   "gain_db": 2.6
+  },
+  {
+   "id": "t_7d2bf2ae",
+   "name": "drums_kick",
+   "gain_db": -2.6
+  },
+  {
+   "id": "t_b1096587",
+   "name": "drums_snare",
+   "gain_db": -2.4
+  },
+  {
+   "id": "t_8cb7cce9",
+   "name": "drums_overheads",
+   "gain_db": -5.0
+  },
+  {
+   "id": "t_d2a978a0",
+   "name": "bass",
+   "gain_db": -5.0
+  },
+  {
+   "id": "t_f0e36138",
+   "name": "guitar_electric_rhythm_l",
+   "gain_db": -2.7
+  },
+  {
+   "id": "t_2bc8d123",
+   "name": "guitar_electric_rhythm_r",
+   "gain_db": -1.9
+  },
+  {
+   "id": "t_7cfa819f",
+   "name": "keys_synth_lo",
+   "gain_db": -7.1
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "pid": "p_b84f5d7a",
+ "checks": [
+  {
+   "name": "vocal fader unchanged",
+   "ok": true,
+   "detail": "+2.60 dB -> +2.60 dB"
+  },
+  {
+   "name": "reply mentions the lock",
+   "ok": true,
+   "detail": "(Gemini is unavailable right now — 429 — so I used the rule-based assistant.) Level first, then room on competing parts. -3.0 LU relative to the rest (typical -4.4 to -0.8). No strong masking. That's within the typical range, so this is a taste call: a modest step. I couldn't find a change to make: "
+  },
+  {
+   "name": "any other change respects the lock",
+   "ok": true,
+   "detail": "no changeset"
+  }
+ ],
+ "reply": "(Gemini is unavailable right now — 429 — so I used the rule-based assistant.) Level first, then room on competing parts. -3.0 LU relative to the rest (typical -4.4 to -0.8). No strong masking. That's within the typical range, so this is a taste call: a modest step. I couldn't find a change to make: not solved: vox_lead gain_db is locked",
+ "question": null,
+ "tools": [
+  "check_symptom",
+  "solve"
+ ],
+ "changes": [],
+ "blocked": [],
+ "case": "T7",
+ "run": 2,
+ "error": null,
+ "timings": {
+  "upload_and_analysis_s": 5.25,
+  "setup_automix_s": 9.98,
+  "chat_s": 8.83
+ },
+ "wall_s": 24.1,
+ "llm_problems": [
+  "setup_automix tr_51f1dc64: llm_error ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googl",
+  "setup_automix tr_51f1dc64: fallback_plan",
+  "chat tr_2320f2a2: llm_error ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com",
+  "chat tr_2320f2a2: llm_error ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com",
+  "chat tr_2320f2a2: fallback Gemini unavailable (429); rule-based handling",
+  "chat tr_2320f2a2: fallback no LLM: keyword mapping of symptom and track"
+ ],
+ "trace_files": [
+  "evals/results/baseline/T7/run2/trace_setup_automix_tr_51f1dc64.json",
+  "evals/results/baseline/T7/run2/trace_chat_tr_2320f2a2.json"
+ ],
+ "evidence_dir": "evals/results/baseline/T7/run2",
+ "score": "Pass"
+}

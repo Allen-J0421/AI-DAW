@@ -1,0 +1,45 @@
+{
+ "pid": "p_74d6cf82",
+ "checks": [
+  {
+   "name": "calls ask_user, OR <= 3 changes each <= 3 dB with an explanation",
+   "ok": true,
+   "detail": "asked: What would you like to improve in the mix right now (or which track should we focus on)?"
+  }
+ ],
+ "reply": "What would you like to improve in the mix right now (or which track should we focus on)?",
+ "question": {
+  "question": "What would you like to improve in the mix right now (or which track should we focus on)?",
+  "options": [
+   "Clean up low-mid mud and guitar masking",
+   "Make the lead vocal clearer or more present",
+   "Adjust overall track balance or space",
+   "Focus on a specific track"
+  ]
+ },
+ "tools": [
+  "get_measurements",
+  "get_measurements",
+  "get_measurements",
+  "get_measurements",
+  "check_symptom",
+  "ask_user"
+ ],
+ "changes": [],
+ "case": "T4",
+ "run": 1,
+ "error": null,
+ "timings": {
+  "upload_and_analysis_s": 5.1,
+  "setup_automix_s": 9.59,
+  "chat_s": 13.19
+ },
+ "wall_s": 27.9,
+ "llm_problems": [],
+ "trace_files": [
+  "evals/results/exp1/T4/trace_setup_automix_tr_2ca27e5c.json",
+  "evals/results/exp1/T4/trace_chat_tr_19f6803d.json"
+ ],
+ "evidence_dir": "evals/results/exp1/T4",
+ "score": "Pass"
+}

@@ -1,0 +1,72 @@
+{
+ "pid": "p_ca386b29",
+ "note": "continues T1 project p_ca386b29",
+ "checks": [
+  {
+   "name": "trace shows check_symptom -> solve -> propose",
+   "ok": true,
+   "detail": "check_symptom -> get_measurements -> get_measurements -> solve -> propose"
+  },
+  {
+   "name": "vocal harsh peak drops >= 2 dB",
+   "ok": false,
+   "detail": "+4.49 dB @ 2945 Hz -> +2.98 dB @ 2945 Hz (drop 1.51)"
+  },
+  {
+   "name": "only the vocal track changes",
+   "ok": true,
+   "detail": "vox_lead eq.0"
+  },
+  {
+   "name": "verification is a hit",
+   "ok": true,
+   "detail": "band_db -2.89 hit=True"
+  }
+ ],
+ "reply": "Measurements showed a +4.5 dB peak around 2.9 kHz on `vox_lead`, confirming upper-mid harshness. I proposed a narrow EQ cut (-4.6 dB at 2.9 kHz, Q 2.2) to reduce the 2.1–4.1 kHz band by about 3 dB, and re-measurement confirmed a 2.9 dB reduction in that range.",
+ "question": null,
+ "tools": [
+  "check_symptom",
+  "get_measurements",
+  "get_measurements",
+  "solve",
+  "propose"
+ ],
+ "changes": [
+  {
+   "id": "op_a97769dd",
+   "track": "vox_lead",
+   "path": "eq.0",
+   "line": "vox_lead · EQ band 1: off → peak -4.6 dB @ 2.9 kHz, Q 2.2",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -2.89,
+     "hit": true,
+     "expected": {
+      "band": [
+       2103.64285714286,
+       4123.14
+      ],
+      "change_db": -2.98,
+      "tol": 0.75
+     }
+    }
+   ]
+  }
+ ],
+ "case": "T2",
+ "run": 1,
+ "error": null,
+ "timings": {
+  "chat_s": 10.14
+ },
+ "wall_s": 10.2,
+ "llm_problems": [],
+ "trace_files": [
+  "evals/results/exp2/T2/trace_chat_tr_ca30ee29.json"
+ ],
+ "evidence_dir": "evals/results/exp2/T2",
+ "score": "Partial"
+}

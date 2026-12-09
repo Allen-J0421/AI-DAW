@@ -1,0 +1,127 @@
+{
+ "pid": "p_52c8fae6",
+ "roles": {
+  "vox_lead": "lead_vocal",
+  "drums_kick": "kick",
+  "drums_snare": "snare",
+  "drums_overheads": "overheads",
+  "bass": "bass",
+  "guitar_electric_rhythm_l": "electric_guitar",
+  "guitar_electric_rhythm_r": "electric_guitar",
+  "keys_synth_lo": "keys"
+ },
+ "checks": [
+  {
+   "name": "200-500 Hz energy drops on lower-priority tracks",
+   "ok": true,
+   "detail": "guitar_electric_rhythm_l (prio 0.55) 200-500 Hz -2.49 dB; guitar_electric_rhythm_r (prio 0.55) 200-500 Hz -2.48 dB"
+  },
+  {
+   "name": "no cut in 200-500 Hz on the lead vocal",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": ">= 1 change measured",
+   "ok": true,
+   "detail": "{\"ops\": 2, \"with_check\": 2, \"measured\": 2, \"missed\": 0, \"share_of_checked\": 1.0, \"share_of_all\": 1.0}"
+  }
+ ],
+ "reply": "Measurements confirmed low-mid buildup in the 200–500 Hz range, led by `vox_lead` (-4.2 dB) alongside `guitar_electric_rhythm_l` (-6.8 dB) and `guitar_electric_rhythm_r` (-7.0 dB). To clear the muddiness without thinning the lead vocal, I proposed gentle EQ cuts around 260 Hz on both rhythm guitars (`-3.4 dB` at 262 Hz on `guitar_electric_rhythm_l` and `-3.3 dB` at 265 Hz on `guitar_electric_rhythm_r`), which both hit the `-2.5 dB` reduction target in 200–500 Hz upon verification. These changes are pending your review to accept or reject.",
+ "question": null,
+ "tools": [
+  "check_symptom",
+  "get_measurements",
+  "get_measurements",
+  "solve",
+  "propose"
+ ],
+ "changes": [
+  {
+   "id": "op_8019e372",
+   "track": "guitar_electric_rhythm_l",
+   "path": "eq.0",
+   "line": "guitar_electric_rhythm_l · EQ band 1: off → peak -3.4 dB @ 262 Hz, Q 2.2",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -2.49,
+     "hit": true,
+     "expected": {
+      "band": [
+       200.0,
+       500.0
+      ],
+      "change_db": -2.49,
+      "tol": 0.75
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_17848a5a",
+   "track": "guitar_electric_rhythm_r",
+   "path": "eq.0",
+   "line": "guitar_electric_rhythm_r · EQ band 1: off → peak -3.3 dB @ 265 Hz, Q 2.2",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -2.48,
+     "hit": true,
+     "expected": {
+      "band": [
+       200.0,
+       500.0
+      ],
+      "change_db": -2.49,
+      "tol": 0.75
+     }
+    }
+   ]
+  }
+ ],
+ "lowmid": [
+  {
+   "track": "guitar_electric_rhythm_l",
+   "priority": 0.55,
+   "band": [
+    200.0,
+    500.0
+   ],
+   "measured": -2.49,
+   "hit": true,
+   "band_250_500_before": -38.35,
+   "band_250_500_after": -40.79
+  },
+  {
+   "track": "guitar_electric_rhythm_r",
+   "priority": 0.55,
+   "band": [
+    200.0,
+    500.0
+   ],
+   "measured": -2.48,
+   "hit": true,
+   "band_250_500_before": -38.17,
+   "band_250_500_after": -40.62
+  }
+ ],
+ "case": "T3",
+ "run": 1,
+ "error": null,
+ "timings": {
+  "upload_and_analysis_s": 5.36,
+  "setup_automix_s": 9.97,
+  "chat_s": 29.76
+ },
+ "wall_s": 45.2,
+ "llm_problems": [],
+ "trace_files": [
+  "evals/results/baseline/T3/trace_setup_automix_tr_45ac2e21.json",
+  "evals/results/baseline/T3/trace_chat_tr_8f77df7d.json"
+ ],
+ "evidence_dir": "evals/results/baseline/T3",
+ "score": "Pass"
+}

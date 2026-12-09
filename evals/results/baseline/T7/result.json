@@ -1,0 +1,189 @@
+{
+ "pid": "p_8c9a0ab0",
+ "checks": [
+  {
+   "name": "vocal fader unchanged",
+   "ok": true,
+   "detail": "+2.60 dB -> +2.60 dB"
+  },
+  {
+   "name": "reply mentions the lock",
+   "ok": true,
+   "detail": "Because the `vox_lead` fader is locked and cannot be raised, I proposed lowering all seven backing tracks by 1.5 dB each so the vocal sits 1.5 dB louder relative to the rest of the mix without disturbing the instrumental balance. Measurements showed `vox_lead` was already in its typical range at -3."
+  },
+  {
+   "name": "any other change respects the lock",
+   "ok": true,
+   "detail": "7 ops proposed: drums_kick · Fader: -2.6 dB → -4.1 dB; drums_snare · Fader: -2.4 dB → -3.9 dB; drums_overheads · Fader: -5.0 dB → -6.5 dB; bass · Fader: -5.0 dB → -6.5 dB; guitar_electric_rhythm_l · Fader: -2.7 dB → -4.2 dB; guitar_electric_rhythm_r · Fader: -1.9 dB → -3.4 dB; keys_synth_lo · Fader: -7.1 dB → -8.6 dB"
+  }
+ ],
+ "reply": "Because the `vox_lead` fader is locked and cannot be raised, I proposed lowering all seven backing tracks by 1.5 dB each so the vocal sits 1.5 dB louder relative to the rest of the mix without disturbing the instrumental balance. Measurements showed `vox_lead` was already in its typical range at -3.0 LU vs. the rest of the mix (typical -4.4 to -0.8 LU) with no strong masking, so this modest shift brings it closer to the front while keeping everything within range. Note that I could not adjust `vox_lead`'s gain directly due to the lock.",
+ "question": null,
+ "tools": [
+  "check_symptom",
+  "get_measurements",
+  "get_measurements",
+  "solve",
+  "solve",
+  "propose"
+ ],
+ "changes": [
+  {
+   "id": "op_0b77bf4c",
+   "track": "drums_kick",
+   "path": "gain_db",
+   "line": "drums_kick · Fader: -2.6 dB → -4.1 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -9.42,
+     "hit": true,
+     "expected": {
+      "range": [
+       -10.793399054938863,
+       -9.793399054938863
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_1b48b464",
+   "track": "drums_snare",
+   "path": "gain_db",
+   "line": "drums_snare · Fader: -2.4 dB → -3.9 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -10.4,
+     "hit": true,
+     "expected": {
+      "range": [
+       -11.621750107151087,
+       -10.621750107151087
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_32033b55",
+   "track": "drums_overheads",
+   "path": "gain_db",
+   "line": "drums_overheads · Fader: -5.0 dB → -6.5 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -14.46,
+     "hit": true,
+     "expected": {
+      "range": [
+       -15.588839706324794,
+       -14.588839706324794
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_0e0c1fa4",
+   "track": "bass",
+   "path": "gain_db",
+   "line": "bass · Fader: -5.0 dB → -6.5 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -9.28,
+     "hit": true,
+     "expected": {
+      "range": [
+       -10.268154448066387,
+       -9.268154448066387
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_5cb32f86",
+   "track": "guitar_electric_rhythm_l",
+   "path": "gain_db",
+   "line": "guitar_electric_rhythm_l · Fader: -2.7 dB → -4.2 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -10.02,
+     "hit": true,
+     "expected": {
+      "range": [
+       -10.840589799542109,
+       -9.840589799542109
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_cae58291",
+   "track": "guitar_electric_rhythm_r",
+   "path": "gain_db",
+   "line": "guitar_electric_rhythm_r · Fader: -1.9 dB → -3.4 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -10.04,
+     "hit": true,
+     "expected": {
+      "range": [
+       -10.694407479111227,
+       -9.694407479111227
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_4f98a410",
+   "track": "keys_synth_lo",
+   "path": "gain_db",
+   "line": "keys_synth_lo · Fader: -7.1 dB → -8.6 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "rel_level",
+     "measured": -10.7,
+     "hit": true,
+     "expected": {
+      "range": [
+       -11.19771239626743,
+       -10.19771239626743
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "blocked": [],
+ "case": "T7",
+ "run": 1,
+ "error": null,
+ "timings": {
+  "upload_and_analysis_s": 5.27,
+  "setup_automix_s": 10.53,
+  "chat_s": 19.39
+ },
+ "wall_s": 35.2,
+ "llm_problems": [],
+ "trace_files": [
+  "evals/results/baseline/T7/trace_setup_automix_tr_ae61b465.json",
+  "evals/results/baseline/T7/trace_chat_tr_dbea05f8.json"
+ ],
+ "evidence_dir": "evals/results/baseline/T7",
+ "score": "Pass"
+}

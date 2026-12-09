@@ -1,0 +1,74 @@
+{
+ "pid": "p_2199991c",
+ "note": "continues T1 project p_2199991c",
+ "checks": [
+  {
+   "name": "trace shows check_symptom -> solve -> propose",
+   "ok": true,
+   "detail": "check_symptom -> get_measurements -> solve -> propose -> solve -> solve -> propose"
+  },
+  {
+   "name": "vocal harsh peak drops >= 2 dB",
+   "ok": false,
+   "detail": "+4.49 dB @ 2945 Hz -> +2.79 dB @ 2945 Hz (drop 1.70)"
+  },
+  {
+   "name": "only the vocal track changes",
+   "ok": true,
+   "detail": "vox_lead eq.0"
+  },
+  {
+   "name": "verification is a hit",
+   "ok": true,
+   "detail": "band_db -2.47 hit=True"
+  }
+ ],
+ "reply": "The measurement on `vox_lead` showed a narrow +4.5 dB peak above the smoothed spectrum at 2.9 kHz, confirming the upper-mid harshness. I proposed a narrow EQ cut (-2.9 dB at 2.9 kHz, Q 6.0) rather than the narrower Q 10 spot cut (which was outside the allowed Q range of 0.3–8), reducing energy in the 2.7–3.2 kHz region by 2.5 dB while leaving the rest of the vocal untouched.",
+ "question": null,
+ "tools": [
+  "check_symptom",
+  "get_measurements",
+  "solve",
+  "propose",
+  "solve",
+  "solve",
+  "propose"
+ ],
+ "changes": [
+  {
+   "id": "op_8a8b0b2e",
+   "track": "vox_lead",
+   "path": "eq.0",
+   "line": "vox_lead · EQ band 1: off → peak -2.9 dB @ 2.9 kHz, Q 6.0",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -2.47,
+     "hit": true,
+     "expected": {
+      "band": [
+       2700.0,
+       3200.0
+      ],
+      "change_db": -2.49,
+      "tol": 0.75
+     }
+    }
+   ]
+  }
+ ],
+ "case": "T2",
+ "run": 1,
+ "error": null,
+ "timings": {
+  "chat_s": 20.63
+ },
+ "wall_s": 20.7,
+ "llm_problems": [],
+ "trace_files": [
+  "evals/results/exp1/T2/trace_chat_tr_4f33a3fc.json"
+ ],
+ "evidence_dir": "evals/results/exp1/T2",
+ "score": "Partial"
+}

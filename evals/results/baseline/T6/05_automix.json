@@ -1,0 +1,5420 @@
+{
+ "status": 200,
+ "seconds": 106.99,
+ "changeset": {
+  "id": "cs_28027ee4",
+  "author": "ai",
+  "trigger": "automix",
+  "title": "Mix proposal",
+  "summary": "With all faders at zero, the lead vocal is sitting well below its target range at -12.4 LU and is currently quieter than the bass and several backing vocals. Most of the drums, percussion, guitars, and keys are also below their typical ranges, while the bass and main backing vocals are already in range. This plan sets the lead vocal as the focus track and relies on the rule-based baseline to rebalance track levels, apply high-pass filtering, and de-ess the backing vocals without additional tonal shifts.",
+  "ops": [
+   {
+    "id": "op_a44717df",
+    "track": "t_79c4ed92",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 30.0
+    },
+    "reason": "High-pass at 30 Hz: a bass has little useful content below about 30 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 30 Hz is -28.6 dB relative to the whole track.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "bass",
+    "line": "bass · High-pass: off → 30 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "30 Hz",
+    "verification": []
+   },
+   {
+    "id": "op_46090fce",
+    "track": "t_75fa09f0",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 30.0
+    },
+    "reason": "High-pass at 30 Hz: a kick has little useful content below about 30 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 30 Hz is -24.5 dB relative to the whole track.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "drums_kick",
+    "line": "drums_kick · High-pass: off → 30 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "30 Hz",
+    "verification": []
+   },
+   {
+    "id": "op_4b9ddfec",
+    "track": "t_7181769d",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 150.0
+    },
+    "reason": "High-pass at 150 Hz: an overheads has little useful content below about 150 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 150 Hz is -5.5 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_7181769d",
+      "band": [
+       20,
+       90.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "drums_overheads",
+    "line": "drums_overheads · High-pass: off → 150 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "150 Hz",
+    "verification": [
+     {
+      "op_id": "op_4b9ddfec",
+      "track": "t_7181769d",
+      "track_name": "drums_overheads",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        90.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -12.74,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_a65cecbd",
+    "track": "t_a49f5c4d",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 80.0
+    },
+    "reason": "High-pass at 80 Hz: a snare has little useful content below about 80 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 80 Hz is -23.8 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_a49f5c4d",
+      "band": [
+       20,
+       48.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "drums_snare",
+    "line": "drums_snare · High-pass: off → 80 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "80 Hz",
+    "verification": [
+     {
+      "op_id": "op_a65cecbd",
+      "track": "t_a49f5c4d",
+      "track_name": "drums_snare",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        48.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -13.43,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_e0f04cf8",
+    "track": "t_abf71d29",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 80.0
+    },
+    "reason": "High-pass at 80 Hz: a snare has little useful content below about 80 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 80 Hz is -30.5 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_abf71d29",
+      "band": [
+       20,
+       48.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "drums_snare_2",
+    "line": "drums_snare_2 · High-pass: off → 80 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "80 Hz",
+    "verification": [
+     {
+      "op_id": "op_e0f04cf8",
+      "track": "t_abf71d29",
+      "track_name": "drums_snare_2",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        48.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -12.75,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_6bba3386",
+    "track": "t_48663b7c",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 30.0
+    },
+    "reason": "High-pass at 30 Hz: a drum kit has little useful content below about 30 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 30 Hz is -31.6 dB relative to the whole track.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "drums_toms",
+    "line": "drums_toms · High-pass: off → 30 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "30 Hz",
+    "verification": []
+   },
+   {
+    "id": "op_1355850c",
+    "track": "t_55cbb239",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 100.0
+    },
+    "reason": "High-pass at 100 Hz: an acoustic guitar has little useful content below about 100 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 100 Hz is -27.1 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_55cbb239",
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "guitar_acoustic",
+    "line": "guitar_acoustic · High-pass: off → 100 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "100 Hz",
+    "verification": [
+     {
+      "op_id": "op_1355850c",
+      "track": "t_55cbb239",
+      "track_name": "guitar_acoustic",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        60.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -2.33,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_42b745e0",
+    "track": "t_7cacfe53",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 100.0
+    },
+    "reason": "High-pass at 100 Hz: an electric guitar has little useful content below about 100 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 100 Hz is -44.1 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_7cacfe53",
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "guitar_electric_background",
+    "line": "guitar_electric_background · High-pass: off → 100 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "100 Hz",
+    "verification": [
+     {
+      "op_id": "op_42b745e0",
+      "track": "t_7cacfe53",
+      "track_name": "guitar_electric_background",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        60.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -11.63,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_7658271b",
+    "track": "t_adba8c03",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 100.0
+    },
+    "reason": "High-pass at 100 Hz: an electric guitar has little useful content below about 100 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 100 Hz is -24.4 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_adba8c03",
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "guitar_electric_intro",
+    "line": "guitar_electric_intro · High-pass: off → 100 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "100 Hz",
+    "verification": [
+     {
+      "op_id": "op_7658271b",
+      "track": "t_adba8c03",
+      "track_name": "guitar_electric_intro",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        60.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -15.24,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_26658d43",
+    "track": "t_72720ea2",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 100.0
+    },
+    "reason": "High-pass at 100 Hz: an electric guitar has little useful content below about 100 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 100 Hz is -44.2 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_72720ea2",
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "guitar_electric_octaves",
+    "line": "guitar_electric_octaves · High-pass: off → 100 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "100 Hz",
+    "verification": [
+     {
+      "op_id": "op_26658d43",
+      "track": "t_72720ea2",
+      "track_name": "guitar_electric_octaves",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        60.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -10.5,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_bb70307b",
+    "track": "t_ab1a02a3",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 100.0
+    },
+    "reason": "High-pass at 100 Hz: an electric guitar has little useful content below about 100 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 100 Hz is -44.3 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_ab1a02a3",
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "guitar_electric_octaves_2",
+    "line": "guitar_electric_octaves_2 · High-pass: off → 100 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "100 Hz",
+    "verification": [
+     {
+      "op_id": "op_bb70307b",
+      "track": "t_ab1a02a3",
+      "track_name": "guitar_electric_octaves_2",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        60.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -10.64,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_c8f34967",
+    "track": "t_fb832c86",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 100.0
+    },
+    "reason": "High-pass at 100 Hz: an electric guitar has little useful content below about 100 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 100 Hz is -36.5 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_fb832c86",
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "guitar_electric_rhythm_2_l",
+    "line": "guitar_electric_rhythm_2_l · High-pass: off → 100 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "100 Hz",
+    "verification": [
+     {
+      "op_id": "op_c8f34967",
+      "track": "t_fb832c86",
+      "track_name": "guitar_electric_rhythm_2_l",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        60.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -10.3,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_4afa398f",
+    "track": "t_588f255f",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 100.0
+    },
+    "reason": "High-pass at 100 Hz: an electric guitar has little useful content below about 100 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 100 Hz is -38.1 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_588f255f",
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "guitar_electric_rhythm_2_r",
+    "line": "guitar_electric_rhythm_2_r · High-pass: off → 100 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "100 Hz",
+    "verification": [
+     {
+      "op_id": "op_4afa398f",
+      "track": "t_588f255f",
+      "track_name": "guitar_electric_rhythm_2_r",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        60.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -10.4,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_0f8882ee",
+    "track": "t_1b9fa4e0",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 100.0
+    },
+    "reason": "High-pass at 100 Hz: an electric guitar has little useful content below about 100 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 100 Hz is -27.0 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_1b9fa4e0",
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "guitar_electric_rhythm_l",
+    "line": "guitar_electric_rhythm_l · High-pass: off → 100 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "100 Hz",
+    "verification": [
+     {
+      "op_id": "op_0f8882ee",
+      "track": "t_1b9fa4e0",
+      "track_name": "guitar_electric_rhythm_l",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        60.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -2.27,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_29f099d1",
+    "track": "t_46016a64",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 100.0
+    },
+    "reason": "High-pass at 100 Hz: an electric guitar has little useful content below about 100 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 100 Hz is -25.9 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_46016a64",
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "guitar_electric_rhythm_r",
+    "line": "guitar_electric_rhythm_r · High-pass: off → 100 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "100 Hz",
+    "verification": [
+     {
+      "op_id": "op_29f099d1",
+      "track": "t_46016a64",
+      "track_name": "guitar_electric_rhythm_r",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        60.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -2.07,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_c6d9811a",
+    "track": "t_ad1932d7",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 100.0
+    },
+    "reason": "High-pass at 100 Hz: an electric guitar has little useful content below about 100 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 100 Hz is -40.1 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_ad1932d7",
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "guitar_electric_solo",
+    "line": "guitar_electric_solo · High-pass: off → 100 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "100 Hz",
+    "verification": [
+     {
+      "op_id": "op_c6d9811a",
+      "track": "t_ad1932d7",
+      "track_name": "guitar_electric_solo",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        60.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -10.38,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_a552dd96",
+    "track": "t_d9b08f9a",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 100.0
+    },
+    "reason": "High-pass at 100 Hz: an electric guitar has little useful content below about 100 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 100 Hz is -42.7 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_d9b08f9a",
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "guitar_electric_solo_harmony",
+    "line": "guitar_electric_solo_harmony · High-pass: off → 100 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "100 Hz",
+    "verification": [
+     {
+      "op_id": "op_a552dd96",
+      "track": "t_d9b08f9a",
+      "track_name": "guitar_electric_solo_harmony",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        60.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -10.65,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_61784379",
+    "track": "t_3d8a3f86",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 60.0
+    },
+    "reason": "High-pass at 60 Hz: a keys / piano has little useful content below about 60 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 60 Hz is -44.4 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_3d8a3f86",
+      "band": [
+       20,
+       36.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "keys_piano",
+    "line": "keys_piano · High-pass: off → 60 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "60 Hz",
+    "verification": [
+     {
+      "op_id": "op_61784379",
+      "track": "t_3d8a3f86",
+      "track_name": "keys_piano",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        36.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -11.29,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_1944ca8f",
+    "track": "t_1dcf2752",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 30.0
+    },
+    "reason": "High-pass at 30 Hz: a drum kit has little useful content below about 30 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 30 Hz is -40.6 dB relative to the whole track.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "perc_clap_sample",
+    "line": "perc_clap_sample · High-pass: off → 30 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "30 Hz",
+    "verification": []
+   },
+   {
+    "id": "op_e7af5d0b",
+    "track": "t_9250e04b",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 100.0
+    },
+    "reason": "High-pass at 100 Hz: an acoustic guitar has little useful content below about 100 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 100 Hz is -41.4 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_9250e04b",
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "ukelele",
+    "line": "ukelele · High-pass: off → 100 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "100 Hz",
+    "verification": [
+     {
+      "op_id": "op_e7af5d0b",
+      "track": "t_9250e04b",
+      "track_name": "ukelele",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        60.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -11.69,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_36ed31ae",
+    "track": "t_3b9b3e5a",
+    "path": "deesser",
+    "from": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 4000.0,
+     "threshold_db": -30.5,
+     "ratio": 4.0
+    },
+    "reason": "De-ess around 4.0 kHz and up: tames S and T sounds by about 4 dB without dulling the whole part (a static high cut would).",
+    "evidence": "Sibilance peaks rise 25.4 dB above the typical 5–9 kHz level.",
+    "expect": [
+     {
+      "metric": "sibilance_par_db",
+      "track": "t_3b9b3e5a",
+      "max_change_db": -1.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_c",
+    "line": "vox_backing_c · De-esser: off → 4.0 kHz+, -30 dB, 4:1",
+    "setting": "De-esser",
+    "from_text": "off",
+    "to_text": "4.0 kHz+, -30 dB, 4:1",
+    "verification": [
+     {
+      "op_id": "op_36ed31ae",
+      "track": "t_3b9b3e5a",
+      "track_name": "vox_backing_c",
+      "metric": "sibilance_par_db",
+      "expected": {
+       "max_change_db": -1.0
+      },
+      "measured": -0.75,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_5e3d2829",
+    "track": "t_6c2390eb",
+    "path": "deesser",
+    "from": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 4000.0,
+     "threshold_db": -32.0,
+     "ratio": 4.0
+    },
+    "reason": "De-ess around 4.0 kHz and up: tames S and T sounds by about 4 dB without dulling the whole part (a static high cut would).",
+    "evidence": "Sibilance peaks rise 21.4 dB above the typical 5–9 kHz level.",
+    "expect": [
+     {
+      "metric": "sibilance_par_db",
+      "track": "t_6c2390eb",
+      "max_change_db": -1.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_hi",
+    "line": "vox_backing_hi · De-esser: off → 4.0 kHz+, -32 dB, 4:1",
+    "setting": "De-esser",
+    "from_text": "off",
+    "to_text": "4.0 kHz+, -32 dB, 4:1",
+    "verification": [
+     {
+      "op_id": "op_5e3d2829",
+      "track": "t_6c2390eb",
+      "track_name": "vox_backing_hi",
+      "metric": "sibilance_par_db",
+      "expected": {
+       "max_change_db": -1.0
+      },
+      "measured": -1.61,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_2765a07e",
+    "track": "t_df309ae7",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 120.0
+    },
+    "reason": "High-pass at 120 Hz: a backing vocal has little useful content below about 120 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 120 Hz is -41.9 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_df309ae7",
+      "band": [
+       20,
+       72.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_l",
+    "line": "vox_backing_l · High-pass: off → 120 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "120 Hz",
+    "verification": [
+     {
+      "op_id": "op_2765a07e",
+      "track": "t_df309ae7",
+      "track_name": "vox_backing_l",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        72.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -7.43,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_2b74581c",
+    "track": "t_df309ae7",
+    "path": "deesser",
+    "from": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 4000.0,
+     "threshold_db": -32.1,
+     "ratio": 4.0
+    },
+    "reason": "De-ess around 4.0 kHz and up: tames S and T sounds by about 4 dB without dulling the whole part (a static high cut would).",
+    "evidence": "Sibilance peaks rise 27.9 dB above the typical 5–9 kHz level.",
+    "expect": [
+     {
+      "metric": "sibilance_par_db",
+      "track": "t_df309ae7",
+      "max_change_db": -1.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_l",
+    "line": "vox_backing_l · De-esser: off → 4.0 kHz+, -32 dB, 4:1",
+    "setting": "De-esser",
+    "from_text": "off",
+    "to_text": "4.0 kHz+, -32 dB, 4:1",
+    "verification": [
+     {
+      "op_id": "op_2b74581c",
+      "track": "t_df309ae7",
+      "track_name": "vox_backing_l",
+      "metric": "sibilance_par_db",
+      "expected": {
+       "max_change_db": -1.0
+      },
+      "measured": -1.96,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_91a565f9",
+    "track": "t_8c0418bd",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 120.0
+    },
+    "reason": "High-pass at 120 Hz: a backing vocal has little useful content below about 120 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 120 Hz is -38.5 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_8c0418bd",
+      "band": [
+       20,
+       72.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_lo_l",
+    "line": "vox_backing_lo_l · High-pass: off → 120 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "120 Hz",
+    "verification": [
+     {
+      "op_id": "op_91a565f9",
+      "track": "t_8c0418bd",
+      "track_name": "vox_backing_lo_l",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        72.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -11.7,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_c2ee835a",
+    "track": "t_8c0418bd",
+    "path": "deesser",
+    "from": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 4000.0,
+     "threshold_db": -32.2,
+     "ratio": 4.0
+    },
+    "reason": "De-ess around 4.0 kHz and up: tames S and T sounds by about 4 dB without dulling the whole part (a static high cut would).",
+    "evidence": "Sibilance peaks rise 32.7 dB above the typical 5–9 kHz level.",
+    "expect": [
+     {
+      "metric": "sibilance_par_db",
+      "track": "t_8c0418bd",
+      "max_change_db": -1.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_lo_l",
+    "line": "vox_backing_lo_l · De-esser: off → 4.0 kHz+, -32 dB, 4:1",
+    "setting": "De-esser",
+    "from_text": "off",
+    "to_text": "4.0 kHz+, -32 dB, 4:1",
+    "verification": [
+     {
+      "op_id": "op_c2ee835a",
+      "track": "t_8c0418bd",
+      "track_name": "vox_backing_lo_l",
+      "metric": "sibilance_par_db",
+      "expected": {
+       "max_change_db": -1.0
+      },
+      "measured": -1.26,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_22c27988",
+    "track": "t_04a34f4b",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 120.0
+    },
+    "reason": "High-pass at 120 Hz: a backing vocal has little useful content below about 120 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 120 Hz is -35.0 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_04a34f4b",
+      "band": [
+       20,
+       72.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_lo_r",
+    "line": "vox_backing_lo_r · High-pass: off → 120 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "120 Hz",
+    "verification": [
+     {
+      "op_id": "op_22c27988",
+      "track": "t_04a34f4b",
+      "track_name": "vox_backing_lo_r",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        72.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -11.36,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_40b7bf67",
+    "track": "t_04a34f4b",
+    "path": "deesser",
+    "from": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 4000.0,
+     "threshold_db": -31.2,
+     "ratio": 4.0
+    },
+    "reason": "De-ess around 4.0 kHz and up: tames S and T sounds by about 4 dB without dulling the whole part (a static high cut would).",
+    "evidence": "Sibilance peaks rise 32.3 dB above the typical 5–9 kHz level.",
+    "expect": [
+     {
+      "metric": "sibilance_par_db",
+      "track": "t_04a34f4b",
+      "max_change_db": -1.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_lo_r",
+    "line": "vox_backing_lo_r · De-esser: off → 4.0 kHz+, -31 dB, 4:1",
+    "setting": "De-esser",
+    "from_text": "off",
+    "to_text": "4.0 kHz+, -31 dB, 4:1",
+    "verification": [
+     {
+      "op_id": "op_40b7bf67",
+      "track": "t_04a34f4b",
+      "track_name": "vox_backing_lo_r",
+      "metric": "sibilance_par_db",
+      "expected": {
+       "max_change_db": -1.0
+      },
+      "measured": 1.41,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_8b008f4f",
+    "track": "t_57dbf9b2",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 120.0
+    },
+    "reason": "High-pass at 120 Hz: a backing vocal has little useful content below about 120 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 120 Hz is -42.2 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_57dbf9b2",
+      "band": [
+       20,
+       72.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_r",
+    "line": "vox_backing_r · High-pass: off → 120 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "120 Hz",
+    "verification": [
+     {
+      "op_id": "op_8b008f4f",
+      "track": "t_57dbf9b2",
+      "track_name": "vox_backing_r",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        72.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -7.57,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_dd72e6a8",
+    "track": "t_57dbf9b2",
+    "path": "deesser",
+    "from": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 4000.0,
+     "threshold_db": -33.2,
+     "ratio": 4.0
+    },
+    "reason": "De-ess around 4.0 kHz and up: tames S and T sounds by about 4 dB without dulling the whole part (a static high cut would).",
+    "evidence": "Sibilance peaks rise 26.3 dB above the typical 5–9 kHz level.",
+    "expect": [
+     {
+      "metric": "sibilance_par_db",
+      "track": "t_57dbf9b2",
+      "max_change_db": -1.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_r",
+    "line": "vox_backing_r · De-esser: off → 4.0 kHz+, -33 dB, 4:1",
+    "setting": "De-esser",
+    "from_text": "off",
+    "to_text": "4.0 kHz+, -33 dB, 4:1",
+    "verification": [
+     {
+      "op_id": "op_dd72e6a8",
+      "track": "t_57dbf9b2",
+      "track_name": "vox_backing_r",
+      "metric": "sibilance_par_db",
+      "expected": {
+       "max_change_db": -1.0
+      },
+      "measured": -2.36,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_6b454f50",
+    "track": "t_71e1910d",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 120.0
+    },
+    "reason": "High-pass at 120 Hz: a backing vocal has little useful content below about 120 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 120 Hz is -42.0 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_71e1910d",
+      "band": [
+       20,
+       72.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_response",
+    "line": "vox_backing_response · High-pass: off → 120 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "120 Hz",
+    "verification": [
+     {
+      "op_id": "op_6b454f50",
+      "track": "t_71e1910d",
+      "track_name": "vox_backing_response",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        72.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -7.33,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_5350ea03",
+    "track": "t_71e1910d",
+    "path": "deesser",
+    "from": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 4000.0,
+     "threshold_db": -38.2,
+     "ratio": 4.0
+    },
+    "reason": "De-ess around 4.0 kHz and up: tames S and T sounds by about 4 dB without dulling the whole part (a static high cut would).",
+    "evidence": "Sibilance peaks rise 19.3 dB above the typical 5–9 kHz level.",
+    "expect": [
+     {
+      "metric": "sibilance_par_db",
+      "track": "t_71e1910d",
+      "max_change_db": -1.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_response",
+    "line": "vox_backing_response · De-esser: off → 4.0 kHz+, -38 dB, 4:1",
+    "setting": "De-esser",
+    "from_text": "off",
+    "to_text": "4.0 kHz+, -38 dB, 4:1",
+    "verification": [
+     {
+      "op_id": "op_5350ea03",
+      "track": "t_71e1910d",
+      "track_name": "vox_backing_response",
+      "metric": "sibilance_par_db",
+      "expected": {
+       "max_change_db": -1.0
+      },
+      "measured": 5.63,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_8725807f",
+    "track": "t_042be956",
+    "path": "hpf",
+    "from": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 90.0
+    },
+    "reason": "High-pass at 90 Hz: a lead vocal has little useful content below about 90 Hz, so this removes rumble and low-end build-up without touching the part's body.",
+    "evidence": "Energy below 90 Hz is -34.9 dB relative to the whole track.",
+    "expect": [
+     {
+      "metric": "band_db",
+      "track": "t_042be956",
+      "band": [
+       20,
+       54.0
+      ],
+      "max_change_db": -3.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_lead",
+    "line": "vox_lead · High-pass: off → 90 Hz",
+    "setting": "High-pass",
+    "from_text": "off",
+    "to_text": "90 Hz",
+    "verification": [
+     {
+      "op_id": "op_8725807f",
+      "track": "t_042be956",
+      "track_name": "vox_lead",
+      "metric": "band_db",
+      "expected": {
+       "band": [
+        20,
+        54.0
+       ],
+       "max_change_db": -3.0
+      },
+      "measured": -10.67,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_15eaac05",
+    "track": "t_042be956",
+    "path": "deesser",
+    "from": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    },
+    "to": {
+     "enabled": true,
+     "freq": 4000.0,
+     "threshold_db": -33.0,
+     "ratio": 4.0
+    },
+    "reason": "De-ess around 4.0 kHz and up: tames S and T sounds by about 4 dB without dulling the whole part (a static high cut would).",
+    "evidence": "Sibilance peaks rise 28.3 dB above the typical 5–9 kHz level.",
+    "expect": [
+     {
+      "metric": "sibilance_par_db",
+      "track": "t_042be956",
+      "max_change_db": -1.0
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_lead",
+    "line": "vox_lead · De-esser: off → 4.0 kHz+, -33 dB, 4:1",
+    "setting": "De-esser",
+    "from_text": "off",
+    "to_text": "4.0 kHz+, -33 dB, 4:1",
+    "verification": [
+     {
+      "op_id": "op_15eaac05",
+      "track": "t_042be956",
+      "track_name": "vox_lead",
+      "metric": "sibilance_par_db",
+      "expected": {
+       "max_change_db": -1.0
+      },
+      "measured": -2.0,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_93ccbf39",
+    "track": "t_79c4ed92",
+    "path": "compressor",
+    "from": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "to": {
+     "enabled": true,
+     "threshold_db": -17.6,
+     "ratio": 4.0,
+     "attack_ms": 15.0,
+     "release_ms": 150.0,
+     "makeup_db": 0.0
+    },
+    "reason": "Medium compression (4.0:1, threshold -17.6 dB) keeps the bass at a steadier level so it neither drops out nor jumps forward.",
+    "evidence": "Short-term loudness varies over 10.2 LU (10th–95th percentile -24.7 to -14.5 LUFS).",
+    "expect": [
+     {
+      "metric": "loudness_range",
+      "track": "t_79c4ed92",
+      "max_change_db": -0.5
+     }
+    ],
+    "predicted": null,
+    "track_name": "bass",
+    "line": "bass · Compressor: off → 4:1 @ -18 dB, 15/150 ms",
+    "setting": "Compressor",
+    "from_text": "off",
+    "to_text": "4:1 @ -18 dB, 15/150 ms",
+    "verification": [
+     {
+      "op_id": "op_93ccbf39",
+      "track": "t_79c4ed92",
+      "track_name": "bass",
+      "metric": "loudness_range",
+      "expected": {
+       "max_change_db": -0.5
+      },
+      "measured": -2.67,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_4bcbc986",
+    "track": "t_55cbb239",
+    "path": "compressor",
+    "from": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "to": {
+     "enabled": true,
+     "threshold_db": -21.8,
+     "ratio": 2.0,
+     "attack_ms": 15.0,
+     "release_ms": 150.0,
+     "makeup_db": 0.0
+    },
+    "reason": "Light compression (2.0:1, threshold -21.8 dB) keeps the acoustic guitar at a steadier level so it neither drops out nor jumps forward.",
+    "evidence": "Short-term loudness varies over 13.3 LU (10th–95th percentile -33.1 to -19.8 LUFS).",
+    "expect": [
+     {
+      "metric": "loudness_range",
+      "track": "t_55cbb239",
+      "max_change_db": -0.5
+     }
+    ],
+    "predicted": null,
+    "track_name": "guitar_acoustic",
+    "line": "guitar_acoustic · Compressor: off → 2:1 @ -22 dB, 15/150 ms",
+    "setting": "Compressor",
+    "from_text": "off",
+    "to_text": "2:1 @ -22 dB, 15/150 ms",
+    "verification": [
+     {
+      "op_id": "op_4bcbc986",
+      "track": "t_55cbb239",
+      "track_name": "guitar_acoustic",
+      "metric": "loudness_range",
+      "expected": {
+       "max_change_db": -0.5
+      },
+      "measured": -2.93,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_04332f53",
+    "track": "t_1b9fa4e0",
+    "path": "compressor",
+    "from": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "to": {
+     "enabled": true,
+     "threshold_db": -22.9,
+     "ratio": 2.0,
+     "attack_ms": 15.0,
+     "release_ms": 150.0,
+     "makeup_db": 0.0
+    },
+    "reason": "Light compression (2.0:1, threshold -22.9 dB) keeps the electric guitar at a steadier level so it neither drops out nor jumps forward.",
+    "evidence": "Short-term loudness varies over 13.7 LU (10th–95th percentile -35.3 to -21.6 LUFS).",
+    "expect": [
+     {
+      "metric": "loudness_range",
+      "track": "t_1b9fa4e0",
+      "max_change_db": -0.5
+     }
+    ],
+    "predicted": null,
+    "track_name": "guitar_electric_rhythm_l",
+    "line": "guitar_electric_rhythm_l · Compressor: off → 2:1 @ -23 dB, 15/150 ms",
+    "setting": "Compressor",
+    "from_text": "off",
+    "to_text": "2:1 @ -23 dB, 15/150 ms",
+    "verification": [
+     {
+      "op_id": "op_04332f53",
+      "track": "t_1b9fa4e0",
+      "track_name": "guitar_electric_rhythm_l",
+      "metric": "loudness_range",
+      "expected": {
+       "max_change_db": -0.5
+      },
+      "measured": -0.25,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_1d9d06fb",
+    "track": "t_46016a64",
+    "path": "compressor",
+    "from": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "to": {
+     "enabled": true,
+     "threshold_db": -23.1,
+     "ratio": 2.0,
+     "attack_ms": 15.0,
+     "release_ms": 150.0,
+     "makeup_db": 0.0
+    },
+    "reason": "Light compression (2.0:1, threshold -23.1 dB) keeps the electric guitar at a steadier level so it neither drops out nor jumps forward.",
+    "evidence": "Short-term loudness varies over 11.9 LU (10th–95th percentile -33.5 to -21.6 LUFS).",
+    "expect": [
+     {
+      "metric": "loudness_range",
+      "track": "t_46016a64",
+      "max_change_db": -0.5
+     }
+    ],
+    "predicted": null,
+    "track_name": "guitar_electric_rhythm_r",
+    "line": "guitar_electric_rhythm_r · Compressor: off → 2:1 @ -23 dB, 15/150 ms",
+    "setting": "Compressor",
+    "from_text": "off",
+    "to_text": "2:1 @ -23 dB, 15/150 ms",
+    "verification": [
+     {
+      "op_id": "op_1d9d06fb",
+      "track": "t_46016a64",
+      "track_name": "guitar_electric_rhythm_r",
+      "metric": "loudness_range",
+      "expected": {
+       "max_change_db": -0.5
+      },
+      "measured": -1.73,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_a0d2a4fe",
+    "track": "t_3d8a3f86",
+    "path": "compressor",
+    "from": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "to": {
+     "enabled": true,
+     "threshold_db": -27.1,
+     "ratio": 2.0,
+     "attack_ms": 15.0,
+     "release_ms": 150.0,
+     "makeup_db": 0.0
+    },
+    "reason": "Light compression (2.0:1, threshold -27.1 dB) keeps the keys / piano at a steadier level so it neither drops out nor jumps forward.",
+    "evidence": "Short-term loudness varies over 15.0 LU (10th–95th percentile -43.1 to -28.1 LUFS).",
+    "expect": [
+     {
+      "metric": "loudness_range",
+      "track": "t_3d8a3f86",
+      "max_change_db": -0.5
+     }
+    ],
+    "predicted": null,
+    "track_name": "keys_piano",
+    "line": "keys_piano · Compressor: off → 2:1 @ -27 dB, 15/150 ms",
+    "setting": "Compressor",
+    "from_text": "off",
+    "to_text": "2:1 @ -27 dB, 15/150 ms",
+    "verification": [
+     {
+      "op_id": "op_a0d2a4fe",
+      "track": "t_3d8a3f86",
+      "track_name": "keys_piano",
+      "metric": "loudness_range",
+      "expected": {
+       "max_change_db": -0.5
+      },
+      "measured": -0.45,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_075db0e4",
+    "track": "t_3b9b3e5a",
+    "path": "compressor",
+    "from": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "to": {
+     "enabled": true,
+     "threshold_db": -21.2,
+     "ratio": 3.5,
+     "attack_ms": 8.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "reason": "Medium compression (3.5:1, threshold -21.2 dB) keeps the backing vocal at a steadier level so it neither drops out nor jumps forward.",
+    "evidence": "Short-term loudness varies over 12.9 LU (10th–95th percentile -29.8 to -16.9 LUFS).",
+    "expect": [
+     {
+      "metric": "loudness_range",
+      "track": "t_3b9b3e5a",
+      "max_change_db": -0.5
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_c",
+    "line": "vox_backing_c · Compressor: off → 3.5:1 @ -21 dB, 8/120 ms",
+    "setting": "Compressor",
+    "from_text": "off",
+    "to_text": "3.5:1 @ -21 dB, 8/120 ms",
+    "verification": [
+     {
+      "op_id": "op_075db0e4",
+      "track": "t_3b9b3e5a",
+      "track_name": "vox_backing_c",
+      "metric": "loudness_range",
+      "expected": {
+       "max_change_db": -0.5
+      },
+      "measured": -4.75,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_5f3d6429",
+    "track": "t_6c2390eb",
+    "path": "compressor",
+    "from": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "to": {
+     "enabled": true,
+     "threshold_db": -19.5,
+     "ratio": 3.5,
+     "attack_ms": 8.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "reason": "Medium compression (3.5:1, threshold -19.5 dB) keeps the backing vocal at a steadier level so it neither drops out nor jumps forward.",
+    "evidence": "Short-term loudness varies over 9.9 LU (10th–95th percentile -26.7 to -16.8 LUFS).",
+    "expect": [
+     {
+      "metric": "loudness_range",
+      "track": "t_6c2390eb",
+      "max_change_db": -0.5
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_hi",
+    "line": "vox_backing_hi · Compressor: off → 3.5:1 @ -20 dB, 8/120 ms",
+    "setting": "Compressor",
+    "from_text": "off",
+    "to_text": "3.5:1 @ -20 dB, 8/120 ms",
+    "verification": [
+     {
+      "op_id": "op_5f3d6429",
+      "track": "t_6c2390eb",
+      "track_name": "vox_backing_hi",
+      "metric": "loudness_range",
+      "expected": {
+       "max_change_db": -0.5
+      },
+      "measured": -1.59,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_07c4086f",
+    "track": "t_df309ae7",
+    "path": "compressor",
+    "from": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "to": {
+     "enabled": true,
+     "threshold_db": -20.9,
+     "ratio": 3.5,
+     "attack_ms": 8.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "reason": "Medium compression (3.5:1, threshold -20.9 dB) keeps the backing vocal at a steadier level so it neither drops out nor jumps forward.",
+    "evidence": "Short-term loudness varies over 12.7 LU (10th–95th percentile -30.6 to -18.0 LUFS).",
+    "expect": [
+     {
+      "metric": "loudness_range",
+      "track": "t_df309ae7",
+      "max_change_db": -0.5
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_l",
+    "line": "vox_backing_l · Compressor: off → 3.5:1 @ -21 dB, 8/120 ms",
+    "setting": "Compressor",
+    "from_text": "off",
+    "to_text": "3.5:1 @ -21 dB, 8/120 ms",
+    "verification": [
+     {
+      "op_id": "op_07c4086f",
+      "track": "t_df309ae7",
+      "track_name": "vox_backing_l",
+      "metric": "loudness_range",
+      "expected": {
+       "max_change_db": -0.5
+      },
+      "measured": -3.78,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_7b4bed55",
+    "track": "t_8c0418bd",
+    "path": "compressor",
+    "from": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "to": {
+     "enabled": true,
+     "threshold_db": -23.2,
+     "ratio": 3.5,
+     "attack_ms": 8.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "reason": "Medium compression (3.5:1, threshold -23.2 dB) keeps the backing vocal at a steadier level so it neither drops out nor jumps forward.",
+    "evidence": "Short-term loudness varies over 12.5 LU (10th–95th percentile -30.1 to -17.5 LUFS).",
+    "expect": [
+     {
+      "metric": "loudness_range",
+      "track": "t_8c0418bd",
+      "max_change_db": -0.5
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_lo_l",
+    "line": "vox_backing_lo_l · Compressor: off → 3.5:1 @ -23 dB, 8/120 ms",
+    "setting": "Compressor",
+    "from_text": "off",
+    "to_text": "3.5:1 @ -23 dB, 8/120 ms",
+    "verification": [
+     {
+      "op_id": "op_7b4bed55",
+      "track": "t_8c0418bd",
+      "track_name": "vox_backing_lo_l",
+      "metric": "loudness_range",
+      "expected": {
+       "max_change_db": -0.5
+      },
+      "measured": 5.63,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_8f5d6258",
+    "track": "t_04a34f4b",
+    "path": "compressor",
+    "from": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "to": {
+     "enabled": true,
+     "threshold_db": -22.4,
+     "ratio": 3.5,
+     "attack_ms": 8.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "reason": "Medium compression (3.5:1, threshold -22.4 dB) keeps the backing vocal at a steadier level so it neither drops out nor jumps forward.",
+    "evidence": "Short-term loudness varies over 11.1 LU (10th–95th percentile -28.5 to -17.4 LUFS).",
+    "expect": [
+     {
+      "metric": "loudness_range",
+      "track": "t_04a34f4b",
+      "max_change_db": -0.5
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_lo_r",
+    "line": "vox_backing_lo_r · Compressor: off → 3.5:1 @ -22 dB, 8/120 ms",
+    "setting": "Compressor",
+    "from_text": "off",
+    "to_text": "3.5:1 @ -22 dB, 8/120 ms",
+    "verification": [
+     {
+      "op_id": "op_8f5d6258",
+      "track": "t_04a34f4b",
+      "track_name": "vox_backing_lo_r",
+      "metric": "loudness_range",
+      "expected": {
+       "max_change_db": -0.5
+      },
+      "measured": 7.62,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_f9f469bb",
+    "track": "t_57dbf9b2",
+    "path": "compressor",
+    "from": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "to": {
+     "enabled": true,
+     "threshold_db": -21.3,
+     "ratio": 3.5,
+     "attack_ms": 8.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "reason": "Medium compression (3.5:1, threshold -21.3 dB) keeps the backing vocal at a steadier level so it neither drops out nor jumps forward.",
+    "evidence": "Short-term loudness varies over 11.8 LU (10th–95th percentile -30.0 to -18.2 LUFS).",
+    "expect": [
+     {
+      "metric": "loudness_range",
+      "track": "t_57dbf9b2",
+      "max_change_db": -0.5
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_r",
+    "line": "vox_backing_r · Compressor: off → 3.5:1 @ -21 dB, 8/120 ms",
+    "setting": "Compressor",
+    "from_text": "off",
+    "to_text": "3.5:1 @ -21 dB, 8/120 ms",
+    "verification": [
+     {
+      "op_id": "op_f9f469bb",
+      "track": "t_57dbf9b2",
+      "track_name": "vox_backing_r",
+      "metric": "loudness_range",
+      "expected": {
+       "max_change_db": -0.5
+      },
+      "measured": -3.93,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_7283b02e",
+    "track": "t_71e1910d",
+    "path": "compressor",
+    "from": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "to": {
+     "enabled": true,
+     "threshold_db": -31.3,
+     "ratio": 5.0,
+     "attack_ms": 8.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "reason": "Heavy compression (5.0:1, threshold -31.3 dB) keeps the backing vocal at a steadier level so it neither drops out nor jumps forward.",
+    "evidence": "Short-term loudness varies over 15.8 LU (10th–95th percentile -37.1 to -21.3 LUFS).",
+    "expect": [
+     {
+      "metric": "loudness_range",
+      "track": "t_71e1910d",
+      "max_change_db": -0.5
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_backing_response",
+    "line": "vox_backing_response · Compressor: off → 5:1 @ -31 dB, 8/120 ms",
+    "setting": "Compressor",
+    "from_text": "off",
+    "to_text": "5:1 @ -31 dB, 8/120 ms",
+    "verification": [
+     {
+      "op_id": "op_7283b02e",
+      "track": "t_71e1910d",
+      "track_name": "vox_backing_response",
+      "metric": "loudness_range",
+      "expected": {
+       "max_change_db": -0.5
+      },
+      "measured": -5.11,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_6a132d18",
+    "track": "t_042be956",
+    "path": "compressor",
+    "from": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "to": {
+     "enabled": true,
+     "threshold_db": -21.4,
+     "ratio": 3.5,
+     "attack_ms": 8.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "reason": "Medium compression (3.5:1, threshold -21.4 dB) keeps the lead vocal at a steadier level so it neither drops out nor jumps forward.",
+    "evidence": "Short-term loudness varies over 10.4 LU (10th–95th percentile -27.9 to -17.4 LUFS).",
+    "expect": [
+     {
+      "metric": "loudness_range",
+      "track": "t_042be956",
+      "max_change_db": -0.5
+     }
+    ],
+    "predicted": null,
+    "track_name": "vox_lead",
+    "line": "vox_lead · Compressor: off → 3.5:1 @ -21 dB, 8/120 ms",
+    "setting": "Compressor",
+    "from_text": "off",
+    "to_text": "3.5:1 @ -21 dB, 8/120 ms",
+    "verification": [
+     {
+      "op_id": "op_6a132d18",
+      "track": "t_042be956",
+      "track_name": "vox_lead",
+      "metric": "loudness_range",
+      "expected": {
+       "max_change_db": -0.5
+      },
+      "measured": -3.49,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_7ba66dd0",
+    "track": "t_55cbb239",
+    "path": "pan",
+    "from": 0.0,
+    "to": -0.4,
+    "reason": "Pan left (-0.4): 2 acoustic guitar parts share a role, so spreading them gives each its own place and clears the centre for the lead.",
+    "evidence": "2 tracks with role acoustic_guitar; all were centred.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_acoustic",
+    "line": "guitar_acoustic · Pan: C → L40",
+    "setting": "Pan",
+    "from_text": "C",
+    "to_text": "L40",
+    "verification": []
+   },
+   {
+    "id": "op_792aa0b5",
+    "track": "t_9250e04b",
+    "path": "pan",
+    "from": 0.0,
+    "to": 0.4,
+    "reason": "Pan right (+0.4): 2 acoustic guitar parts share a role, so spreading them gives each its own place and clears the centre for the lead.",
+    "evidence": "2 tracks with role acoustic_guitar; all were centred.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "ukelele",
+    "line": "ukelele · Pan: C → R40",
+    "setting": "Pan",
+    "from_text": "C",
+    "to_text": "R40",
+    "verification": []
+   },
+   {
+    "id": "op_1a3d4315",
+    "track": "t_7cacfe53",
+    "path": "pan",
+    "from": 0.0,
+    "to": -0.4,
+    "reason": "Pan left (-0.4): 10 electric guitar parts share a role, so spreading them gives each its own place and clears the centre for the lead.",
+    "evidence": "10 tracks with role electric_guitar; all were centred.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_electric_background",
+    "line": "guitar_electric_background · Pan: C → L40",
+    "setting": "Pan",
+    "from_text": "C",
+    "to_text": "L40",
+    "verification": []
+   },
+   {
+    "id": "op_94be0d0c",
+    "track": "t_adba8c03",
+    "path": "pan",
+    "from": 0.0,
+    "to": 0.4,
+    "reason": "Pan right (+0.4): 10 electric guitar parts share a role, so spreading them gives each its own place and clears the centre for the lead.",
+    "evidence": "10 tracks with role electric_guitar; all were centred.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_electric_intro",
+    "line": "guitar_electric_intro · Pan: C → R40",
+    "setting": "Pan",
+    "from_text": "C",
+    "to_text": "R40",
+    "verification": []
+   },
+   {
+    "id": "op_02da6e35",
+    "track": "t_72720ea2",
+    "path": "pan",
+    "from": 0.0,
+    "to": -0.7,
+    "reason": "Pan left (-0.7): 10 electric guitar parts share a role, so spreading them gives each its own place and clears the centre for the lead.",
+    "evidence": "10 tracks with role electric_guitar; all were centred.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_electric_octaves",
+    "line": "guitar_electric_octaves · Pan: C → L70",
+    "setting": "Pan",
+    "from_text": "C",
+    "to_text": "L70",
+    "verification": []
+   },
+   {
+    "id": "op_f411b3b1",
+    "track": "t_ab1a02a3",
+    "path": "pan",
+    "from": 0.0,
+    "to": 0.7,
+    "reason": "Pan right (+0.7): 10 electric guitar parts share a role, so spreading them gives each its own place and clears the centre for the lead.",
+    "evidence": "10 tracks with role electric_guitar; all were centred.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_electric_octaves_2",
+    "line": "guitar_electric_octaves_2 · Pan: C → R70",
+    "setting": "Pan",
+    "from_text": "C",
+    "to_text": "R70",
+    "verification": []
+   },
+   {
+    "id": "op_02347193",
+    "track": "t_fb832c86",
+    "path": "pan",
+    "from": 0.0,
+    "to": -0.2,
+    "reason": "Pan left (-0.2): 10 electric guitar parts share a role, so spreading them gives each its own place and clears the centre for the lead.",
+    "evidence": "10 tracks with role electric_guitar; all were centred.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_electric_rhythm_2_l",
+    "line": "guitar_electric_rhythm_2_l · Pan: C → L20",
+    "setting": "Pan",
+    "from_text": "C",
+    "to_text": "L20",
+    "verification": []
+   },
+   {
+    "id": "op_687035b0",
+    "track": "t_588f255f",
+    "path": "pan",
+    "from": 0.0,
+    "to": 0.2,
+    "reason": "Pan right (+0.2): 10 electric guitar parts share a role, so spreading them gives each its own place and clears the centre for the lead.",
+    "evidence": "10 tracks with role electric_guitar; all were centred.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_electric_rhythm_2_r",
+    "line": "guitar_electric_rhythm_2_r · Pan: C → R20",
+    "setting": "Pan",
+    "from_text": "C",
+    "to_text": "R20",
+    "verification": []
+   },
+   {
+    "id": "op_bbb07fb8",
+    "track": "t_3b9b3e5a",
+    "path": "pan",
+    "from": 0.0,
+    "to": -0.4,
+    "reason": "Pan left (-0.4): 8 backing vocal parts share a role, so spreading them gives each its own place and clears the centre for the lead.",
+    "evidence": "8 tracks with role backing_vocal; all were centred.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "vox_backing_c",
+    "line": "vox_backing_c · Pan: C → L40",
+    "setting": "Pan",
+    "from_text": "C",
+    "to_text": "L40",
+    "verification": []
+   },
+   {
+    "id": "op_1e618590",
+    "track": "t_6c2390eb",
+    "path": "pan",
+    "from": 0.0,
+    "to": 0.4,
+    "reason": "Pan right (+0.4): 8 backing vocal parts share a role, so spreading them gives each its own place and clears the centre for the lead.",
+    "evidence": "8 tracks with role backing_vocal; all were centred.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "vox_backing_hi",
+    "line": "vox_backing_hi · Pan: C → R40",
+    "setting": "Pan",
+    "from_text": "C",
+    "to_text": "R40",
+    "verification": []
+   },
+   {
+    "id": "op_51d5a6e4",
+    "track": "t_df309ae7",
+    "path": "pan",
+    "from": 0.0,
+    "to": -0.7,
+    "reason": "Pan left (-0.7): 8 backing vocal parts share a role, so spreading them gives each its own place and clears the centre for the lead.",
+    "evidence": "8 tracks with role backing_vocal; all were centred.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "vox_backing_l",
+    "line": "vox_backing_l · Pan: C → L70",
+    "setting": "Pan",
+    "from_text": "C",
+    "to_text": "L70",
+    "verification": []
+   },
+   {
+    "id": "op_59b59183",
+    "track": "t_8c0418bd",
+    "path": "pan",
+    "from": 0.0,
+    "to": 0.7,
+    "reason": "Pan right (+0.7): 8 backing vocal parts share a role, so spreading them gives each its own place and clears the centre for the lead.",
+    "evidence": "8 tracks with role backing_vocal; all were centred.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "vox_backing_lo_l",
+    "line": "vox_backing_lo_l · Pan: C → R70",
+    "setting": "Pan",
+    "from_text": "C",
+    "to_text": "R70",
+    "verification": []
+   },
+   {
+    "id": "op_4dd782a8",
+    "track": "t_04a34f4b",
+    "path": "pan",
+    "from": 0.0,
+    "to": -0.2,
+    "reason": "Pan left (-0.2): 8 backing vocal parts share a role, so spreading them gives each its own place and clears the centre for the lead.",
+    "evidence": "8 tracks with role backing_vocal; all were centred.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "vox_backing_lo_r",
+    "line": "vox_backing_lo_r · Pan: C → L20",
+    "setting": "Pan",
+    "from_text": "C",
+    "to_text": "L20",
+    "verification": []
+   },
+   {
+    "id": "op_bf2e621c",
+    "track": "t_a9f2468d",
+    "path": "pan",
+    "from": 0.0,
+    "to": 0.2,
+    "reason": "Pan right (+0.2): 8 backing vocal parts share a role, so spreading them gives each its own place and clears the centre for the lead.",
+    "evidence": "8 tracks with role backing_vocal; all were centred.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "vox_backing_outro",
+    "line": "vox_backing_outro · Pan: C → R20",
+    "setting": "Pan",
+    "from_text": "C",
+    "to_text": "R20",
+    "verification": []
+   },
+   {
+    "id": "op_3da0077d",
+    "track": "t_7181769d",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.05,
+    "reason": "Taste choice: a little shared reverb so the overheads sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "drums_overheads",
+    "line": "drums_overheads · Reverb send: 0.00 → 0.05",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.05",
+    "verification": []
+   },
+   {
+    "id": "op_559de2f8",
+    "track": "t_a49f5c4d",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.08,
+    "reason": "Taste choice: a little shared reverb so the snare sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "drums_snare",
+    "line": "drums_snare · Reverb send: 0.00 → 0.08",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.08",
+    "verification": []
+   },
+   {
+    "id": "op_408b2df7",
+    "track": "t_abf71d29",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.08,
+    "reason": "Taste choice: a little shared reverb so the snare sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "drums_snare_2",
+    "line": "drums_snare_2 · Reverb send: 0.00 → 0.08",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.08",
+    "verification": []
+   },
+   {
+    "id": "op_f348371c",
+    "track": "t_48663b7c",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.04,
+    "reason": "Taste choice: a little shared reverb so the drum kit sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "drums_toms",
+    "line": "drums_toms · Reverb send: 0.00 → 0.04",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.04",
+    "verification": []
+   },
+   {
+    "id": "op_d9ee8e79",
+    "track": "t_55cbb239",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.1,
+    "reason": "Taste choice: a little shared reverb so the acoustic guitar sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_acoustic",
+    "line": "guitar_acoustic · Reverb send: 0.00 → 0.10",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.10",
+    "verification": []
+   },
+   {
+    "id": "op_9262e1a6",
+    "track": "t_7cacfe53",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.08,
+    "reason": "Taste choice: a little shared reverb so the electric guitar sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_electric_background",
+    "line": "guitar_electric_background · Reverb send: 0.00 → 0.08",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.08",
+    "verification": []
+   },
+   {
+    "id": "op_d9aa4b1f",
+    "track": "t_adba8c03",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.08,
+    "reason": "Taste choice: a little shared reverb so the electric guitar sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_electric_intro",
+    "line": "guitar_electric_intro · Reverb send: 0.00 → 0.08",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.08",
+    "verification": []
+   },
+   {
+    "id": "op_2cc26547",
+    "track": "t_72720ea2",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.08,
+    "reason": "Taste choice: a little shared reverb so the electric guitar sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_electric_octaves",
+    "line": "guitar_electric_octaves · Reverb send: 0.00 → 0.08",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.08",
+    "verification": []
+   },
+   {
+    "id": "op_0918f5d2",
+    "track": "t_ab1a02a3",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.08,
+    "reason": "Taste choice: a little shared reverb so the electric guitar sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_electric_octaves_2",
+    "line": "guitar_electric_octaves_2 · Reverb send: 0.00 → 0.08",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.08",
+    "verification": []
+   },
+   {
+    "id": "op_688de5c0",
+    "track": "t_fb832c86",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.08,
+    "reason": "Taste choice: a little shared reverb so the electric guitar sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_electric_rhythm_2_l",
+    "line": "guitar_electric_rhythm_2_l · Reverb send: 0.00 → 0.08",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.08",
+    "verification": []
+   },
+   {
+    "id": "op_e9ca8e80",
+    "track": "t_588f255f",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.08,
+    "reason": "Taste choice: a little shared reverb so the electric guitar sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_electric_rhythm_2_r",
+    "line": "guitar_electric_rhythm_2_r · Reverb send: 0.00 → 0.08",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.08",
+    "verification": []
+   },
+   {
+    "id": "op_988b796b",
+    "track": "t_1b9fa4e0",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.08,
+    "reason": "Taste choice: a little shared reverb so the electric guitar sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_electric_rhythm_l",
+    "line": "guitar_electric_rhythm_l · Reverb send: 0.00 → 0.08",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.08",
+    "verification": []
+   },
+   {
+    "id": "op_175db42b",
+    "track": "t_46016a64",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.08,
+    "reason": "Taste choice: a little shared reverb so the electric guitar sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_electric_rhythm_r",
+    "line": "guitar_electric_rhythm_r · Reverb send: 0.00 → 0.08",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.08",
+    "verification": []
+   },
+   {
+    "id": "op_cece7e98",
+    "track": "t_ad1932d7",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.08,
+    "reason": "Taste choice: a little shared reverb so the electric guitar sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_electric_solo",
+    "line": "guitar_electric_solo · Reverb send: 0.00 → 0.08",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.08",
+    "verification": []
+   },
+   {
+    "id": "op_4fd032fd",
+    "track": "t_d9b08f9a",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.08,
+    "reason": "Taste choice: a little shared reverb so the electric guitar sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "guitar_electric_solo_harmony",
+    "line": "guitar_electric_solo_harmony · Reverb send: 0.00 → 0.08",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.08",
+    "verification": []
+   },
+   {
+    "id": "op_d1c12bcd",
+    "track": "t_3d8a3f86",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.12,
+    "reason": "Taste choice: a little shared reverb so the keys / piano sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "keys_piano",
+    "line": "keys_piano · Reverb send: 0.00 → 0.12",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.12",
+    "verification": []
+   },
+   {
+    "id": "op_ce905ed6",
+    "track": "t_dc8930fc",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.04,
+    "reason": "Taste choice: a little shared reverb so the drum kit sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "perc_clap_1",
+    "line": "perc_clap_1 · Reverb send: 0.00 → 0.04",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.04",
+    "verification": []
+   },
+   {
+    "id": "op_923c5b14",
+    "track": "t_08ca0151",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.04,
+    "reason": "Taste choice: a little shared reverb so the drum kit sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "perc_clap_2",
+    "line": "perc_clap_2 · Reverb send: 0.00 → 0.04",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.04",
+    "verification": []
+   },
+   {
+    "id": "op_37ed331b",
+    "track": "t_bc4b4ce3",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.04,
+    "reason": "Taste choice: a little shared reverb so the drum kit sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "perc_clap_3",
+    "line": "perc_clap_3 · Reverb send: 0.00 → 0.04",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.04",
+    "verification": []
+   },
+   {
+    "id": "op_ce6fed7d",
+    "track": "t_6d1f5ffd",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.04,
+    "reason": "Taste choice: a little shared reverb so the drum kit sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "perc_clap_4",
+    "line": "perc_clap_4 · Reverb send: 0.00 → 0.04",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.04",
+    "verification": []
+   },
+   {
+    "id": "op_77840179",
+    "track": "t_5750e692",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.04,
+    "reason": "Taste choice: a little shared reverb so the drum kit sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "perc_clap_5",
+    "line": "perc_clap_5 · Reverb send: 0.00 → 0.04",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.04",
+    "verification": []
+   },
+   {
+    "id": "op_334eaf17",
+    "track": "t_076b866b",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.04,
+    "reason": "Taste choice: a little shared reverb so the drum kit sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "perc_clap_6",
+    "line": "perc_clap_6 · Reverb send: 0.00 → 0.04",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.04",
+    "verification": []
+   },
+   {
+    "id": "op_2771cb96",
+    "track": "t_1dcf2752",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.04,
+    "reason": "Taste choice: a little shared reverb so the drum kit sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "perc_clap_sample",
+    "line": "perc_clap_sample · Reverb send: 0.00 → 0.04",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.04",
+    "verification": []
+   },
+   {
+    "id": "op_44e07353",
+    "track": "t_9250e04b",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.1,
+    "reason": "Taste choice: a little shared reverb so the acoustic guitar sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "ukelele",
+    "line": "ukelele · Reverb send: 0.00 → 0.10",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.10",
+    "verification": []
+   },
+   {
+    "id": "op_9843036d",
+    "track": "t_3b9b3e5a",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.18,
+    "reason": "Taste choice: a little shared reverb so the backing vocal sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "vox_backing_c",
+    "line": "vox_backing_c · Reverb send: 0.00 → 0.18",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.18",
+    "verification": []
+   },
+   {
+    "id": "op_7571ba95",
+    "track": "t_6c2390eb",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.18,
+    "reason": "Taste choice: a little shared reverb so the backing vocal sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "vox_backing_hi",
+    "line": "vox_backing_hi · Reverb send: 0.00 → 0.18",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.18",
+    "verification": []
+   },
+   {
+    "id": "op_461dec1a",
+    "track": "t_df309ae7",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.18,
+    "reason": "Taste choice: a little shared reverb so the backing vocal sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "vox_backing_l",
+    "line": "vox_backing_l · Reverb send: 0.00 → 0.18",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.18",
+    "verification": []
+   },
+   {
+    "id": "op_a46bd36b",
+    "track": "t_8c0418bd",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.18,
+    "reason": "Taste choice: a little shared reverb so the backing vocal sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "vox_backing_lo_l",
+    "line": "vox_backing_lo_l · Reverb send: 0.00 → 0.18",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.18",
+    "verification": []
+   },
+   {
+    "id": "op_c3359dc5",
+    "track": "t_04a34f4b",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.18,
+    "reason": "Taste choice: a little shared reverb so the backing vocal sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "vox_backing_lo_r",
+    "line": "vox_backing_lo_r · Reverb send: 0.00 → 0.18",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.18",
+    "verification": []
+   },
+   {
+    "id": "op_f53416a8",
+    "track": "t_a9f2468d",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.18,
+    "reason": "Taste choice: a little shared reverb so the backing vocal sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "vox_backing_outro",
+    "line": "vox_backing_outro · Reverb send: 0.00 → 0.18",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.18",
+    "verification": []
+   },
+   {
+    "id": "op_178ca795",
+    "track": "t_57dbf9b2",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.18,
+    "reason": "Taste choice: a little shared reverb so the backing vocal sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "vox_backing_r",
+    "line": "vox_backing_r · Reverb send: 0.00 → 0.18",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.18",
+    "verification": []
+   },
+   {
+    "id": "op_f12b6d41",
+    "track": "t_71e1910d",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.18,
+    "reason": "Taste choice: a little shared reverb so the backing vocal sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "vox_backing_response",
+    "line": "vox_backing_response · Reverb send: 0.00 → 0.18",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.18",
+    "verification": []
+   },
+   {
+    "id": "op_7a29f126",
+    "track": "t_042be956",
+    "path": "reverb_send",
+    "from": 0.0,
+    "to": 0.12,
+    "reason": "Taste choice: a little shared reverb so the lead vocal sits in the same space as the rest. Adjust freely.",
+    "evidence": "Default send for this role; no measurement drives this.",
+    "expect": [],
+    "predicted": null,
+    "track_name": "vox_lead",
+    "line": "vox_lead · Reverb send: 0.00 → 0.12",
+    "setting": "Reverb send",
+    "from_text": "0.00",
+    "to_text": "0.12",
+    "verification": []
+   },
+   {
+    "id": "op_a7c90684",
+    "track": "t_79c4ed92",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -8.2,
+    "reason": "Balance: set the bass to about -14.6 LU relative to the rest of the mix (typical for a bass: -10.6 to -4.9 LU).",
+    "evidence": "Now -10.6 LU relative to the rest (below the range). Prior: measured (MUSDB18-7, n=144).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_79c4ed92",
+      "range": [
+       -10.61,
+       -4.93
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -14.63
+    },
+    "track_name": "bass",
+    "line": "bass · Fader: +0.0 dB → -8.2 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-8.2 dB",
+    "verification": [
+     {
+      "op_id": "op_a7c90684",
+      "track": "t_79c4ed92",
+      "track_name": "bass",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -10.61,
+        -4.93
+       ]
+      },
+      "measured": -14.63,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_e0eb5898",
+    "track": "t_75fa09f0",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -4.4,
+    "reason": "Balance: set the kick to about -14.8 LU relative to the rest of the mix (typical for a kick: -11.0 to -6.0 LU).",
+    "evidence": "Now -14.8 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_75fa09f0",
+      "range": [
+       -11.0,
+       -6.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -14.83
+    },
+    "track_name": "drums_kick",
+    "line": "drums_kick · Fader: +0.0 dB → -4.4 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-4.4 dB",
+    "verification": [
+     {
+      "op_id": "op_e0eb5898",
+      "track": "t_75fa09f0",
+      "track_name": "drums_kick",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -11.0,
+        -6.0
+       ]
+      },
+      "measured": -14.83,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_633db8fe",
+    "track": "t_7181769d",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -3.8,
+    "reason": "Balance: set the overheads to about -19.1 LU relative to the rest of the mix (typical for an overheads: -17.0 to -11.0 LU).",
+    "evidence": "Now -19.7 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_7181769d",
+      "range": [
+       -17.0,
+       -11.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -19.09
+    },
+    "track_name": "drums_overheads",
+    "line": "drums_overheads · Fader: +0.0 dB → -3.8 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-3.8 dB",
+    "verification": [
+     {
+      "op_id": "op_633db8fe",
+      "track": "t_7181769d",
+      "track_name": "drums_overheads",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -17.0,
+        -11.0
+       ]
+      },
+      "measured": -19.09,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_68e8454c",
+    "track": "t_a49f5c4d",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -5.0,
+    "reason": "Balance: set the snare to about -15.5 LU relative to the rest of the mix (typical for a snare: -12.0 to -7.0 LU).",
+    "evidence": "Now -14.9 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_a49f5c4d",
+      "range": [
+       -12.0,
+       -7.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -15.48
+    },
+    "track_name": "drums_snare",
+    "line": "drums_snare · Fader: +0.0 dB → -5.0 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-5.0 dB",
+    "verification": [
+     {
+      "op_id": "op_68e8454c",
+      "track": "t_a49f5c4d",
+      "track_name": "drums_snare",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -12.0,
+        -7.0
+       ]
+      },
+      "measured": -15.48,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_5996971e",
+    "track": "t_abf71d29",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -9.0,
+    "reason": "Balance: set the snare to about -15.4 LU relative to the rest of the mix (typical for a snare: -12.0 to -7.0 LU).",
+    "evidence": "Now -10.6 LU relative to the rest (inside the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_abf71d29",
+      "range": [
+       -12.0,
+       -7.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -15.39
+    },
+    "track_name": "drums_snare_2",
+    "line": "drums_snare_2 · Fader: +0.0 dB → -9.0 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-9.0 dB",
+    "verification": [
+     {
+      "op_id": "op_5996971e",
+      "track": "t_abf71d29",
+      "track_name": "drums_snare_2",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -12.0,
+        -7.0
+       ]
+      },
+      "measured": -15.4,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_4706f2cc",
+    "track": "t_48663b7c",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -4.2,
+    "reason": "Balance: set the drum kit to about -13.9 LU relative to the rest of the mix (typical for a drum kit: -9.1 to -4.7 LU).",
+    "evidence": "Now -14.1 LU relative to the rest (below the range). Prior: measured (MUSDB18-7, n=144).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_48663b7c",
+      "range": [
+       -9.12,
+       -4.66
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -13.88
+    },
+    "track_name": "drums_toms",
+    "line": "drums_toms · Fader: +0.0 dB → -4.2 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-4.2 dB",
+    "verification": [
+     {
+      "op_id": "op_4706f2cc",
+      "track": "t_48663b7c",
+      "track_name": "drums_toms",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -9.12,
+        -4.66
+       ]
+      },
+      "measured": -13.88,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_6355f064",
+    "track": "t_55cbb239",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -4.9,
+    "reason": "Balance: set the acoustic guitar to about -16.1 LU relative to the rest of the mix (typical for an acoustic guitar: -12.0 to -6.0 LU).",
+    "evidence": "Now -15.6 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_55cbb239",
+      "range": [
+       -12.0,
+       -6.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.13
+    },
+    "track_name": "guitar_acoustic",
+    "line": "guitar_acoustic · Fader: +0.0 dB → -4.9 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-4.9 dB",
+    "verification": [
+     {
+      "op_id": "op_6355f064",
+      "track": "t_55cbb239",
+      "track_name": "guitar_acoustic",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -12.0,
+        -6.0
+       ]
+      },
+      "measured": -16.13,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_b9222c4a",
+    "track": "t_7cacfe53",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -6.6,
+    "reason": "Balance: set the electric guitar to about -16.1 LU relative to the rest of the mix (typical for an electric guitar: -12.0 to -6.0 LU).",
+    "evidence": "Now -13.9 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_7cacfe53",
+      "range": [
+       -12.0,
+       -6.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.11
+    },
+    "track_name": "guitar_electric_background",
+    "line": "guitar_electric_background · Fader: +0.0 dB → -6.6 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-6.6 dB",
+    "verification": [
+     {
+      "op_id": "op_b9222c4a",
+      "track": "t_7cacfe53",
+      "track_name": "guitar_electric_background",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -12.0,
+        -6.0
+       ]
+      },
+      "measured": -16.11,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_e75d2dcf",
+    "track": "t_adba8c03",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -0.9,
+    "reason": "Balance: set the electric guitar to about -16.1 LU relative to the rest of the mix (typical for an electric guitar: -12.0 to -6.0 LU).",
+    "evidence": "Now -19.7 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_adba8c03",
+      "range": [
+       -12.0,
+       -6.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.11
+    },
+    "track_name": "guitar_electric_intro",
+    "line": "guitar_electric_intro · Fader: +0.0 dB → -0.9 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-0.9 dB",
+    "verification": [
+     {
+      "op_id": "op_e75d2dcf",
+      "track": "t_adba8c03",
+      "track_name": "guitar_electric_intro",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -12.0,
+        -6.0
+       ]
+      },
+      "measured": -16.11,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_61e874db",
+    "track": "t_72720ea2",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": 2.2,
+    "reason": "Balance: set the electric guitar to about -16.1 LU relative to the rest of the mix (typical for an electric guitar: -12.0 to -6.0 LU).",
+    "evidence": "Now -22.8 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_72720ea2",
+      "range": [
+       -12.0,
+       -6.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.1
+    },
+    "track_name": "guitar_electric_octaves",
+    "line": "guitar_electric_octaves · Fader: +0.0 dB → +2.2 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "+2.2 dB",
+    "verification": [
+     {
+      "op_id": "op_61e874db",
+      "track": "t_72720ea2",
+      "track_name": "guitar_electric_octaves",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -12.0,
+        -6.0
+       ]
+      },
+      "measured": -16.1,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_3c2308c8",
+    "track": "t_ab1a02a3",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": 2.0,
+    "reason": "Balance: set the electric guitar to about -16.2 LU relative to the rest of the mix (typical for an electric guitar: -12.0 to -6.0 LU).",
+    "evidence": "Now -22.7 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_ab1a02a3",
+      "range": [
+       -12.0,
+       -6.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.16
+    },
+    "track_name": "guitar_electric_octaves_2",
+    "line": "guitar_electric_octaves_2 · Fader: +0.0 dB → +2.0 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "+2.0 dB",
+    "verification": [
+     {
+      "op_id": "op_3c2308c8",
+      "track": "t_ab1a02a3",
+      "track_name": "guitar_electric_octaves_2",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -12.0,
+        -6.0
+       ]
+      },
+      "measured": -16.17,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_56bc5ab4",
+    "track": "t_588f255f",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": 0.9,
+    "reason": "Balance: set the electric guitar to about -16.1 LU relative to the rest of the mix (typical for an electric guitar: -12.0 to -6.0 LU).",
+    "evidence": "Now -21.5 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_588f255f",
+      "range": [
+       -12.0,
+       -6.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.1
+    },
+    "track_name": "guitar_electric_rhythm_2_r",
+    "line": "guitar_electric_rhythm_2_r · Fader: +0.0 dB → +0.9 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "+0.9 dB",
+    "verification": [
+     {
+      "op_id": "op_56bc5ab4",
+      "track": "t_588f255f",
+      "track_name": "guitar_electric_rhythm_2_r",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -12.0,
+        -6.0
+       ]
+      },
+      "measured": -16.1,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_15563284",
+    "track": "t_1b9fa4e0",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -4.5,
+    "reason": "Balance: set the electric guitar to about -16.1 LU relative to the rest of the mix (typical for an electric guitar: -12.0 to -6.0 LU).",
+    "evidence": "Now -16.0 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_1b9fa4e0",
+      "range": [
+       -12.0,
+       -6.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.07
+    },
+    "track_name": "guitar_electric_rhythm_l",
+    "line": "guitar_electric_rhythm_l · Fader: +0.0 dB → -4.5 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-4.5 dB",
+    "verification": [
+     {
+      "op_id": "op_15563284",
+      "track": "t_1b9fa4e0",
+      "track_name": "guitar_electric_rhythm_l",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -12.0,
+        -6.0
+       ]
+      },
+      "measured": -16.07,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_43dd7a8c",
+    "track": "t_46016a64",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -4.3,
+    "reason": "Balance: set the electric guitar to about -16.1 LU relative to the rest of the mix (typical for an electric guitar: -12.0 to -6.0 LU).",
+    "evidence": "Now -16.2 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_46016a64",
+      "range": [
+       -12.0,
+       -6.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.06
+    },
+    "track_name": "guitar_electric_rhythm_r",
+    "line": "guitar_electric_rhythm_r · Fader: +0.0 dB → -4.3 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-4.3 dB",
+    "verification": [
+     {
+      "op_id": "op_43dd7a8c",
+      "track": "t_46016a64",
+      "track_name": "guitar_electric_rhythm_r",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -12.0,
+        -6.0
+       ]
+      },
+      "measured": -16.06,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_a573563c",
+    "track": "t_ad1932d7",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -1.1,
+    "reason": "Balance: set the electric guitar to about -16.1 LU relative to the rest of the mix (typical for an electric guitar: -12.0 to -6.0 LU).",
+    "evidence": "Now -19.4 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_ad1932d7",
+      "range": [
+       -12.0,
+       -6.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.06
+    },
+    "track_name": "guitar_electric_solo",
+    "line": "guitar_electric_solo · Fader: +0.0 dB → -1.1 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-1.1 dB",
+    "verification": [
+     {
+      "op_id": "op_a573563c",
+      "track": "t_ad1932d7",
+      "track_name": "guitar_electric_solo",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -12.0,
+        -6.0
+       ]
+      },
+      "measured": -16.06,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_34de4f99",
+    "track": "t_d9b08f9a",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -3.2,
+    "reason": "Balance: set the electric guitar to about -16.1 LU relative to the rest of the mix (typical for an electric guitar: -12.0 to -6.0 LU).",
+    "evidence": "Now -17.4 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_d9b08f9a",
+      "range": [
+       -12.0,
+       -6.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.14
+    },
+    "track_name": "guitar_electric_solo_harmony",
+    "line": "guitar_electric_solo_harmony · Fader: +0.0 dB → -3.2 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-3.2 dB",
+    "verification": [
+     {
+      "op_id": "op_34de4f99",
+      "track": "t_d9b08f9a",
+      "track_name": "guitar_electric_solo_harmony",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -12.0,
+        -6.0
+       ]
+      },
+      "measured": -16.14,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_1116688a",
+    "track": "t_dc8930fc",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -0.8,
+    "reason": "Balance: set the drum kit to about -13.9 LU relative to the rest of the mix (typical for a drum kit: -9.1 to -4.7 LU).",
+    "evidence": "Now -17.6 LU relative to the rest (below the range). Prior: measured (MUSDB18-7, n=144).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_dc8930fc",
+      "range": [
+       -9.12,
+       -4.66
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -13.85
+    },
+    "track_name": "perc_clap_1",
+    "line": "perc_clap_1 · Fader: +0.0 dB → -0.8 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-0.8 dB",
+    "verification": [
+     {
+      "op_id": "op_1116688a",
+      "track": "t_dc8930fc",
+      "track_name": "perc_clap_1",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -9.12,
+        -4.66
+       ]
+      },
+      "measured": -13.85,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_7197160d",
+    "track": "t_08ca0151",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": 1.2,
+    "reason": "Balance: set the drum kit to about -13.9 LU relative to the rest of the mix (typical for a drum kit: -9.1 to -4.7 LU).",
+    "evidence": "Now -19.6 LU relative to the rest (below the range). Prior: measured (MUSDB18-7, n=144).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_08ca0151",
+      "range": [
+       -9.12,
+       -4.66
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -13.88
+    },
+    "track_name": "perc_clap_2",
+    "line": "perc_clap_2 · Fader: +0.0 dB → +1.2 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "+1.2 dB",
+    "verification": [
+     {
+      "op_id": "op_7197160d",
+      "track": "t_08ca0151",
+      "track_name": "perc_clap_2",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -9.12,
+        -4.66
+       ]
+      },
+      "measured": -13.88,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_6bddc2fa",
+    "track": "t_bc4b4ce3",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": 1.6,
+    "reason": "Balance: set the drum kit to about -13.8 LU relative to the rest of the mix (typical for a drum kit: -9.1 to -4.7 LU).",
+    "evidence": "Now -20.0 LU relative to the rest (below the range). Prior: measured (MUSDB18-7, n=144).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_bc4b4ce3",
+      "range": [
+       -9.12,
+       -4.66
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -13.83
+    },
+    "track_name": "perc_clap_3",
+    "line": "perc_clap_3 · Fader: +0.0 dB → +1.6 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "+1.6 dB",
+    "verification": [
+     {
+      "op_id": "op_6bddc2fa",
+      "track": "t_bc4b4ce3",
+      "track_name": "perc_clap_3",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -9.12,
+        -4.66
+       ]
+      },
+      "measured": -13.83,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_503524c9",
+    "track": "t_6d1f5ffd",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -4.1,
+    "reason": "Balance: set the drum kit to about -13.8 LU relative to the rest of the mix (typical for a drum kit: -9.1 to -4.7 LU).",
+    "evidence": "Now -14.1 LU relative to the rest (below the range). Prior: measured (MUSDB18-7, n=144).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_6d1f5ffd",
+      "range": [
+       -9.12,
+       -4.66
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -13.82
+    },
+    "track_name": "perc_clap_4",
+    "line": "perc_clap_4 · Fader: +0.0 dB → -4.1 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-4.1 dB",
+    "verification": [
+     {
+      "op_id": "op_503524c9",
+      "track": "t_6d1f5ffd",
+      "track_name": "perc_clap_4",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -9.12,
+        -4.66
+       ]
+      },
+      "measured": -13.82,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_1155f46c",
+    "track": "t_076b866b",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": 0.6,
+    "reason": "Balance: set the drum kit to about -13.9 LU relative to the rest of the mix (typical for a drum kit: -9.1 to -4.7 LU).",
+    "evidence": "Now -19.0 LU relative to the rest (below the range). Prior: measured (MUSDB18-7, n=144).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_076b866b",
+      "range": [
+       -9.12,
+       -4.66
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -13.87
+    },
+    "track_name": "perc_clap_6",
+    "line": "perc_clap_6 · Fader: +0.0 dB → +0.6 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "+0.6 dB",
+    "verification": [
+     {
+      "op_id": "op_1155f46c",
+      "track": "t_076b866b",
+      "track_name": "perc_clap_6",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -9.12,
+        -4.66
+       ]
+      },
+      "measured": -13.87,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_d2d60291",
+    "track": "t_1dcf2752",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -6.6,
+    "reason": "Balance: set the drum kit to about -13.8 LU relative to the rest of the mix (typical for a drum kit: -9.1 to -4.7 LU).",
+    "evidence": "Now -11.5 LU relative to the rest (below the range). Prior: measured (MUSDB18-7, n=144).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_1dcf2752",
+      "range": [
+       -9.12,
+       -4.66
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -13.81
+    },
+    "track_name": "perc_clap_sample",
+    "line": "perc_clap_sample · Fader: +0.0 dB → -6.6 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-6.6 dB",
+    "verification": [
+     {
+      "op_id": "op_d2d60291",
+      "track": "t_1dcf2752",
+      "track_name": "perc_clap_sample",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -9.12,
+        -4.66
+       ]
+      },
+      "measured": -13.81,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_07fa3593",
+    "track": "t_9250e04b",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -6.5,
+    "reason": "Balance: set the acoustic guitar to about -16.1 LU relative to the rest of the mix (typical for an acoustic guitar: -12.0 to -6.0 LU).",
+    "evidence": "Now -13.9 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_9250e04b",
+      "range": [
+       -12.0,
+       -6.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.05
+    },
+    "track_name": "ukelele",
+    "line": "ukelele · Fader: +0.0 dB → -6.5 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-6.5 dB",
+    "verification": [
+     {
+      "op_id": "op_07fa3593",
+      "track": "t_9250e04b",
+      "track_name": "ukelele",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -12.0,
+        -6.0
+       ]
+      },
+      "measured": -16.05,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_d17a4592",
+    "track": "t_3b9b3e5a",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -7.4,
+    "reason": "Balance: set the backing vocal to about -16.5 LU relative to the rest of the mix (typical for a backing vocal: -13.0 to -7.0 LU).",
+    "evidence": "Now -13.4 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_3b9b3e5a",
+      "range": [
+       -13.0,
+       -7.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.53
+    },
+    "track_name": "vox_backing_c",
+    "line": "vox_backing_c · Fader: +0.0 dB → -7.4 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-7.4 dB",
+    "verification": [
+     {
+      "op_id": "op_d17a4592",
+      "track": "t_3b9b3e5a",
+      "track_name": "vox_backing_c",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -13.0,
+        -7.0
+       ]
+      },
+      "measured": -16.53,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_ab2fd15b",
+    "track": "t_6c2390eb",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -10.2,
+    "reason": "Balance: set the backing vocal to about -16.6 LU relative to the rest of the mix (typical for a backing vocal: -13.0 to -7.0 LU).",
+    "evidence": "Now -10.5 LU relative to the rest (inside the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_6c2390eb",
+      "range": [
+       -13.0,
+       -7.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.59
+    },
+    "track_name": "vox_backing_hi",
+    "line": "vox_backing_hi · Fader: +0.0 dB → -10.2 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-10.2 dB",
+    "verification": [
+     {
+      "op_id": "op_ab2fd15b",
+      "track": "t_6c2390eb",
+      "track_name": "vox_backing_hi",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -13.0,
+        -7.0
+       ]
+      },
+      "measured": -16.59,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_54024f6c",
+    "track": "t_df309ae7",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -7.2,
+    "reason": "Balance: set the backing vocal to about -16.6 LU relative to the rest of the mix (typical for a backing vocal: -13.0 to -7.0 LU).",
+    "evidence": "Now -13.7 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_df309ae7",
+      "range": [
+       -13.0,
+       -7.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.58
+    },
+    "track_name": "vox_backing_l",
+    "line": "vox_backing_l · Fader: +0.0 dB → -7.2 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-7.2 dB",
+    "verification": [
+     {
+      "op_id": "op_54024f6c",
+      "track": "t_df309ae7",
+      "track_name": "vox_backing_l",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -13.0,
+        -7.0
+       ]
+      },
+      "measured": -16.58,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_290480cd",
+    "track": "t_8c0418bd",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -6.1,
+    "reason": "Balance: set the backing vocal to about -16.6 LU relative to the rest of the mix (typical for a backing vocal: -13.0 to -7.0 LU).",
+    "evidence": "Now -14.9 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_8c0418bd",
+      "range": [
+       -13.0,
+       -7.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.61
+    },
+    "track_name": "vox_backing_lo_l",
+    "line": "vox_backing_lo_l · Fader: +0.0 dB → -6.1 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-6.1 dB",
+    "verification": [
+     {
+      "op_id": "op_290480cd",
+      "track": "t_8c0418bd",
+      "track_name": "vox_backing_lo_l",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -13.0,
+        -7.0
+       ]
+      },
+      "measured": -16.62,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_573530c8",
+    "track": "t_04a34f4b",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -6.9,
+    "reason": "Balance: set the backing vocal to about -16.5 LU relative to the rest of the mix (typical for a backing vocal: -13.0 to -7.0 LU).",
+    "evidence": "Now -14.0 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_04a34f4b",
+      "range": [
+       -13.0,
+       -7.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.54
+    },
+    "track_name": "vox_backing_lo_r",
+    "line": "vox_backing_lo_r · Fader: +0.0 dB → -6.9 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-6.9 dB",
+    "verification": [
+     {
+      "op_id": "op_573530c8",
+      "track": "t_04a34f4b",
+      "track_name": "vox_backing_lo_r",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -13.0,
+        -7.0
+       ]
+      },
+      "measured": -16.54,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_30c402dd",
+    "track": "t_a9f2468d",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -2.7,
+    "reason": "Balance: set the backing vocal to about -16.6 LU relative to the rest of the mix (typical for a backing vocal: -13.0 to -7.0 LU).",
+    "evidence": "Now -18.3 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_a9f2468d",
+      "range": [
+       -13.0,
+       -7.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.56
+    },
+    "track_name": "vox_backing_outro",
+    "line": "vox_backing_outro · Fader: +0.0 dB → -2.7 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-2.7 dB",
+    "verification": [
+     {
+      "op_id": "op_30c402dd",
+      "track": "t_a9f2468d",
+      "track_name": "vox_backing_outro",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -13.0,
+        -7.0
+       ]
+      },
+      "measured": -16.56,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_1f2099c2",
+    "track": "t_57dbf9b2",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -6.9,
+    "reason": "Balance: set the backing vocal to about -16.6 LU relative to the rest of the mix (typical for a backing vocal: -13.0 to -7.0 LU).",
+    "evidence": "Now -14.0 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_57dbf9b2",
+      "range": [
+       -13.0,
+       -7.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.6
+    },
+    "track_name": "vox_backing_r",
+    "line": "vox_backing_r · Fader: +0.0 dB → -6.9 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-6.9 dB",
+    "verification": [
+     {
+      "op_id": "op_1f2099c2",
+      "track": "t_57dbf9b2",
+      "track_name": "vox_backing_r",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -13.0,
+        -7.0
+       ]
+      },
+      "measured": -16.61,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_51f67542",
+    "track": "t_71e1910d",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": 0.9,
+    "reason": "Balance: set the backing vocal to about -16.6 LU relative to the rest of the mix (typical for a backing vocal: -13.0 to -7.0 LU).",
+    "evidence": "Now -22.0 LU relative to the rest (below the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_71e1910d",
+      "range": [
+       -13.0,
+       -7.0
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -16.6
+    },
+    "track_name": "vox_backing_response",
+    "line": "vox_backing_response · Fader: +0.0 dB → +0.9 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "+0.9 dB",
+    "verification": [
+     {
+      "op_id": "op_51f67542",
+      "track": "t_71e1910d",
+      "track_name": "vox_backing_response",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -13.0,
+        -7.0
+       ]
+      },
+      "measured": -16.61,
+      "hit": false
+     }
+    ]
+   },
+   {
+    "id": "op_33c184ae",
+    "track": "t_042be956",
+    "path": "gain_db",
+    "from": 0.0,
+    "to": -1.8,
+    "reason": "Balance: set the lead vocal to about -11.2 LU relative to the rest of the mix (typical for a lead vocal: -4.4 to -0.8 LU).",
+    "evidence": "Now -13.9 LU relative to the rest (below the range). Prior: measured (MUSDB18-7, n=144).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_042be956",
+      "range": [
+       -4.4,
+       -0.83
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -11.19
+    },
+    "track_name": "vox_lead",
+    "line": "vox_lead · Fader: +0.0 dB → -1.8 dB",
+    "setting": "Fader",
+    "from_text": "+0.0 dB",
+    "to_text": "-1.8 dB",
+    "verification": [
+     {
+      "op_id": "op_33c184ae",
+      "track": "t_042be956",
+      "track_name": "vox_lead",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -4.4,
+        -0.83
+       ]
+      },
+      "measured": -11.19,
+      "hit": false
+     }
+    ]
+   }
+  ],
+  "status": "proposed",
+  "created_at": 1796784973.489,
+  "blocked": [],
+  "warnings": [],
+  "verification": [
+   {
+    "op_id": "op_4b9ddfec",
+    "track": "t_7181769d",
+    "track_name": "drums_overheads",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      90.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -12.74,
+    "hit": true
+   },
+   {
+    "op_id": "op_a65cecbd",
+    "track": "t_a49f5c4d",
+    "track_name": "drums_snare",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      48.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -13.43,
+    "hit": true
+   },
+   {
+    "op_id": "op_e0f04cf8",
+    "track": "t_abf71d29",
+    "track_name": "drums_snare_2",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      48.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -12.75,
+    "hit": true
+   },
+   {
+    "op_id": "op_1355850c",
+    "track": "t_55cbb239",
+    "track_name": "guitar_acoustic",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      60.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -2.33,
+    "hit": false
+   },
+   {
+    "op_id": "op_42b745e0",
+    "track": "t_7cacfe53",
+    "track_name": "guitar_electric_background",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      60.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -11.63,
+    "hit": true
+   },
+   {
+    "op_id": "op_7658271b",
+    "track": "t_adba8c03",
+    "track_name": "guitar_electric_intro",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      60.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -15.24,
+    "hit": true
+   },
+   {
+    "op_id": "op_26658d43",
+    "track": "t_72720ea2",
+    "track_name": "guitar_electric_octaves",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      60.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -10.5,
+    "hit": true
+   },
+   {
+    "op_id": "op_bb70307b",
+    "track": "t_ab1a02a3",
+    "track_name": "guitar_electric_octaves_2",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      60.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -10.64,
+    "hit": true
+   },
+   {
+    "op_id": "op_c8f34967",
+    "track": "t_fb832c86",
+    "track_name": "guitar_electric_rhythm_2_l",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      60.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -10.3,
+    "hit": true
+   },
+   {
+    "op_id": "op_4afa398f",
+    "track": "t_588f255f",
+    "track_name": "guitar_electric_rhythm_2_r",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      60.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -10.4,
+    "hit": true
+   },
+   {
+    "op_id": "op_0f8882ee",
+    "track": "t_1b9fa4e0",
+    "track_name": "guitar_electric_rhythm_l",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      60.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -2.27,
+    "hit": false
+   },
+   {
+    "op_id": "op_29f099d1",
+    "track": "t_46016a64",
+    "track_name": "guitar_electric_rhythm_r",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      60.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -2.07,
+    "hit": false
+   },
+   {
+    "op_id": "op_c6d9811a",
+    "track": "t_ad1932d7",
+    "track_name": "guitar_electric_solo",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      60.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -10.38,
+    "hit": true
+   },
+   {
+    "op_id": "op_a552dd96",
+    "track": "t_d9b08f9a",
+    "track_name": "guitar_electric_solo_harmony",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      60.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -10.65,
+    "hit": true
+   },
+   {
+    "op_id": "op_61784379",
+    "track": "t_3d8a3f86",
+    "track_name": "keys_piano",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      36.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -11.29,
+    "hit": true
+   },
+   {
+    "op_id": "op_e7af5d0b",
+    "track": "t_9250e04b",
+    "track_name": "ukelele",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      60.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -11.69,
+    "hit": true
+   },
+   {
+    "op_id": "op_36ed31ae",
+    "track": "t_3b9b3e5a",
+    "track_name": "vox_backing_c",
+    "metric": "sibilance_par_db",
+    "expected": {
+     "max_change_db": -1.0
+    },
+    "measured": -0.75,
+    "hit": false
+   },
+   {
+    "op_id": "op_5e3d2829",
+    "track": "t_6c2390eb",
+    "track_name": "vox_backing_hi",
+    "metric": "sibilance_par_db",
+    "expected": {
+     "max_change_db": -1.0
+    },
+    "measured": -1.61,
+    "hit": true
+   },
+   {
+    "op_id": "op_2765a07e",
+    "track": "t_df309ae7",
+    "track_name": "vox_backing_l",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      72.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -7.43,
+    "hit": true
+   },
+   {
+    "op_id": "op_2b74581c",
+    "track": "t_df309ae7",
+    "track_name": "vox_backing_l",
+    "metric": "sibilance_par_db",
+    "expected": {
+     "max_change_db": -1.0
+    },
+    "measured": -1.96,
+    "hit": true
+   },
+   {
+    "op_id": "op_91a565f9",
+    "track": "t_8c0418bd",
+    "track_name": "vox_backing_lo_l",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      72.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -11.7,
+    "hit": true
+   },
+   {
+    "op_id": "op_c2ee835a",
+    "track": "t_8c0418bd",
+    "track_name": "vox_backing_lo_l",
+    "metric": "sibilance_par_db",
+    "expected": {
+     "max_change_db": -1.0
+    },
+    "measured": -1.26,
+    "hit": true
+   },
+   {
+    "op_id": "op_22c27988",
+    "track": "t_04a34f4b",
+    "track_name": "vox_backing_lo_r",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      72.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -11.36,
+    "hit": true
+   },
+   {
+    "op_id": "op_40b7bf67",
+    "track": "t_04a34f4b",
+    "track_name": "vox_backing_lo_r",
+    "metric": "sibilance_par_db",
+    "expected": {
+     "max_change_db": -1.0
+    },
+    "measured": 1.41,
+    "hit": false
+   },
+   {
+    "op_id": "op_8b008f4f",
+    "track": "t_57dbf9b2",
+    "track_name": "vox_backing_r",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      72.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -7.57,
+    "hit": true
+   },
+   {
+    "op_id": "op_dd72e6a8",
+    "track": "t_57dbf9b2",
+    "track_name": "vox_backing_r",
+    "metric": "sibilance_par_db",
+    "expected": {
+     "max_change_db": -1.0
+    },
+    "measured": -2.36,
+    "hit": true
+   },
+   {
+    "op_id": "op_6b454f50",
+    "track": "t_71e1910d",
+    "track_name": "vox_backing_response",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      72.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -7.33,
+    "hit": true
+   },
+   {
+    "op_id": "op_5350ea03",
+    "track": "t_71e1910d",
+    "track_name": "vox_backing_response",
+    "metric": "sibilance_par_db",
+    "expected": {
+     "max_change_db": -1.0
+    },
+    "measured": 5.63,
+    "hit": false
+   },
+   {
+    "op_id": "op_8725807f",
+    "track": "t_042be956",
+    "track_name": "vox_lead",
+    "metric": "band_db",
+    "expected": {
+     "band": [
+      20,
+      54.0
+     ],
+     "max_change_db": -3.0
+    },
+    "measured": -10.67,
+    "hit": true
+   },
+   {
+    "op_id": "op_15eaac05",
+    "track": "t_042be956",
+    "track_name": "vox_lead",
+    "metric": "sibilance_par_db",
+    "expected": {
+     "max_change_db": -1.0
+    },
+    "measured": -2.0,
+    "hit": true
+   },
+   {
+    "op_id": "op_93ccbf39",
+    "track": "t_79c4ed92",
+    "track_name": "bass",
+    "metric": "loudness_range",
+    "expected": {
+     "max_change_db": -0.5
+    },
+    "measured": -2.67,
+    "hit": true
+   },
+   {
+    "op_id": "op_4bcbc986",
+    "track": "t_55cbb239",
+    "track_name": "guitar_acoustic",
+    "metric": "loudness_range",
+    "expected": {
+     "max_change_db": -0.5
+    },
+    "measured": -2.93,
+    "hit": true
+   },
+   {
+    "op_id": "op_04332f53",
+    "track": "t_1b9fa4e0",
+    "track_name": "guitar_electric_rhythm_l",
+    "metric": "loudness_range",
+    "expected": {
+     "max_change_db": -0.5
+    },
+    "measured": -0.25,
+    "hit": false
+   },
+   {
+    "op_id": "op_1d9d06fb",
+    "track": "t_46016a64",
+    "track_name": "guitar_electric_rhythm_r",
+    "metric": "loudness_range",
+    "expected": {
+     "max_change_db": -0.5
+    },
+    "measured": -1.73,
+    "hit": true
+   },
+   {
+    "op_id": "op_a0d2a4fe",
+    "track": "t_3d8a3f86",
+    "track_name": "keys_piano",
+    "metric": "loudness_range",
+    "expected": {
+     "max_change_db": -0.5
+    },
+    "measured": -0.45,
+    "hit": false
+   },
+   {
+    "op_id": "op_075db0e4",
+    "track": "t_3b9b3e5a",
+    "track_name": "vox_backing_c",
+    "metric": "loudness_range",
+    "expected": {
+     "max_change_db": -0.5
+    },
+    "measured": -4.75,
+    "hit": true
+   },
+   {
+    "op_id": "op_5f3d6429",
+    "track": "t_6c2390eb",
+    "track_name": "vox_backing_hi",
+    "metric": "loudness_range",
+    "expected": {
+     "max_change_db": -0.5
+    },
+    "measured": -1.59,
+    "hit": true
+   },
+   {
+    "op_id": "op_07c4086f",
+    "track": "t_df309ae7",
+    "track_name": "vox_backing_l",
+    "metric": "loudness_range",
+    "expected": {
+     "max_change_db": -0.5
+    },
+    "measured": -3.78,
+    "hit": true
+   },
+   {
+    "op_id": "op_7b4bed55",
+    "track": "t_8c0418bd",
+    "track_name": "vox_backing_lo_l",
+    "metric": "loudness_range",
+    "expected": {
+     "max_change_db": -0.5
+    },
+    "measured": 5.63,
+    "hit": false
+   },
+   {
+    "op_id": "op_8f5d6258",
+    "track": "t_04a34f4b",
+    "track_name": "vox_backing_lo_r",
+    "metric": "loudness_range",
+    "expected": {
+     "max_change_db": -0.5
+    },
+    "measured": 7.62,
+    "hit": false
+   },
+   {
+    "op_id": "op_f9f469bb",
+    "track": "t_57dbf9b2",
+    "track_name": "vox_backing_r",
+    "metric": "loudness_range",
+    "expected": {
+     "max_change_db": -0.5
+    },
+    "measured": -3.93,
+    "hit": true
+   },
+   {
+    "op_id": "op_7283b02e",
+    "track": "t_71e1910d",
+    "track_name": "vox_backing_response",
+    "metric": "loudness_range",
+    "expected": {
+     "max_change_db": -0.5
+    },
+    "measured": -5.11,
+    "hit": true
+   },
+   {
+    "op_id": "op_6a132d18",
+    "track": "t_042be956",
+    "track_name": "vox_lead",
+    "metric": "loudness_range",
+    "expected": {
+     "max_change_db": -0.5
+    },
+    "measured": -3.49,
+    "hit": true
+   },
+   {
+    "op_id": "op_a7c90684",
+    "track": "t_79c4ed92",
+    "track_name": "bass",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -10.61,
+      -4.93
+     ]
+    },
+    "measured": -14.63,
+    "hit": false
+   },
+   {
+    "op_id": "op_e0eb5898",
+    "track": "t_75fa09f0",
+    "track_name": "drums_kick",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -11.0,
+      -6.0
+     ]
+    },
+    "measured": -14.83,
+    "hit": false
+   },
+   {
+    "op_id": "op_633db8fe",
+    "track": "t_7181769d",
+    "track_name": "drums_overheads",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -17.0,
+      -11.0
+     ]
+    },
+    "measured": -19.09,
+    "hit": false
+   },
+   {
+    "op_id": "op_68e8454c",
+    "track": "t_a49f5c4d",
+    "track_name": "drums_snare",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -12.0,
+      -7.0
+     ]
+    },
+    "measured": -15.48,
+    "hit": false
+   },
+   {
+    "op_id": "op_5996971e",
+    "track": "t_abf71d29",
+    "track_name": "drums_snare_2",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -12.0,
+      -7.0
+     ]
+    },
+    "measured": -15.4,
+    "hit": false
+   },
+   {
+    "op_id": "op_4706f2cc",
+    "track": "t_48663b7c",
+    "track_name": "drums_toms",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -9.12,
+      -4.66
+     ]
+    },
+    "measured": -13.88,
+    "hit": false
+   },
+   {
+    "op_id": "op_6355f064",
+    "track": "t_55cbb239",
+    "track_name": "guitar_acoustic",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -12.0,
+      -6.0
+     ]
+    },
+    "measured": -16.13,
+    "hit": false
+   },
+   {
+    "op_id": "op_b9222c4a",
+    "track": "t_7cacfe53",
+    "track_name": "guitar_electric_background",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -12.0,
+      -6.0
+     ]
+    },
+    "measured": -16.11,
+    "hit": false
+   },
+   {
+    "op_id": "op_e75d2dcf",
+    "track": "t_adba8c03",
+    "track_name": "guitar_electric_intro",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -12.0,
+      -6.0
+     ]
+    },
+    "measured": -16.11,
+    "hit": false
+   },
+   {
+    "op_id": "op_61e874db",
+    "track": "t_72720ea2",
+    "track_name": "guitar_electric_octaves",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -12.0,
+      -6.0
+     ]
+    },
+    "measured": -16.1,
+    "hit": false
+   },
+   {
+    "op_id": "op_3c2308c8",
+    "track": "t_ab1a02a3",
+    "track_name": "guitar_electric_octaves_2",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -12.0,
+      -6.0
+     ]
+    },
+    "measured": -16.17,
+    "hit": false
+   },
+   {
+    "op_id": "op_56bc5ab4",
+    "track": "t_588f255f",
+    "track_name": "guitar_electric_rhythm_2_r",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -12.0,
+      -6.0
+     ]
+    },
+    "measured": -16.1,
+    "hit": false
+   },
+   {
+    "op_id": "op_15563284",
+    "track": "t_1b9fa4e0",
+    "track_name": "guitar_electric_rhythm_l",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -12.0,
+      -6.0
+     ]
+    },
+    "measured": -16.07,
+    "hit": false
+   },
+   {
+    "op_id": "op_43dd7a8c",
+    "track": "t_46016a64",
+    "track_name": "guitar_electric_rhythm_r",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -12.0,
+      -6.0
+     ]
+    },
+    "measured": -16.06,
+    "hit": false
+   },
+   {
+    "op_id": "op_a573563c",
+    "track": "t_ad1932d7",
+    "track_name": "guitar_electric_solo",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -12.0,
+      -6.0
+     ]
+    },
+    "measured": -16.06,
+    "hit": false
+   },
+   {
+    "op_id": "op_34de4f99",
+    "track": "t_d9b08f9a",
+    "track_name": "guitar_electric_solo_harmony",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -12.0,
+      -6.0
+     ]
+    },
+    "measured": -16.14,
+    "hit": false
+   },
+   {
+    "op_id": "op_1116688a",
+    "track": "t_dc8930fc",
+    "track_name": "perc_clap_1",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -9.12,
+      -4.66
+     ]
+    },
+    "measured": -13.85,
+    "hit": false
+   },
+   {
+    "op_id": "op_7197160d",
+    "track": "t_08ca0151",
+    "track_name": "perc_clap_2",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -9.12,
+      -4.66
+     ]
+    },
+    "measured": -13.88,
+    "hit": false
+   },
+   {
+    "op_id": "op_6bddc2fa",
+    "track": "t_bc4b4ce3",
+    "track_name": "perc_clap_3",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -9.12,
+      -4.66
+     ]
+    },
+    "measured": -13.83,
+    "hit": false
+   },
+   {
+    "op_id": "op_503524c9",
+    "track": "t_6d1f5ffd",
+    "track_name": "perc_clap_4",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -9.12,
+      -4.66
+     ]
+    },
+    "measured": -13.82,
+    "hit": false
+   },
+   {
+    "op_id": "op_1155f46c",
+    "track": "t_076b866b",
+    "track_name": "perc_clap_6",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -9.12,
+      -4.66
+     ]
+    },
+    "measured": -13.87,
+    "hit": false
+   },
+   {
+    "op_id": "op_d2d60291",
+    "track": "t_1dcf2752",
+    "track_name": "perc_clap_sample",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -9.12,
+      -4.66
+     ]
+    },
+    "measured": -13.81,
+    "hit": false
+   },
+   {
+    "op_id": "op_07fa3593",
+    "track": "t_9250e04b",
+    "track_name": "ukelele",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -12.0,
+      -6.0
+     ]
+    },
+    "measured": -16.05,
+    "hit": false
+   },
+   {
+    "op_id": "op_d17a4592",
+    "track": "t_3b9b3e5a",
+    "track_name": "vox_backing_c",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -13.0,
+      -7.0
+     ]
+    },
+    "measured": -16.53,
+    "hit": false
+   },
+   {
+    "op_id": "op_ab2fd15b",
+    "track": "t_6c2390eb",
+    "track_name": "vox_backing_hi",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -13.0,
+      -7.0
+     ]
+    },
+    "measured": -16.59,
+    "hit": false
+   },
+   {
+    "op_id": "op_54024f6c",
+    "track": "t_df309ae7",
+    "track_name": "vox_backing_l",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -13.0,
+      -7.0
+     ]
+    },
+    "measured": -16.58,
+    "hit": false
+   },
+   {
+    "op_id": "op_290480cd",
+    "track": "t_8c0418bd",
+    "track_name": "vox_backing_lo_l",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -13.0,
+      -7.0
+     ]
+    },
+    "measured": -16.62,
+    "hit": false
+   },
+   {
+    "op_id": "op_573530c8",
+    "track": "t_04a34f4b",
+    "track_name": "vox_backing_lo_r",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -13.0,
+      -7.0
+     ]
+    },
+    "measured": -16.54,
+    "hit": false
+   },
+   {
+    "op_id": "op_30c402dd",
+    "track": "t_a9f2468d",
+    "track_name": "vox_backing_outro",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -13.0,
+      -7.0
+     ]
+    },
+    "measured": -16.56,
+    "hit": false
+   },
+   {
+    "op_id": "op_1f2099c2",
+    "track": "t_57dbf9b2",
+    "track_name": "vox_backing_r",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -13.0,
+      -7.0
+     ]
+    },
+    "measured": -16.61,
+    "hit": false
+   },
+   {
+    "op_id": "op_51f67542",
+    "track": "t_71e1910d",
+    "track_name": "vox_backing_response",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -13.0,
+      -7.0
+     ]
+    },
+    "measured": -16.61,
+    "hit": false
+   },
+   {
+    "op_id": "op_33c184ae",
+    "track": "t_042be956",
+    "track_name": "vox_lead",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -4.4,
+      -0.83
+     ]
+    },
+    "measured": -11.19,
+    "hit": false
+   }
+  ],
+  "applied_op_ids": [],
+  "trace_id": "tr_5a1fea9e"
+ },
+ "body": null,
+ "progress": [
+  {
+   "kind": "step",
+   "text": "Measuring 35 tracks: loudness, tone, dynamics and masking",
+   "t": 0.0
+  },
+  {
+   "kind": "step",
+   "text": "Applying mixing rules to the measurements",
+   "t": 0.15
+  },
+  {
+   "kind": "detail",
+   "text": "Rules suggest 126 starting changes",
+   "t": 81.91
+  },
+  {
+   "kind": "step",
+   "text": "Asking Gemini (gemini-4-hydrogen) to plan the mix",
+   "t": 81.91
+  },
+  {
+   "kind": "thought",
+   "text": "With all faders at zero, the lead vocal is sitting well below its target range at -12.4 LU and is currently quieter than the bass and several backing vocals. Most of the drums, percussion, guitars, and keys are also below their typical ranges, while the bass and main backing vocals are already in range. This plan sets the lead vocal as the focus track and relies on the rule-based baseline to rebalance track levels, apply high-pass filtering, and de-ess the backing vocals without additional tonal shifts.",
+   "t": 86.68
+  },
+  {
+   "kind": "step",
+   "text": "Turning the plan into concrete settings",
+   "t": 86.68
+  },
+  {
+   "kind": "step",
+   "text": "Checking 126 changes against your locks and safe limits",
+   "t": 89.37
+  },
+  {
+   "kind": "step",
+   "text": "Rendering 35 changed tracks and re-measuring each change",
+   "t": 89.37
+  },
+  {
+   "kind": "detail",
+   "text": "Proposed 126 changes: 33 checks landed as predicted, 42 missed",
+   "t": 106.98
+  }
+ ]
+}

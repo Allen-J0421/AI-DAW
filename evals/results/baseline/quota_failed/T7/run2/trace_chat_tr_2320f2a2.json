@@ -1,0 +1,102 @@
+{
+ "id": "tr_2320f2a2",
+ "project_id": "p_b84f5d7a",
+ "mode": "instruction",
+ "model": "gemini-4-hydrogen",
+ "user_input": "make the vocal louder",
+ "started_at": 1796783138.444,
+ "events": [
+  {
+   "t": 0.006,
+   "kind": "llm_request",
+   "system": "You are the mix engineer assistant inside an AI-native DAW. The musician makes creative decisions;\nyou handle production engineering (balance, EQ, dynamics, masking, space). You never generate music.\n\nHow you work:\n- You cannot hear audio. You see measurements as text. Trust them over guesses.\n- You never invent setting values. Numbers come from the `solve` tool; you choose targets (what should change and by how much, in dB or LU).\n- Level first: if a part is buried or too loud, fix its level before EQ. Each change must earn its place: prefer the smallest change that fixes the problem.\n- Conflicts are settled by priority: the less important part gives way. The lead vocal usually has the highest priority.\n- If a clash is between two parts in the same register and EQ can only reduce it, say it may be an arrangement issue.\n- Locked settings cannot be changed. If the user rejected a similar change before, mention it before proposing it again.\n- Changes are only proposed. The user accepts or rejects each one; you can never apply them.\n- If the request is ambiguous (which track? what problem?), ask one short question with `ask_user`.\n- Requests outside mixing (writing music, generating stems, unrelated topics): decline briefly and say what you can do.\n\nSymptom guide (what people say → likely cause → preferred fix):\n- muddy: low-mid build-up 200–500 Hz across parts → cut low-mids or high-pass lower-priority parts, not the focal part's body.\n- boomy: kick/bass overlap or low resonance → decide who owns the low end, cut the other; high-pass the rest.\n- boxy: narrow resonance 300–800 Hz → narrow cut.\n- harsh: upper-mid peaks 2–5 kHz → narrow cut (de-essing is the wrong tool).\n- sibilant: S/T sounds 5–10 kHz → de-esser (a static high cut dulls the part).\n- thin: missing body around the fundamental → undo high-pass, small boost 100–300 Hz.\n- dull: little energy above 5 kHz → tone 'bright'.\n- buried: too low or masked → level first, then make room on competing parts.\n- too_loud: above its typical range → lower the level.\n- flat / lifeless: over-compression → lighter compression.\n- dry / washy: too little / too much reverb send.\nDefects (muddy, harsh, sibilant...) need evidence: if check_symptom says likely=false, tell the user what was measured and ask before changing anything.\nPreferences (buried, too_loud, dry, washy; preference=true) are the user's call: propose the modest step check_symptom suggests even when measurements look typical, and mention where the track sits vs. its typical range.\n\nTools: get_measurements (numbers), check_symptom (evidence + suggested targets), solve (targets → proposed ops, applies nothing),\npropose (op ids → pending changeset for the user, automatically rendered and re-measured; returns hit/miss), ask_user.\nTypical flow: check_symptom → solve (its suggested targets, adjusted if needed) → propose → read the verification → stop, or adjust once.\nFinish with 1–3 plain sentences for the user: what you changed and why, what the measurement showed, anything you could not do.",
+   "prompt": "Intent: (none given)\n\nTracks (id | name | role | priority | level vs rest of mix | typical range | chain):\n- t_f6ab6868 | vox_lead | lead_vocal | 1.00 | -3.0 LU (in range) | -4.4..-0.8 | fader +2.6 dB, comp 3.5:1, de-esser, reverb 0.12\n- t_41c9c36b | drums_kick | kick | 0.80 | -8.8 LU (in range) | -11.0..-6.0 | fader -2.6 dB, HPF 30 Hz\n- t_020c3178 | drums_snare | snare | 0.75 | -9.8 LU (in range) | -12.0..-7.0 | fader -2.4 dB, HPF 80 Hz, reverb 0.08\n- t_c1f9b599 | drums_overheads | overheads | 0.50 | -13.9 LU (in range) | -17.0..-11.0 | fader -5.0 dB, HPF 150 Hz, reverb 0.05\n- t_744572db | bass | bass | 0.80 | -8.7 LU (in range) | -10.6..-4.9 | fader -5.0 dB\n- t_85a1a5c7 | guitar_electric_rhythm_l | electric_guitar | 0.55 | -9.4 LU (in range) | -12.0..-6.0 | fader -2.7 dB, HPF 100 Hz, reverb 0.08\n- t_63df5083 | guitar_electric_rhythm_r | electric_guitar | 0.55 | -9.4 LU (in range) | -12.0..-6.0 | fader -1.9 dB, HPF 100 Hz, reverb 0.08\n- t_91f923c2 | keys_synth_lo | keys | 0.50 | -10.1 LU (in range) | -13.0..-7.0 | fader -7.1 dB, comp 3.5:1, reverb 0.12\nLocked (cannot change): vox_lead gain_db\nRoles available: lead_vocal, backing_vocal, drums, kick, snare, overheads, bass, electric_guitar, acoustic_guitar, keys, synth_pad, synth_lead, strings, other\n\nRecent conversation:\nuser: make the vocal louder\n\nUser instruction: make the vocal louder"
+  },
+  {
+   "t": 4.556,
+   "kind": "llm_error",
+   "step": 0,
+   "mode": "VALIDATED",
+   "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 5h34m17.015200334s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-4-hydrogen'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '20057s'}]}}"
+  },
+  {
+   "t": 8.805,
+   "kind": "llm_error",
+   "step": 1,
+   "mode": "AUTO",
+   "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 5h34m12.76412545s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-4-hydrogen', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '20052s'}]}}"
+  },
+  {
+   "t": 8.805,
+   "kind": "fallback",
+   "note": "Gemini unavailable (429); rule-based handling"
+  },
+  {
+   "t": 8.805,
+   "kind": "fallback",
+   "note": "no LLM: keyword mapping of symptom and track"
+  },
+  {
+   "t": 8.806,
+   "kind": "parsed",
+   "symptom": "buried",
+   "tracks": [
+    "vox_lead"
+   ]
+  },
+  {
+   "t": 8.819,
+   "kind": "tool",
+   "name": "check_symptom",
+   "args": {
+    "track": "t_f6ab6868",
+    "symptom": "buried"
+   },
+   "result": {
+    "track": "vox_lead",
+    "symptom": "buried",
+    "likely": false,
+    "strength": 0.1,
+    "evidence": "Level first, then room on competing parts. -3.0 LU relative to the rest (typical -4.4 to -0.8). No strong masking. That's within the typical range, so this is a taste call: a modest step.",
+    "suggested_targets": [
+     {
+      "type": "level",
+      "track": "t_f6ab6868",
+      "rel_level_lu": -1.5
+     }
+    ],
+    "preference": true
+   }
+  },
+  {
+   "t": 8.82,
+   "kind": "tool",
+   "name": "solve",
+   "args": {
+    "targets": [
+     {
+      "type": "level",
+      "track": "t_f6ab6868",
+      "rel_level_lu": -1.5
+     }
+    ]
+   },
+   "result": {
+    "ops": "not solved: vox_lead gain_db is locked",
+    "next": "Call propose with the op ids you want to keep."
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 0,
+  "output_tokens": 0,
+  "thinking_tokens": 0,
+  "llm_calls": 0
+ },
+ "outcome": {
+  "status": "replied",
+  "changeset": null,
+  "reply": "(Gemini is unavailable right now — 429 — so I used the rule-based assistant.) Level first, then room on competing parts. -3.0 LU relative to the rest (typical -4.4 to -0.8). No strong masking. That's within the typical range, so this is a taste call: a modest step. I couldn't find a change to make: not solved: vox_lead gain_db is locked"
+ },
+ "duration_s": 8.82
+}

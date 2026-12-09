@@ -1,0 +1,532 @@
+{
+ "message": "make the vocal louder",
+ "seconds": 40.45,
+ "reply": "`vox_lead` currently sits at -3.0 LU relative to the rest of the mix (within its typical -4.4 to -0.8 LU range) with no significant masking, and its fader (`gain_db`) is locked so it cannot be raised directly. To make the vocal louder in the mix without touching its fader, I proposed lowering the seven backing tracks (kick, snare, overheads, bass, both rhythm guitars, and keys) by roughly 1.9–2.6 dB each, which keeps their relative balance intact and shifts the rest of the mix down as verified.",
+ "question": null,
+ "changeset_id": "cs_969ee39e",
+ "trace_id": "tr_2f2a2168",
+ "changeset": {
+  "id": "cs_969ee39e",
+  "author": "ai",
+  "trigger": "instruction",
+  "title": "Since the lead vocal fader is locked, I lowered the rest of the mix by about 1.5",
+  "summary": "Since the lead vocal fader is locked, I lowered the rest of the mix by about 1.5–2 dB so the vocal sits higher in the mix without changing its fader.",
+  "ops": [
+   {
+    "id": "op_d78625fd",
+    "track": "t_23b2e909",
+    "path": "gain_db",
+    "from": -2.6,
+    "to": -4.7,
+    "reason": "Balance: set the kick to about -9.7 LU relative to the rest of the mix (typical for a kick: -11.0 to -6.0 LU, shifted -1.5 LU by your intent).",
+    "evidence": "Now -8.8 LU relative to the rest (inside the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_23b2e909",
+      "range": [
+       -12.5,
+       -7.5
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -9.71
+    },
+    "track_name": "drums_kick",
+    "line": "drums_kick · Fader: -2.6 dB → -4.7 dB",
+    "setting": "Fader",
+    "from_text": "-2.6 dB",
+    "to_text": "-4.7 dB",
+    "verification": [
+     {
+      "op_id": "op_d78625fd",
+      "track": "t_23b2e909",
+      "track_name": "drums_kick",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -12.5,
+        -7.5
+       ]
+      },
+      "measured": -9.71,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_bad4062f",
+    "track": "t_a58ecc9f",
+    "path": "gain_db",
+    "from": -2.4,
+    "to": -4.5,
+    "reason": "Balance: set the snare to about -10.7 LU relative to the rest of the mix (typical for a snare: -12.0 to -7.0 LU, shifted -1.5 LU by your intent).",
+    "evidence": "Now -9.8 LU relative to the rest (inside the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_a58ecc9f",
+      "range": [
+       -13.5,
+       -8.5
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -10.69
+    },
+    "track_name": "drums_snare",
+    "line": "drums_snare · Fader: -2.4 dB → -4.5 dB",
+    "setting": "Fader",
+    "from_text": "-2.4 dB",
+    "to_text": "-4.5 dB",
+    "verification": [
+     {
+      "op_id": "op_bad4062f",
+      "track": "t_a58ecc9f",
+      "track_name": "drums_snare",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -13.5,
+        -8.5
+       ]
+      },
+      "measured": -10.69,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_377c336d",
+    "track": "t_82179252",
+    "path": "gain_db",
+    "from": -5.0,
+    "to": -7.6,
+    "reason": "Balance: set the overheads to about -15.2 LU relative to the rest of the mix (typical for an overheads: -17.0 to -11.0 LU, shifted -1.5 LU by your intent).",
+    "evidence": "Now -13.9 LU relative to the rest (inside the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_82179252",
+      "range": [
+       -18.5,
+       -12.5
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -15.25
+    },
+    "track_name": "drums_overheads",
+    "line": "drums_overheads · Fader: -5.0 dB → -7.6 dB",
+    "setting": "Fader",
+    "from_text": "-5.0 dB",
+    "to_text": "-7.6 dB",
+    "verification": [
+     {
+      "op_id": "op_377c336d",
+      "track": "t_82179252",
+      "track_name": "drums_overheads",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -18.5,
+        -12.5
+       ]
+      },
+      "measured": -15.25,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_278aa4c2",
+    "track": "t_d91198ab",
+    "path": "gain_db",
+    "from": -5.0,
+    "to": -7.2,
+    "reason": "Balance: set the bass to about -9.7 LU relative to the rest of the mix (typical for a bass: -10.6 to -4.9 LU, shifted -1.5 LU by your intent).",
+    "evidence": "Now -8.6 LU relative to the rest (inside the range). Prior: measured (MUSDB18-7, n=144).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_d91198ab",
+      "range": [
+       -12.11,
+       -6.43
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -9.68
+    },
+    "track_name": "bass",
+    "line": "bass · Fader: -5.0 dB → -7.2 dB",
+    "setting": "Fader",
+    "from_text": "-5.0 dB",
+    "to_text": "-7.2 dB",
+    "verification": [
+     {
+      "op_id": "op_278aa4c2",
+      "track": "t_d91198ab",
+      "track_name": "bass",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -12.11,
+        -6.43
+       ]
+      },
+      "measured": -9.68,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_06c7e6ce",
+    "track": "t_cdb52a47",
+    "path": "gain_db",
+    "from": -2.7,
+    "to": -4.6,
+    "reason": "Balance: set the electric guitar to about -10.1 LU relative to the rest of the mix (typical for an electric guitar: -12.0 to -6.0 LU, shifted -1.5 LU by your intent).",
+    "evidence": "Now -9.4 LU relative to the rest (inside the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_cdb52a47",
+      "range": [
+       -13.5,
+       -7.5
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -10.09
+    },
+    "track_name": "guitar_electric_rhythm_l",
+    "line": "guitar_electric_rhythm_l · Fader: -2.7 dB → -4.6 dB",
+    "setting": "Fader",
+    "from_text": "-2.7 dB",
+    "to_text": "-4.6 dB",
+    "verification": [
+     {
+      "op_id": "op_06c7e6ce",
+      "track": "t_cdb52a47",
+      "track_name": "guitar_electric_rhythm_l",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -13.5,
+        -7.5
+       ]
+      },
+      "measured": -10.09,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_98256d48",
+    "track": "t_4220528c",
+    "path": "gain_db",
+    "from": -1.9,
+    "to": -3.8,
+    "reason": "Balance: set the electric guitar to about -10.1 LU relative to the rest of the mix (typical for an electric guitar: -12.0 to -6.0 LU, shifted -1.5 LU by your intent).",
+    "evidence": "Now -9.4 LU relative to the rest (inside the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_4220528c",
+      "range": [
+       -13.5,
+       -7.5
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -10.11
+    },
+    "track_name": "guitar_electric_rhythm_r",
+    "line": "guitar_electric_rhythm_r · Fader: -1.9 dB → -3.8 dB",
+    "setting": "Fader",
+    "from_text": "-1.9 dB",
+    "to_text": "-3.8 dB",
+    "verification": [
+     {
+      "op_id": "op_98256d48",
+      "track": "t_4220528c",
+      "track_name": "guitar_electric_rhythm_r",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -13.5,
+        -7.5
+       ]
+      },
+      "measured": -10.11,
+      "hit": true
+     }
+    ]
+   },
+   {
+    "id": "op_1e68c219",
+    "track": "t_5aaf4880",
+    "path": "gain_db",
+    "from": -7.1,
+    "to": -9.3,
+    "reason": "Balance: set the keys / piano to about -11.1 LU relative to the rest of the mix (typical for a keys / piano: -13.0 to -7.0 LU, shifted -1.5 LU by your intent).",
+    "evidence": "Now -10.1 LU relative to the rest (inside the range). Prior: default (not measured).",
+    "expect": [
+     {
+      "metric": "rel_level",
+      "track": "t_5aaf4880",
+      "range": [
+       -14.5,
+       -8.5
+      ]
+     }
+    ],
+    "predicted": {
+     "rel_level": -11.09
+    },
+    "track_name": "keys_synth_lo",
+    "line": "keys_synth_lo · Fader: -7.1 dB → -9.3 dB",
+    "setting": "Fader",
+    "from_text": "-7.1 dB",
+    "to_text": "-9.3 dB",
+    "verification": [
+     {
+      "op_id": "op_1e68c219",
+      "track": "t_5aaf4880",
+      "track_name": "keys_synth_lo",
+      "metric": "rel_level",
+      "expected": {
+       "range": [
+        -14.5,
+        -8.5
+       ]
+      },
+      "measured": -11.09,
+      "hit": true
+     }
+    ]
+   }
+  ],
+  "status": "proposed",
+  "created_at": 1796803595.015,
+  "blocked": [],
+  "warnings": [],
+  "verification": [
+   {
+    "op_id": "op_d78625fd",
+    "track": "t_23b2e909",
+    "track_name": "drums_kick",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -12.5,
+      -7.5
+     ]
+    },
+    "measured": -9.71,
+    "hit": true
+   },
+   {
+    "op_id": "op_bad4062f",
+    "track": "t_a58ecc9f",
+    "track_name": "drums_snare",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -13.5,
+      -8.5
+     ]
+    },
+    "measured": -10.69,
+    "hit": true
+   },
+   {
+    "op_id": "op_377c336d",
+    "track": "t_82179252",
+    "track_name": "drums_overheads",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -18.5,
+      -12.5
+     ]
+    },
+    "measured": -15.25,
+    "hit": true
+   },
+   {
+    "op_id": "op_278aa4c2",
+    "track": "t_d91198ab",
+    "track_name": "bass",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -12.11,
+      -6.43
+     ]
+    },
+    "measured": -9.68,
+    "hit": true
+   },
+   {
+    "op_id": "op_06c7e6ce",
+    "track": "t_cdb52a47",
+    "track_name": "guitar_electric_rhythm_l",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -13.5,
+      -7.5
+     ]
+    },
+    "measured": -10.09,
+    "hit": true
+   },
+   {
+    "op_id": "op_98256d48",
+    "track": "t_4220528c",
+    "track_name": "guitar_electric_rhythm_r",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -13.5,
+      -7.5
+     ]
+    },
+    "measured": -10.11,
+    "hit": true
+   },
+   {
+    "op_id": "op_1e68c219",
+    "track": "t_5aaf4880",
+    "track_name": "keys_synth_lo",
+    "metric": "rel_level",
+    "expected": {
+     "range": [
+      -14.5,
+      -8.5
+     ]
+    },
+    "measured": -11.09,
+    "hit": true
+   }
+  ],
+  "applied_op_ids": [],
+  "trace_id": "tr_2f2a2168"
+ },
+ "progress": [
+  {
+   "kind": "step",
+   "text": "Reading your message",
+   "t": 0.0
+  },
+  {
+   "kind": "step",
+   "text": "Measuring the mix (8 tracks)",
+   "t": 0.0
+  },
+  {
+   "kind": "step",
+   "text": "Asking Gemini what to do",
+   "t": 0.01
+  },
+  {
+   "kind": "step",
+   "text": "Checking whether vox_lead really sounds buried",
+   "t": 2.2,
+   "tool": "check_symptom"
+  },
+  {
+   "kind": "detail",
+   "text": "Level first, then room on competing parts. -3.0 LU relative to the rest (typical -4.4 to -0.8). No strong masking.",
+   "t": 2.21
+  },
+  {
+   "kind": "step",
+   "text": "Looking at masking (what covers what) for vox_lead",
+   "t": 2.21,
+   "tool": "get_measurements"
+  },
+  {
+   "kind": "step",
+   "text": "Asking Gemini what to do (step 2)",
+   "t": 2.22
+  },
+  {
+   "kind": "step",
+   "text": "Looking at levels for the whole mix",
+   "t": 21.86,
+   "tool": "get_measurements"
+  },
+  {
+   "kind": "step",
+   "text": "Asking Gemini what to do (step 3)",
+   "t": 21.87
+  },
+  {
+   "kind": "step",
+   "text": "Working out settings that fix it",
+   "t": 32.88,
+   "tool": "solve"
+  },
+  {
+   "kind": "detail",
+   "text": "Found 7 setting changes",
+   "t": 32.89
+  },
+  {
+   "kind": "step",
+   "text": "Asking Gemini what to do (step 4)",
+   "t": 32.89
+  },
+  {
+   "kind": "step",
+   "text": "Preparing the proposal",
+   "t": 34.99,
+   "tool": "propose"
+  },
+  {
+   "kind": "step",
+   "text": "Checking 7 changes against your locks and safe limits",
+   "t": 34.99
+  },
+  {
+   "kind": "step",
+   "text": "Rendering 7 changed tracks and re-measuring each change",
+   "t": 34.99
+  },
+  {
+   "kind": "detail",
+   "text": "Proposed 7 changes: 7 checks landed as predicted",
+   "t": 34.99
+  },
+  {
+   "kind": "step",
+   "text": "Asking Gemini what to do (step 5)",
+   "t": 34.99
+  },
+  {
+   "kind": "step",
+   "text": "Looking at levels for vox_lead",
+   "t": 36.44,
+   "tool": "get_measurements"
+  },
+  {
+   "kind": "step",
+   "text": "Asking Gemini what to do (step 6)",
+   "t": 36.46
+  },
+  {
+   "kind": "step",
+   "text": "Writing the reply",
+   "t": 40.44
+  }
+ ]
+}

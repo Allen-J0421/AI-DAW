@@ -43,6 +43,32 @@ Open http://localhost:5173. Stop either server with Ctrl+C.
 3. Confirm each track's role, then run automix.
 4. Send a chat message such as "the vocal sounds harsh". If the reply says "The model call failed", the Gemini call is failing: check the key, and set `DAW_GEMINI_MODEL` in `.env` to a model your key can use.
 
+## Switch between baseline and Experiment 2
+
+The baseline runs from this folder (`AI_DAW/app`, branch `main`). Experiment 2 is checked out in its own folder, `AI_DAW/app_exp2` (branch `exp2-group-balance`), so there is no need to switch branches. Only the backend changes; the frontend terminal (5173) keeps running. Both versions use this folder's `projects/`, so the same project list shows in either one.
+
+Do this in the backend terminal (the one showing the uvicorn log).
+
+**Baseline → Experiment 2:**
+
+1. Press Ctrl+C to stop the baseline.
+2. Run:
+   ```bash
+   cd ~/Documents/workspace/AI_DAW/app_exp2/backend
+   DAW_PROJECTS_DIR=~/Documents/workspace/AI_DAW/app/projects ../../.venv/bin/uvicorn daw.api:app --reload --port 8000
+   ```
+3. Refresh the browser at http://localhost:5173.
+
+**Experiment 2 → baseline:**
+
+1. Press Ctrl+C to stop Experiment 2.
+2. Run:
+   ```bash
+   cd ~/Documents/workspace/AI_DAW/app/backend
+   ../../.venv/bin/uvicorn daw.api:app --reload --port 8000
+   ```
+3. Refresh the browser at http://localhost:5173.
+
 ## Using it
 
 The layout follows the usual DAW layout: transport on top, inspector on the left (EQ curve, compressor, de-esser, AI locks, measurements), tracks with waveforms in the middle, mixer below, and the AI assistant on the right (chat, proposed changes, analysis, history, traces).

@@ -1,0 +1,22 @@
+{
+ "id": "p_969fe0e6",
+ "name": "Eval T7 locked vocal",
+ "intent": "",
+ "locks": [],
+ "history": [],
+ "redo": [],
+ "version": 1,
+ "tempo": {
+  "bpm": 120.0,
+  "sig": [
+   4,
+   4
+  ],
+  "offset_s": 0.0
+ },
+ "tracks": [],
+ "chat": [],
+ "rejected": [],
+ "pending": [],
+ "applied": []
+}

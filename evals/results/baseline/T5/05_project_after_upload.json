@@ -1,0 +1,655 @@
+{
+ "id": "p_2d8fb888",
+ "name": "Eval T5 anonymous names",
+ "intent": "",
+ "locks": [],
+ "history": [],
+ "redo": [],
+ "version": 2,
+ "tempo": {
+  "bpm": 120.0,
+  "sig": [
+   4,
+   4
+  ],
+  "offset_s": 0.0
+ },
+ "tracks": [
+  {
+   "id": "t_b86a5afc",
+   "name": "track1",
+   "filename": "track1.wav",
+   "clips": [
+    {
+     "id": "c_94cb9e2c",
+     "asset": "16978bc0c729bbf2",
+     "asset_len": 5037984,
+     "start": 0,
+     "offset": 0,
+     "length": 5037984,
+     "mute": false,
+     "lane": 0,
+     "env": []
+    }
+   ],
+   "role": "other",
+   "role_source": "default",
+   "role_confirmed": false,
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "reverb_send": 0.0,
+   "mute": false,
+   "chain": {
+    "hpf": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "eq": [
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     }
+    ],
+    "compressor": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "deesser": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    }
+   },
+   "added_at": 1796783092.882,
+   "n_samples": 5037984,
+   "duration_s": 114.24,
+   "stem_key": "8c1c43011acb5d11"
+  },
+  {
+   "id": "t_c682beba",
+   "name": "track2",
+   "filename": "track2.wav",
+   "clips": [
+    {
+     "id": "c_01a25ce6",
+     "asset": "770920bc5c495125",
+     "asset_len": 5037984,
+     "start": 0,
+     "offset": 0,
+     "length": 5037984,
+     "mute": false,
+     "lane": 0,
+     "env": []
+    }
+   ],
+   "role": "other",
+   "role_source": "default",
+   "role_confirmed": false,
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "reverb_send": 0.0,
+   "mute": false,
+   "chain": {
+    "hpf": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "eq": [
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     }
+    ],
+    "compressor": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "deesser": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    }
+   },
+   "added_at": 1796783092.911,
+   "n_samples": 5037984,
+   "duration_s": 114.24,
+   "stem_key": "bea0a80e2680d0bc"
+  },
+  {
+   "id": "t_92680856",
+   "name": "track3",
+   "filename": "track3.wav",
+   "clips": [
+    {
+     "id": "c_4a23b4ba",
+     "asset": "7c57734c2c8747ea",
+     "asset_len": 5037984,
+     "start": 0,
+     "offset": 0,
+     "length": 5037984,
+     "mute": false,
+     "lane": 0,
+     "env": []
+    }
+   ],
+   "role": "other",
+   "role_source": "default",
+   "role_confirmed": false,
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "reverb_send": 0.0,
+   "mute": false,
+   "chain": {
+    "hpf": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "eq": [
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     }
+    ],
+    "compressor": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "deesser": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    }
+   },
+   "added_at": 1796783092.939,
+   "n_samples": 5037984,
+   "duration_s": 114.24,
+   "stem_key": "44e02f2d5fbc9e93"
+  },
+  {
+   "id": "t_04ada4ce",
+   "name": "track4",
+   "filename": "track4.wav",
+   "clips": [
+    {
+     "id": "c_6900de35",
+     "asset": "436687541bfa55a4",
+     "asset_len": 5037984,
+     "start": 0,
+     "offset": 0,
+     "length": 5037984,
+     "mute": false,
+     "lane": 0,
+     "env": []
+    }
+   ],
+   "role": "other",
+   "role_source": "default",
+   "role_confirmed": false,
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "reverb_send": 0.0,
+   "mute": false,
+   "chain": {
+    "hpf": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "eq": [
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     }
+    ],
+    "compressor": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "deesser": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    }
+   },
+   "added_at": 1796783092.988,
+   "n_samples": 5037984,
+   "duration_s": 114.24,
+   "stem_key": "c441482e3fd7caf7"
+  },
+  {
+   "id": "t_a3d8ee1c",
+   "name": "track5",
+   "filename": "track5.wav",
+   "clips": [
+    {
+     "id": "c_57533c80",
+     "asset": "ce2544aa795d896e",
+     "asset_len": 5037984,
+     "start": 0,
+     "offset": 0,
+     "length": 5037984,
+     "mute": false,
+     "lane": 0,
+     "env": []
+    }
+   ],
+   "role": "other",
+   "role_source": "default",
+   "role_confirmed": false,
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "reverb_send": 0.0,
+   "mute": false,
+   "chain": {
+    "hpf": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "eq": [
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     }
+    ],
+    "compressor": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "deesser": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    }
+   },
+   "added_at": 1796783093.018,
+   "n_samples": 5037984,
+   "duration_s": 114.24,
+   "stem_key": "414171ffb1182bd1"
+  },
+  {
+   "id": "t_97642180",
+   "name": "track6",
+   "filename": "track6.wav",
+   "clips": [
+    {
+     "id": "c_42c6a42b",
+     "asset": "429ac40c139b1d9a",
+     "asset_len": 5037984,
+     "start": 0,
+     "offset": 0,
+     "length": 5037984,
+     "mute": false,
+     "lane": 0,
+     "env": []
+    }
+   ],
+   "role": "other",
+   "role_source": "default",
+   "role_confirmed": false,
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "reverb_send": 0.0,
+   "mute": false,
+   "chain": {
+    "hpf": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "eq": [
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     }
+    ],
+    "compressor": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "deesser": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    }
+   },
+   "added_at": 1796783093.047,
+   "n_samples": 5037984,
+   "duration_s": 114.24,
+   "stem_key": "25cd1bba7e1e2fa4"
+  },
+  {
+   "id": "t_b9310ae8",
+   "name": "track7",
+   "filename": "track7.wav",
+   "clips": [
+    {
+     "id": "c_930d8adb",
+     "asset": "8ce54b788aaaa996",
+     "asset_len": 5037984,
+     "start": 0,
+     "offset": 0,
+     "length": 5037984,
+     "mute": false,
+     "lane": 0,
+     "env": []
+    }
+   ],
+   "role": "other",
+   "role_source": "default",
+   "role_confirmed": false,
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "reverb_send": 0.0,
+   "mute": false,
+   "chain": {
+    "hpf": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "eq": [
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     }
+    ],
+    "compressor": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "deesser": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    }
+   },
+   "added_at": 1796783093.075,
+   "n_samples": 5037984,
+   "duration_s": 114.24,
+   "stem_key": "88c3beb8be2260c5"
+  },
+  {
+   "id": "t_951b148c",
+   "name": "track8",
+   "filename": "track8.wav",
+   "clips": [
+    {
+     "id": "c_8a5063ac",
+     "asset": "068c473e0b5b1258",
+     "asset_len": 5037984,
+     "start": 0,
+     "offset": 0,
+     "length": 5037984,
+     "mute": false,
+     "lane": 0,
+     "env": []
+    }
+   ],
+   "role": "other",
+   "role_source": "default",
+   "role_confirmed": false,
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "reverb_send": 0.0,
+   "mute": false,
+   "chain": {
+    "hpf": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "eq": [
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     }
+    ],
+    "compressor": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "deesser": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    }
+   },
+   "added_at": 1796783093.11,
+   "n_samples": 5037984,
+   "duration_s": 114.24,
+   "stem_key": "1951557de332b53f"
+  }
+ ],
+ "chat": [],
+ "rejected": [],
+ "pending": [],
+ "applied": []
+}

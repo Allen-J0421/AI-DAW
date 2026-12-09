@@ -1,0 +1,657 @@
+{
+ "status": 200,
+ "files": [
+  "vox_lead.wav",
+  "drums_kick.wav",
+  "drums_snare.wav",
+  "drums_overheads.wav",
+  "bass.wav",
+  "guitar_electric_rhythm_l.wav",
+  "guitar_electric_rhythm_r.wav",
+  "keys_synth_lo.wav"
+ ],
+ "added": [
+  "t_e42a2b44",
+  "t_7d2bf2ae",
+  "t_b1096587",
+  "t_8cb7cce9",
+  "t_d2a978a0",
+  "t_f0e36138",
+  "t_2bc8d123",
+  "t_7cfa819f"
+ ],
+ "tracks": [
+  {
+   "id": "t_e42a2b44",
+   "name": "vox_lead",
+   "filename": "vox_lead.wav",
+   "clips": [
+    {
+     "id": "c_2e895765",
+     "asset": "16978bc0c729bbf2",
+     "asset_len": 5037984,
+     "start": 0,
+     "offset": 0,
+     "length": 5037984,
+     "mute": false,
+     "lane": 0,
+     "env": []
+    }
+   ],
+   "role": "lead_vocal",
+   "role_source": "filename",
+   "role_confirmed": false,
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "reverb_send": 0.0,
+   "mute": false,
+   "chain": {
+    "hpf": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "eq": [
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     }
+    ],
+    "compressor": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "deesser": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    }
+   },
+   "added_at": 1796783098.11,
+   "n_samples": 5037984,
+   "duration_s": 114.24,
+   "stem_key": "8c1c43011acb5d11"
+  },
+  {
+   "id": "t_7d2bf2ae",
+   "name": "drums_kick",
+   "filename": "drums_kick.wav",
+   "clips": [
+    {
+     "id": "c_3a191377",
+     "asset": "770920bc5c495125",
+     "asset_len": 5037984,
+     "start": 0,
+     "offset": 0,
+     "length": 5037984,
+     "mute": false,
+     "lane": 0,
+     "env": []
+    }
+   ],
+   "role": "kick",
+   "role_source": "filename",
+   "role_confirmed": false,
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "reverb_send": 0.0,
+   "mute": false,
+   "chain": {
+    "hpf": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "eq": [
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     }
+    ],
+    "compressor": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "deesser": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    }
+   },
+   "added_at": 1796783098.139,
+   "n_samples": 5037984,
+   "duration_s": 114.24,
+   "stem_key": "bea0a80e2680d0bc"
+  },
+  {
+   "id": "t_b1096587",
+   "name": "drums_snare",
+   "filename": "drums_snare.wav",
+   "clips": [
+    {
+     "id": "c_fccddc36",
+     "asset": "7c57734c2c8747ea",
+     "asset_len": 5037984,
+     "start": 0,
+     "offset": 0,
+     "length": 5037984,
+     "mute": false,
+     "lane": 0,
+     "env": []
+    }
+   ],
+   "role": "snare",
+   "role_source": "filename",
+   "role_confirmed": false,
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "reverb_send": 0.0,
+   "mute": false,
+   "chain": {
+    "hpf": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "eq": [
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     }
+    ],
+    "compressor": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "deesser": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    }
+   },
+   "added_at": 1796783098.167,
+   "n_samples": 5037984,
+   "duration_s": 114.24,
+   "stem_key": "44e02f2d5fbc9e93"
+  },
+  {
+   "id": "t_8cb7cce9",
+   "name": "drums_overheads",
+   "filename": "drums_overheads.wav",
+   "clips": [
+    {
+     "id": "c_8a81c7be",
+     "asset": "436687541bfa55a4",
+     "asset_len": 5037984,
+     "start": 0,
+     "offset": 0,
+     "length": 5037984,
+     "mute": false,
+     "lane": 0,
+     "env": []
+    }
+   ],
+   "role": "overheads",
+   "role_source": "filename",
+   "role_confirmed": false,
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "reverb_send": 0.0,
+   "mute": false,
+   "chain": {
+    "hpf": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "eq": [
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     }
+    ],
+    "compressor": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "deesser": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    }
+   },
+   "added_at": 1796783098.201,
+   "n_samples": 5037984,
+   "duration_s": 114.24,
+   "stem_key": "c441482e3fd7caf7"
+  },
+  {
+   "id": "t_d2a978a0",
+   "name": "bass",
+   "filename": "bass.wav",
+   "clips": [
+    {
+     "id": "c_5db7b9f3",
+     "asset": "ce2544aa795d896e",
+     "asset_len": 5037984,
+     "start": 0,
+     "offset": 0,
+     "length": 5037984,
+     "mute": false,
+     "lane": 0,
+     "env": []
+    }
+   ],
+   "role": "bass",
+   "role_source": "filename",
+   "role_confirmed": false,
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "reverb_send": 0.0,
+   "mute": false,
+   "chain": {
+    "hpf": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "eq": [
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     }
+    ],
+    "compressor": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "deesser": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    }
+   },
+   "added_at": 1796783098.23,
+   "n_samples": 5037984,
+   "duration_s": 114.24,
+   "stem_key": "414171ffb1182bd1"
+  },
+  {
+   "id": "t_f0e36138",
+   "name": "guitar_electric_rhythm_l",
+   "filename": "guitar_electric_rhythm_l.wav",
+   "clips": [
+    {
+     "id": "c_032a8fab",
+     "asset": "429ac40c139b1d9a",
+     "asset_len": 5037984,
+     "start": 0,
+     "offset": 0,
+     "length": 5037984,
+     "mute": false,
+     "lane": 0,
+     "env": []
+    }
+   ],
+   "role": "electric_guitar",
+   "role_source": "filename",
+   "role_confirmed": false,
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "reverb_send": 0.0,
+   "mute": false,
+   "chain": {
+    "hpf": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "eq": [
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     }
+    ],
+    "compressor": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "deesser": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    }
+   },
+   "added_at": 1796783098.259,
+   "n_samples": 5037984,
+   "duration_s": 114.24,
+   "stem_key": "25cd1bba7e1e2fa4"
+  },
+  {
+   "id": "t_2bc8d123",
+   "name": "guitar_electric_rhythm_r",
+   "filename": "guitar_electric_rhythm_r.wav",
+   "clips": [
+    {
+     "id": "c_d28b9f13",
+     "asset": "8ce54b788aaaa996",
+     "asset_len": 5037984,
+     "start": 0,
+     "offset": 0,
+     "length": 5037984,
+     "mute": false,
+     "lane": 0,
+     "env": []
+    }
+   ],
+   "role": "electric_guitar",
+   "role_source": "filename",
+   "role_confirmed": false,
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "reverb_send": 0.0,
+   "mute": false,
+   "chain": {
+    "hpf": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "eq": [
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     }
+    ],
+    "compressor": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "deesser": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    }
+   },
+   "added_at": 1796783098.287,
+   "n_samples": 5037984,
+   "duration_s": 114.24,
+   "stem_key": "88c3beb8be2260c5"
+  },
+  {
+   "id": "t_7cfa819f",
+   "name": "keys_synth_lo",
+   "filename": "keys_synth_lo.wav",
+   "clips": [
+    {
+     "id": "c_d8aa2703",
+     "asset": "068c473e0b5b1258",
+     "asset_len": 5037984,
+     "start": 0,
+     "offset": 0,
+     "length": 5037984,
+     "mute": false,
+     "lane": 0,
+     "env": []
+    }
+   ],
+   "role": "keys",
+   "role_source": "filename",
+   "role_confirmed": false,
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "reverb_send": 0.0,
+   "mute": false,
+   "chain": {
+    "hpf": {
+     "enabled": false,
+     "freq": 30.0
+    },
+    "eq": [
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "enabled": false,
+      "type": "peak",
+      "freq": 1000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     }
+    ],
+    "compressor": {
+     "enabled": false,
+     "threshold_db": -18.0,
+     "ratio": 2.0,
+     "attack_ms": 10.0,
+     "release_ms": 120.0,
+     "makeup_db": 0.0
+    },
+    "deesser": {
+     "enabled": false,
+     "freq": 6000.0,
+     "threshold_db": -30.0,
+     "ratio": 4.0
+    }
+   },
+   "added_at": 1796783098.321,
+   "n_samples": 5037984,
+   "duration_s": 114.24,
+   "stem_key": "1951557de332b53f"
+  }
+ ]
+}

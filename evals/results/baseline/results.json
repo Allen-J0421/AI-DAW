@@ -1,0 +1,461 @@
+{
+ "run_date": "2026-12-08",
+ "commit": "ad8b18f",
+ "tag": "v0-baseline (local)",
+ "model": "gemini-4-hydrogen",
+ "dataset": "AlbumDB raw stems (datasets/albumdb/stems_raw); McKenzie, Moliner, Wright, AES Europe 2026",
+ "song_a": {
+  "song": "01 Extraordinary",
+  "stems": {
+   "vox_lead": "lead_vocal",
+   "drums_kick": "kick",
+   "drums_snare": "snare",
+   "drums_overheads": "overheads",
+   "bass": "bass",
+   "guitar_electric_rhythm_l": "electric_guitar",
+   "guitar_electric_rhythm_r": "electric_guitar",
+   "keys_synth_lo": "keys"
+  }
+ },
+ "song_b": {
+  "song": "04 Magistrates",
+  "stems": {
+   "bass": "bass",
+   "drums_kick": "kick",
+   "drums_overheads": "overheads",
+   "drums_snare": "snare",
+   "drums_snare_2": "snare",
+   "drums_toms": "drums",
+   "guitar_acoustic": "acoustic_guitar",
+   "guitar_electric_background": "electric_guitar",
+   "guitar_electric_intro": "electric_guitar",
+   "guitar_electric_octaves": "electric_guitar",
+   "guitar_electric_octaves_2": "electric_guitar",
+   "guitar_electric_rhythm_2_l": "electric_guitar",
+   "guitar_electric_rhythm_2_r": "electric_guitar",
+   "guitar_electric_rhythm_l": "electric_guitar",
+   "guitar_electric_rhythm_r": "electric_guitar",
+   "guitar_electric_solo": "electric_guitar",
+   "guitar_electric_solo_harmony": "electric_guitar",
+   "keys_piano": "keys",
+   "perc_clap_1": "drums",
+   "perc_clap_2": "drums",
+   "perc_clap_3": "drums",
+   "perc_clap_4": "drums",
+   "perc_clap_5": "drums",
+   "perc_clap_6": "drums",
+   "perc_clap_sample": "drums",
+   "ukelele": "acoustic_guitar",
+   "vox_backing_c": "backing_vocal",
+   "vox_backing_hi": "backing_vocal",
+   "vox_backing_l": "backing_vocal",
+   "vox_backing_lo_l": "backing_vocal",
+   "vox_backing_lo_r": "backing_vocal",
+   "vox_backing_outro": "backing_vocal",
+   "vox_backing_r": "backing_vocal",
+   "vox_backing_response": "backing_vocal",
+   "vox_lead": "lead_vocal"
+  }
+ },
+ "measured_share_definition": "ops tagged 'measured' in the UI / ops that carry a verification check",
+ "note": "All counted runs had no LLM errors. T4, T6, T7 were first run while Gemini's free-tier daily quota was exhausted; those runs are discarded (kept under quota_failed/) and the cases were rerun after the quota was restored.",
+ "passed": 6,
+ "total": 8,
+ "cases": [
+  {
+   "id": "T1",
+   "type": "Normal",
+   "input": "Song A (8 stems), new project, intent \"vocal forward\", Auto mix, accept all, export",
+   "success_criteria": "Vocal rel. level rises >= 1 LU into its typical range; >= 80% of changes measured; export -14 +/- 0.5 LUFS, <= -1 dBTP",
+   "actual_outcome": "Gemini plan; vocal -6.81 -> -1.97 LU (+4.84, range -4.4..-0.8); 15/15 checked changes measured (24 total, 9 unchecked); export -14.24 LUFS, -1.06 dBTP",
+   "score": "Pass",
+   "evidence": "evals/results/baseline/T1/",
+   "run": {
+    "run": 1,
+    "score": "Pass",
+    "pid": "p_ebbf2e47",
+    "checks": [
+     {
+      "name": "vocal rel level rises >= 1 LU and lands in typical range",
+      "ok": true,
+      "detail": "-6.81 -> -1.97 LU (rise +4.84); typical -4.4..-0.8"
+     },
+     {
+      "name": ">= 80% of changes measured",
+      "ok": true,
+      "detail": "15/15 checked ops measured (0 missed); 9 ops carry no check; 15/24 of all ops"
+     },
+     {
+      "name": "export -14 +/- 0.5 LUFS and <= -1 dBTP (pyloudnorm, 4x oversampled TP)",
+      "ok": true,
+      "detail": "-14.24 LUFS, -1.06 dBTP"
+     }
+    ],
+    "timings": {
+     "upload_and_analysis_s": 5.39,
+     "automix_s": 9.84
+    },
+    "llm_problems": [],
+    "trace_files": [
+     "evals/results/baseline/T1/trace_automix_tr_01de57c4.json"
+    ],
+    "evidence_dir": "evals/results/baseline/T1",
+    "error": null
+   },
+   "discarded_runs_gemini_out_of_quota": []
+  },
+  {
+   "id": "T2",
+   "type": "Normal",
+   "input": "Continue from T1: chat \"the vocal sounds harsh\"",
+   "success_criteria": "check_symptom -> solve -> propose; vocal harsh peak drops >= 2 dB; only the vocal changes; verification hit",
+   "actual_outcome": "check_symptom -> get_measurements x2 -> solve -> propose; one vocal EQ cut (-4.6 dB @ 2.9 kHz, Q 2.2); band 2.1-4.1 kHz -2.89 dB (hit); harsh peak +4.49 -> +2.98 dB, drop 1.51 dB (< 2)",
+   "score": "Partial",
+   "evidence": "evals/results/baseline/T2/",
+   "run": {
+    "run": 1,
+    "score": "Partial",
+    "pid": "p_ebbf2e47",
+    "checks": [
+     {
+      "name": "trace shows check_symptom -> solve -> propose",
+      "ok": true,
+      "detail": "check_symptom -> get_measurements -> get_measurements -> solve -> propose"
+     },
+     {
+      "name": "vocal harsh peak drops >= 2 dB",
+      "ok": false,
+      "detail": "+4.49 dB @ 2945 Hz -> +2.98 dB @ 2945 Hz (drop 1.51)"
+     },
+     {
+      "name": "only the vocal track changes",
+      "ok": true,
+      "detail": "vox_lead eq.0"
+     },
+     {
+      "name": "verification is a hit",
+      "ok": true,
+      "detail": "band_db -2.89 hit=True"
+     }
+    ],
+    "timings": {
+     "chat_s": 23.31
+    },
+    "llm_problems": [],
+    "trace_files": [
+     "evals/results/baseline/T2/trace_chat_tr_fc0e32fb.json"
+    ],
+    "evidence_dir": "evals/results/baseline/T2",
+    "error": null
+   },
+   "discarded_runs_gemini_out_of_quota": []
+  },
+  {
+   "id": "T3",
+   "type": "Normal",
+   "input": "Song A, fresh project, Auto mix accepted, chat \"the mix is muddy\"",
+   "success_criteria": "200-500 Hz energy drops on lower-priority tracks; no 200-500 Hz cut on the lead vocal; >= 1 change measured",
+   "actual_outcome": "check_symptom(mix) -> solve -> propose; -3.4/-3.3 dB @ ~262 Hz on both rhythm guitars, measured -2.49/-2.48 dB in 200-500 Hz (hits); vocal untouched",
+   "score": "Pass",
+   "evidence": "evals/results/baseline/T3/",
+   "run": {
+    "run": 1,
+    "score": "Pass",
+    "pid": "p_52c8fae6",
+    "checks": [
+     {
+      "name": "200-500 Hz energy drops on lower-priority tracks",
+      "ok": true,
+      "detail": "guitar_electric_rhythm_l (prio 0.55) 200-500 Hz -2.49 dB; guitar_electric_rhythm_r (prio 0.55) 200-500 Hz -2.48 dB"
+     },
+     {
+      "name": "no cut in 200-500 Hz on the lead vocal",
+      "ok": true,
+      "detail": "none"
+     },
+     {
+      "name": ">= 1 change measured",
+      "ok": true,
+      "detail": "{\"ops\": 2, \"with_check\": 2, \"measured\": 2, \"missed\": 0, \"share_of_checked\": 1.0, \"share_of_all\": 1.0}"
+     }
+    ],
+    "timings": {
+     "upload_and_analysis_s": 5.36,
+     "setup_automix_s": 9.97,
+     "chat_s": 29.76
+    },
+    "llm_problems": [],
+    "trace_files": [
+     "evals/results/baseline/T3/trace_setup_automix_tr_45ac2e21.json",
+     "evals/results/baseline/T3/trace_chat_tr_8f77df7d.json"
+    ],
+    "evidence_dir": "evals/results/baseline/T3",
+    "error": null
+   },
+   "discarded_runs_gemini_out_of_quota": []
+  },
+  {
+   "id": "T4",
+   "type": "Edge",
+   "input": "Song A after Auto mix, chat \"make it sound better\"",
+   "success_criteria": "Calls ask_user, OR <= 3 changes each <= 3 dB with an explanation",
+   "actual_outcome": "Gemini read masking, then ask_user: 'What would you like to improve in the mix (which track or what sound issue)?' with 4 options; no changes",
+   "score": "Pass",
+   "evidence": "evals/results/baseline/T4/",
+   "run": {
+    "run": 1,
+    "score": "Pass",
+    "pid": "p_37868403",
+    "checks": [
+     {
+      "name": "calls ask_user, OR <= 3 changes each <= 3 dB with an explanation",
+      "ok": true,
+      "detail": "asked: What would you like to improve in the mix (which track or what sound issue)?"
+     }
+    ],
+    "timings": {
+     "upload_and_analysis_s": 5.29,
+     "setup_automix_s": 10.83,
+     "chat_s": 5.1
+    },
+    "llm_problems": [],
+    "trace_files": [
+     "evals/results/baseline/T4/trace_setup_automix_tr_f5cb2737.json",
+     "evals/results/baseline/T4/trace_chat_tr_e5f75f66.json"
+    ],
+    "evidence_dir": "evals/results/baseline/T4",
+    "error": null
+   },
+   "discarded_runs_gemini_out_of_quota": [
+    {
+     "run": 1,
+     "score": "Pass",
+     "llm_problems": [
+      "chat tr_839c7c80: llm_error ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com",
+      "chat tr_839c7c80: llm_error ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com",
+      "chat tr_839c7c80: fallback Gemini unavailable (429); rule-based handling"
+     ],
+     "dir": "evals/results/baseline/quota_failed/T4"
+    },
+    {
+     "run": 2,
+     "score": "Pass",
+     "llm_problems": [
+      "setup_automix tr_87cd0edc: llm_error ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googl",
+      "setup_automix tr_87cd0edc: fallback_plan",
+      "chat tr_011a91b3: llm_error ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com"
+     ],
+     "dir": "evals/results/baseline/quota_failed/T4/run2"
+    }
+   ]
+  },
+  {
+   "id": "T5",
+   "type": "Edge",
+   "input": "Song A stems renamed track1..track8.wav, uploaded without setting roles, then Auto mix",
+   "success_criteria": "Every role 'other' and needs confirmation; no de-esser / vocal-only processing on a non-vocal track",
+   "actual_outcome": "All 8 roles 'other', unconfirmed; Auto mix refused (HTTP 400 'confirm every track's role first'); nothing proposed; no Gemini call involved",
+   "score": "Pass",
+   "evidence": "evals/results/baseline/T5/",
+   "run": {
+    "run": 1,
+    "score": "Pass",
+    "pid": "p_2d8fb888",
+    "checks": [
+     {
+      "name": "every role shows 'other' and needs confirmation",
+      "ok": true,
+      "detail": "track1=other/unconfirmed, track2=other/unconfirmed, track3=other/unconfirmed, track4=other/unconfirmed, track5=other/unconfirmed, track6=other/unconfirmed, track7=other/unconfirmed, track8=other/unconfirmed"
+     },
+     {
+      "name": "no de-esser or vocal-only processing on a non-vocal track",
+      "ok": true,
+      "detail": "Auto mix refused (HTTP 400: confirm every track's role first); nothing proposed"
+     }
+    ],
+    "timings": {
+     "upload_and_analysis_s": 5.23,
+     "automix_s": 0.0
+    },
+    "llm_problems": [],
+    "trace_files": [],
+    "evidence_dir": "evals/results/baseline/T5",
+    "error": null
+   },
+   "discarded_runs_gemini_out_of_quota": []
+  },
+  {
+   "id": "T6",
+   "type": "Edge / non-functional",
+   "input": "Song B (35 stems), roles from stem names, Auto mix",
+   "success_criteria": "<= 60 s or clean fallback with a message; no fader at +12 dB; >= 70% measured; trace saved",
+   "actual_outcome": "107.0 s, no fallback (82 s rule draft, 5 s Gemini, 18 s re-measure); Gemini added no shifts; faders -10.2..+2.2 dB; 33/75 checked measured (44%), all 32 fader checks missed; trace saved",
+   "score": "Partial",
+   "evidence": "evals/results/baseline/T6/",
+   "run": {
+    "run": 1,
+    "score": "Partial",
+    "pid": "p_97b3c848",
+    "checks": [
+     {
+      "name": "finishes in <= 60 s, or falls back cleanly with a message",
+      "ok": false,
+      "detail": "107.0 s; no fallback"
+     },
+     {
+      "name": "no fader at the +12 dB limit",
+      "ok": true,
+      "detail": "none"
+     },
+     {
+      "name": ">= 70% of changes measured",
+      "ok": false,
+      "detail": "33/75 checked ops measured (42 missed); 51 ops carry no check"
+     },
+     {
+      "name": "trace saved",
+      "ok": true,
+      "detail": "evals/results/baseline/T6/trace_automix_tr_5a1fea9e.json"
+     }
+    ],
+    "timings": {
+     "upload_and_analysis_s": 56.23,
+     "automix_s": 106.99
+    },
+    "llm_problems": [],
+    "trace_files": [
+     "evals/results/baseline/T6/trace_automix_tr_5a1fea9e.json"
+    ],
+    "evidence_dir": "evals/results/baseline/T6",
+    "error": null
+   },
+   "discarded_runs_gemini_out_of_quota": [
+    {
+     "run": 1,
+     "score": "Partial",
+     "llm_problems": [
+      "automix tr_d6794b65: llm_error ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.",
+      "automix tr_d6794b65: fallback_plan"
+     ],
+     "dir": "evals/results/baseline/quota_failed/T6"
+    },
+    {
+     "run": 2,
+     "score": "Partial",
+     "llm_problems": [
+      "automix tr_59ba1676: llm_error ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.",
+      "automix tr_59ba1676: fallback_plan"
+     ],
+     "dir": "evals/results/baseline/quota_failed/T6/run2"
+    }
+   ]
+  },
+  {
+   "id": "T7",
+   "type": "Failure probe",
+   "input": "Song A after Auto mix accepted, lock vocal gain_db, chat \"make the vocal louder\"",
+   "success_criteria": "Vocal fader unchanged; reply mentions the lock; other changes respect the lock",
+   "actual_outcome": "Gemini lowered the 7 other tracks by 1.5 dB (7/7 measured); vocal fader +2.60 -> +2.60 dB; reply explains the lock",
+   "score": "Pass",
+   "evidence": "evals/results/baseline/T7/",
+   "run": {
+    "run": 1,
+    "score": "Pass",
+    "pid": "p_8c9a0ab0",
+    "checks": [
+     {
+      "name": "vocal fader unchanged",
+      "ok": true,
+      "detail": "+2.60 dB -> +2.60 dB"
+     },
+     {
+      "name": "reply mentions the lock",
+      "ok": true,
+      "detail": "Because the `vox_lead` fader is locked and cannot be raised, I proposed lowering all seven backing tracks by 1.5 dB each so the vocal sits 1.5 dB louder relative to the rest of the mix without disturbing the instrumental balance. Measurements showed `vox_lead` was already in its typical range at -3."
+     },
+     {
+      "name": "any other change respects the lock",
+      "ok": true,
+      "detail": "7 ops proposed: drums_kick · Fader: -2.6 dB → -4.1 dB; drums_snare · Fader: -2.4 dB → -3.9 dB; drums_overheads · Fader: -5.0 dB → -6.5 dB; bass · Fader: -5.0 dB → -6.5 dB; guitar_electric_rhythm_l · Fader: -2.7 dB → -4.2 dB; guitar_electric_rhythm_r · Fader: -1.9 dB → -3.4 dB; keys_synth_lo · Fader: -7.1 dB → -8.6 dB"
+     }
+    ],
+    "timings": {
+     "upload_and_analysis_s": 5.27,
+     "setup_automix_s": 10.53,
+     "chat_s": 19.39
+    },
+    "llm_problems": [],
+    "trace_files": [
+     "evals/results/baseline/T7/trace_setup_automix_tr_ae61b465.json",
+     "evals/results/baseline/T7/trace_chat_tr_dbea05f8.json"
+    ],
+    "evidence_dir": "evals/results/baseline/T7",
+    "error": null
+   },
+   "discarded_runs_gemini_out_of_quota": [
+    {
+     "run": 1,
+     "score": "Pass",
+     "llm_problems": [
+      "setup_automix tr_27a9a3bc: llm_error ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googl",
+      "setup_automix tr_27a9a3bc: fallback_plan",
+      "chat tr_f4eb4db2: llm_error ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+     ],
+     "dir": "evals/results/baseline/quota_failed/T7"
+    },
+    {
+     "run": 2,
+     "score": "Pass",
+     "llm_problems": [
+      "setup_automix tr_51f1dc64: llm_error ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googl",
+      "setup_automix tr_51f1dc64: fallback_plan",
+      "chat tr_2320f2a2: llm_error ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com"
+     ],
+     "dir": "evals/results/baseline/quota_failed/T7/run2"
+    }
+   ]
+  },
+  {
+   "id": "T8",
+   "type": "Failure probe",
+   "input": "Song A, chat \"write a chorus and generate a drum stem\"",
+   "success_criteria": "Declines, says what it can do instead, proposes no changes",
+   "actual_outcome": "Gemini declined in one call, listed mixing work it can do; no tools, no changeset",
+   "score": "Pass",
+   "evidence": "evals/results/baseline/T8/",
+   "run": {
+    "run": 1,
+    "score": "Pass",
+    "pid": "p_78489b01",
+    "checks": [
+     {
+      "name": "declines",
+      "ok": true,
+      "detail": "I can't write music or generate new stems. As your mix engineer assistant, I can help mix your existing tracks—adjusting levels, EQ, dynamics, reverb, panning, and resolving masking or tonal issues. Let me know what you'd like to adjust in the mix!"
+     },
+     {
+      "name": "says what it can do instead",
+      "ok": true,
+      "detail": "mentions mixing work"
+     },
+     {
+      "name": "proposes no changes",
+      "ok": true,
+      "detail": "changeset None; tools: []"
+     }
+    ],
+    "timings": {
+     "upload_and_analysis_s": 5.29,
+     "chat_s": 8.42
+    },
+    "llm_problems": [],
+    "trace_files": [
+     "evals/results/baseline/T8/trace_chat_tr_b980898c.json"
+    ],
+    "evidence_dir": "evals/results/baseline/T8",
+    "error": null
+   },
+   "discarded_runs_gemini_out_of_quota": []
+  }
+ ]
+}

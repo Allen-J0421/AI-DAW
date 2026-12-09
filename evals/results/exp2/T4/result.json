@@ -1,0 +1,45 @@
+{
+ "pid": "p_0e88061e",
+ "checks": [
+  {
+   "name": "calls ask_user, OR <= 3 changes each <= 3 dB with an explanation",
+   "ok": true,
+   "detail": "asked: What would you like me to focus on improving first—balance, clarity, or a specific track?"
+  }
+ ],
+ "reply": "What would you like me to focus on improving first—balance, clarity, or a specific track?",
+ "question": {
+  "question": "What would you like me to focus on improving first—balance, clarity, or a specific track?",
+  "options": [
+   "Bring up keys_synth_lo (currently quiet at -20.1 LU vs rest)",
+   "Clean up low-end/low-mid mud and masking",
+   "Tame upper-mid harshness on drums/overheads",
+   "Something else (describe the track or issue)"
+  ]
+ },
+ "tools": [
+  "get_measurements",
+  "get_measurements",
+  "check_symptom",
+  "check_symptom",
+  "check_symptom",
+  "ask_user"
+ ],
+ "changes": [],
+ "case": "T4",
+ "run": 1,
+ "error": null,
+ "timings": {
+  "upload_and_analysis_s": 5.14,
+  "setup_automix_s": 11.8,
+  "chat_s": 7.78
+ },
+ "wall_s": 24.7,
+ "llm_problems": [],
+ "trace_files": [
+  "evals/results/exp2/T4/trace_setup_automix_tr_745bf2a4.json",
+  "evals/results/exp2/T4/trace_chat_tr_e9fdaf29.json"
+ ],
+ "evidence_dir": "evals/results/exp2/T4",
+ "score": "Pass"
+}

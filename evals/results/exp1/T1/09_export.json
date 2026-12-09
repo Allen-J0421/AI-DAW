@@ -1,0 +1,17 @@
+{
+ "app_report": {
+  "input_lufs": -19.98,
+  "gain_db": 5.98,
+  "lufs": -14.24,
+  "true_peak_dbtp": -1.06,
+  "target_lufs": -14.0,
+  "ceiling_dbtp": -1.0,
+  "lufs_ok": true,
+  "true_peak_ok": true
+ },
+ "pyloudnorm_lufs": -14.24,
+ "true_peak_dbtp_4x": -1.06,
+ "sample_peak_dbfs": -1.3,
+ "sr": 44100,
+ "duration_s": 114.2
+}

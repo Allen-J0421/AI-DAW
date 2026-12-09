@@ -1,0 +1,262 @@
+[
+ {
+  "kind": "step",
+  "text": "Analyzing bass (1/35)",
+  "t": 0.0,
+  "done": 0,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing drums_kick (2/35)",
+  "t": 1.56,
+  "done": 1,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing drums_overheads (3/35)",
+  "t": 3.07,
+  "done": 2,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing drums_snare (4/35)",
+  "t": 4.55,
+  "done": 3,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing drums_snare_2 (5/35)",
+  "t": 6.04,
+  "done": 4,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing drums_toms (6/35)",
+  "t": 7.56,
+  "done": 5,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing guitar_acoustic (7/35)",
+  "t": 9.03,
+  "done": 6,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing guitar_electric_background (8/35)",
+  "t": 10.53,
+  "done": 7,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing guitar_electric_intro (9/35)",
+  "t": 12.0,
+  "done": 8,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing guitar_electric_octaves (10/35)",
+  "t": 13.49,
+  "done": 9,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing guitar_electric_octaves_2 (11/35)",
+  "t": 14.97,
+  "done": 10,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing guitar_electric_rhythm_2_l (12/35)",
+  "t": 16.45,
+  "done": 11,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing guitar_electric_rhythm_2_r (13/35)",
+  "t": 17.94,
+  "done": 12,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing guitar_electric_rhythm_l (14/35)",
+  "t": 19.44,
+  "done": 13,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing guitar_electric_rhythm_r (15/35)",
+  "t": 20.93,
+  "done": 14,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing guitar_electric_solo (16/35)",
+  "t": 22.42,
+  "done": 15,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing guitar_electric_solo_harmony (17/35)",
+  "t": 23.9,
+  "done": 16,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing keys_piano (18/35)",
+  "t": 25.39,
+  "done": 17,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing perc_clap_1 (19/35)",
+  "t": 26.86,
+  "done": 18,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing perc_clap_2 (20/35)",
+  "t": 28.34,
+  "done": 19,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing perc_clap_3 (21/35)",
+  "t": 29.83,
+  "done": 20,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing perc_clap_4 (22/35)",
+  "t": 31.3,
+  "done": 21,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing perc_clap_5 (23/35)",
+  "t": 32.76,
+  "done": 22,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing perc_clap_6 (24/35)",
+  "t": 34.23,
+  "done": 23,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing perc_clap_sample (25/35)",
+  "t": 35.7,
+  "done": 24,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing ukelele (26/35)",
+  "t": 37.17,
+  "done": 25,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing vox_backing_c (27/35)",
+  "t": 38.65,
+  "done": 26,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing vox_backing_hi (28/35)",
+  "t": 40.12,
+  "done": 27,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing vox_backing_l (29/35)",
+  "t": 41.6,
+  "done": 28,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing vox_backing_lo_l (30/35)",
+  "t": 43.08,
+  "done": 29,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing vox_backing_lo_r (31/35)",
+  "t": 44.58,
+  "done": 30,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing vox_backing_outro (32/35)",
+  "t": 46.07,
+  "done": 31,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing vox_backing_r (33/35)",
+  "t": 47.54,
+  "done": 32,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing vox_backing_response (34/35)",
+  "t": 49.02,
+  "done": 33,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing vox_lead (35/35)",
+  "t": 50.49,
+  "done": 34,
+  "total": 35
+ },
+ {
+  "kind": "step",
+  "text": "Finding where tracks cover each other (masking)",
+  "t": 51.98,
+  "done": 35,
+  "total": 35
+ },
+ {
+  "kind": "detail",
+  "text": "Analysis ready",
+  "t": 52.13,
+  "done": 35,
+  "total": 35,
+  "changeset": null
+ }
+]

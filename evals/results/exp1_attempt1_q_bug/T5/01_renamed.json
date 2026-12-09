@@ -1,0 +1,10 @@
+{
+ "track1.wav": "vox_lead.wav",
+ "track2.wav": "drums_kick.wav",
+ "track3.wav": "drums_snare.wav",
+ "track4.wav": "drums_overheads.wav",
+ "track5.wav": "bass.wav",
+ "track6.wav": "guitar_electric_rhythm_l.wav",
+ "track7.wav": "guitar_electric_rhythm_r.wav",
+ "track8.wav": "keys_synth_lo.wav"
+}

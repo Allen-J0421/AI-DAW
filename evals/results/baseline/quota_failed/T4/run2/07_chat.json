@@ -1,0 +1,45 @@
+{
+ "message": "make it sound better",
+ "seconds": 8.56,
+ "reply": "(Gemini is unavailable right now — 429 — so I used the rule-based assistant.) What should change? For example: harsh, muddy, buried, too loud, sibilant, dull, dry.",
+ "question": {
+  "question": "What should change? For example: harsh, muddy, buried, too loud, sibilant, dull, dry.",
+  "options": [
+   "harsh",
+   "muddy",
+   "buried",
+   "too loud",
+   "sibilant"
+  ]
+ },
+ "changeset_id": null,
+ "trace_id": "tr_011a91b3",
+ "changeset": null,
+ "progress": [
+  {
+   "kind": "step",
+   "text": "Reading your message",
+   "t": 0.0
+  },
+  {
+   "kind": "step",
+   "text": "Measuring the mix (8 tracks)",
+   "t": 0.0
+  },
+  {
+   "kind": "step",
+   "text": "Asking Gemini what to do",
+   "t": 0.01
+  },
+  {
+   "kind": "step",
+   "text": "Asking Gemini what to do (step 2)",
+   "t": 4.26
+  },
+  {
+   "kind": "step",
+   "text": "Writing the reply",
+   "t": 8.55
+  }
+ ]
+}

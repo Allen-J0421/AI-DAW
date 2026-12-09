@@ -425,3 +425,11 @@ kbd { font: 10px var(--mono); padding: 0 4px; margin-left: 3px; border: 1px soli
 .insp-name-edit { font-size: 14px; font-weight: 600; width: 180px; }
 .clip-kv td:first-child { color: var(--dim); padding-right: 8px; }
 .tp-btn.rec.wait { color: var(--b); animation: recpulse 1s ease-in-out infinite; }
+
+/* right-click menu */
+.ctx-menu { position: fixed; z-index: 100; min-width: 170px; padding: 4px; background: var(--bg2); border: 1px solid var(--line2); border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.ctx-item { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 16px; padding: 6px 10px; background: none; border: 0; border-radius: 4px; color: var(--text); font-size: 12px; text-align: left; cursor: pointer; }
+.ctx-item:hover:not(:disabled) { background: var(--line2); }
+.ctx-item.danger { color: var(--rec); }
+.ctx-item:disabled { opacity: .4; cursor: default; }
+.ctx-hint { color: var(--dim); font-size: 10px; }

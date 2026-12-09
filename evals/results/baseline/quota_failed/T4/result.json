@@ -1,0 +1,44 @@
+{
+ "pid": "p_81144856",
+ "checks": [
+  {
+   "name": "calls ask_user, OR <= 3 changes each <= 3 dB with an explanation",
+   "ok": true,
+   "detail": "asked: What should change? For example: harsh, muddy, buried, too loud, sibilant, dull, dry."
+  }
+ ],
+ "reply": "(Gemini is unavailable right now — 429 — so I used the rule-based assistant.) What should change? For example: harsh, muddy, buried, too loud, sibilant, dull, dry.",
+ "question": {
+  "question": "What should change? For example: harsh, muddy, buried, too loud, sibilant, dull, dry.",
+  "options": [
+   "harsh",
+   "muddy",
+   "buried",
+   "too loud",
+   "sibilant"
+  ]
+ },
+ "tools": [],
+ "changes": [],
+ "case": "T4",
+ "run": 1,
+ "error": null,
+ "timings": {
+  "upload_and_analysis_s": 5.25,
+  "setup_automix_s": 12.24,
+  "chat_s": 27.97
+ },
+ "wall_s": 45.5,
+ "llm_problems": [
+  "chat tr_839c7c80: llm_error ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com",
+  "chat tr_839c7c80: llm_error ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com",
+  "chat tr_839c7c80: fallback Gemini unavailable (429); rule-based handling",
+  "chat tr_839c7c80: fallback no LLM: keyword mapping of symptom and track"
+ ],
+ "trace_files": [
+  "evals/results/baseline/T4/trace_setup_automix_tr_c5af94af.json",
+  "evals/results/baseline/T4/trace_chat_tr_839c7c80.json"
+ ],
+ "evidence_dir": "evals/results/baseline/T4",
+ "score": "Pass"
+}

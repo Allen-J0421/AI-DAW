@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { api, SR, type Clip, type Track } from "../api";
 import { engine } from "../audio/engine";
 import { recorder } from "../audio/recorder";
@@ -112,8 +113,37 @@ function LiveTake({ ch, top, h, pps }: { ch: number; top: number; h: number; pps
   );
 }
 
+/** Right-click menu at the pointer. Closes on any click outside, Escape, scroll or resize. */
+function ContextMenu({ x, y, onClose, children }: { x: number; y: number; onClose: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState({ x, y });
+  useLayoutEffect(() => {
+    const r = ref.current?.getBoundingClientRect();
+    if (r) setPos({ x: Math.min(x, window.innerWidth - r.width - 4), y: Math.min(y, window.innerHeight - r.height - 4) });
+  }, [x, y]);
+  useEffect(() => {
+    const down = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) onClose(); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { e.stopPropagation(); onClose(); } };
+    window.addEventListener("pointerdown", down, true);
+    window.addEventListener("keydown", key, true);
+    window.addEventListener("scroll", onClose, true);
+    window.addEventListener("resize", onClose);
+    return () => {
+      window.removeEventListener("pointerdown", down, true);
+      window.removeEventListener("keydown", key, true);
+      window.removeEventListener("scroll", onClose, true);
+      window.removeEventListener("resize", onClose);
+    };
+  }, [onClose]);
+  return createPortal(
+    <div ref={ref} className="ctx-menu" style={{ left: pos.x, top: pos.y }} onContextMenu={(e) => e.preventDefault()}>{children}</div>,
+    document.body);
+}
+
 function TrackHead({ t, i, lanesOpen, toggleLanes, gridRow }: { t: Track; i: number; lanesOpen: boolean; toggleLanes: () => void; gridRow: number }) {
-  const { project, run, selected, select, health, checkedOps, armed, toggleArm, inputOf, setInput, rec } = useStudio();
+  const { project, run, selected, select, health, checkedOps, armed, toggleArm, inputOf, setInput, rec, selClips, setSelClips } = useStudio();
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  const closeMenu = useCallback(() => setMenu(null), []);
   useEngine();
   useSyncExternalStore(recorder.subscribe, recorder.getVersion);
   const pid = project.id;
@@ -124,8 +154,29 @@ function TrackHead({ t, i, lanesOpen, toggleLanes, gridRow }: { t: Track; i: num
   const spec = inputOf(t.id);
   const nIn = Math.max(recorder.channels, 1);
   const lanes = maxLane(t.clips) + 1;
+  const deleteTrack = () => {
+    setMenu(null);
+    if (isArmed) toggleArm(t.id);
+    const mine = new Set(t.clips.map((c) => c.id));
+    if ([...selClips].some((id) => mine.has(id))) setSelClips(new Set([...selClips].filter((id) => !mine.has(id))));
+    if (selected === t.id) {
+      const rest = project.tracks.filter((x) => x.id !== t.id);
+      select(rest[Math.min(i, rest.length - 1)]?.id ?? null);
+    }
+    void run("Deleting track", () => api.deleteTrack(pid, t.id), (p) => p);
+  };
   return (
-    <div className={`trk-head ${selected === t.id ? "sel" : ""}`} onClick={() => select(t.id)} style={{ ["--c" as string]: roleColor(t.role), gridRow, gridColumn: 1 }}>
+    <div className={`trk-head ${selected === t.id ? "sel" : ""}`} onClick={() => select(t.id)}
+      onContextMenu={(e) => { e.preventDefault(); select(t.id); setMenu({ x: e.clientX, y: e.clientY }); }}
+      style={{ ["--c" as string]: roleColor(t.role), gridRow, gridColumn: 1 }}>
+      {menu && (
+        <ContextMenu x={menu.x} y={menu.y} onClose={closeMenu}>
+          <button className="ctx-item danger" disabled={rec.status !== "idle"} onClick={(e) => { e.stopPropagation(); deleteTrack(); }}
+            title={rec.status !== "idle" ? "Stop recording first" : undefined}>
+            Delete track<span className="ctx-hint">⌘Z undoes</span>
+          </button>
+        </ContextMenu>
+      )}
       <div className="trk-color" />
       <div className="trk-num">{i + 1}</div>
       <div className="trk-main">

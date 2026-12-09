@@ -1,0 +1,40 @@
+{
+ "pid": "p_2d8fb888",
+ "renamed": {
+  "track1.wav": "vox_lead.wav",
+  "track2.wav": "drums_kick.wav",
+  "track3.wav": "drums_snare.wav",
+  "track4.wav": "drums_overheads.wav",
+  "track5.wav": "bass.wav",
+  "track6.wav": "guitar_electric_rhythm_l.wav",
+  "track7.wav": "guitar_electric_rhythm_r.wav",
+  "track8.wav": "keys_synth_lo.wav"
+ },
+ "checks": [
+  {
+   "name": "every role shows 'other' and needs confirmation",
+   "ok": true,
+   "detail": "track1=other/unconfirmed, track2=other/unconfirmed, track3=other/unconfirmed, track4=other/unconfirmed, track5=other/unconfirmed, track6=other/unconfirmed, track7=other/unconfirmed, track8=other/unconfirmed"
+  },
+  {
+   "name": "no de-esser or vocal-only processing on a non-vocal track",
+   "ok": true,
+   "detail": "Auto mix refused (HTTP 400: confirm every track's role first); nothing proposed"
+  }
+ ],
+ "automix_status": 400,
+ "automix_detail": "confirm every track's role first",
+ "changes": [],
+ "case": "T5",
+ "run": 1,
+ "error": null,
+ "timings": {
+  "upload_and_analysis_s": 5.23,
+  "automix_s": 0.0
+ },
+ "wall_s": 5.3,
+ "llm_problems": [],
+ "trace_files": [],
+ "evidence_dir": "evals/results/baseline/T5",
+ "score": "Pass"
+}

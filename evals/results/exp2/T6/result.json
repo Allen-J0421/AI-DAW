@@ -1,0 +1,2121 @@
+{
+ "pid": "p_cbf434d1",
+ "roles": {
+  "bass": "bass",
+  "drums_kick": "kick",
+  "drums_overheads": "overheads",
+  "drums_snare": "snare",
+  "drums_snare_2": "snare",
+  "drums_toms": "drums",
+  "guitar_acoustic": "acoustic_guitar",
+  "guitar_electric_background": "electric_guitar",
+  "guitar_electric_intro": "electric_guitar",
+  "guitar_electric_octaves": "electric_guitar",
+  "guitar_electric_octaves_2": "electric_guitar",
+  "guitar_electric_rhythm_2_l": "electric_guitar",
+  "guitar_electric_rhythm_2_r": "electric_guitar",
+  "guitar_electric_rhythm_l": "electric_guitar",
+  "guitar_electric_rhythm_r": "electric_guitar",
+  "guitar_electric_solo": "electric_guitar",
+  "guitar_electric_solo_harmony": "electric_guitar",
+  "keys_piano": "keys",
+  "perc_clap_1": "drums",
+  "perc_clap_2": "drums",
+  "perc_clap_3": "drums",
+  "perc_clap_4": "drums",
+  "perc_clap_5": "drums",
+  "perc_clap_6": "drums",
+  "perc_clap_sample": "drums",
+  "ukelele": "acoustic_guitar",
+  "vox_backing_c": "backing_vocal",
+  "vox_backing_hi": "backing_vocal",
+  "vox_backing_l": "backing_vocal",
+  "vox_backing_lo_l": "backing_vocal",
+  "vox_backing_lo_r": "backing_vocal",
+  "vox_backing_outro": "backing_vocal",
+  "vox_backing_r": "backing_vocal",
+  "vox_backing_response": "backing_vocal",
+  "vox_lead": "lead_vocal"
+ },
+ "n_stems": 35,
+ "checks": [
+  {
+   "name": "finishes in <= 60 s, or falls back cleanly with a message",
+   "ok": false,
+   "detail": "107.1 s; no fallback"
+  },
+  {
+   "name": "no fader at the +12 dB limit",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": ">= 70% of changes measured",
+   "ok": true,
+   "detail": "68/78 checked ops measured (10 missed); 51 ops carry no check"
+  },
+  {
+   "name": "trace saved",
+   "ok": true,
+   "detail": "evals/results/exp2/T6/trace_automix_tr_9ec87ddb.json"
+  }
+ ],
+ "seconds": 107.14,
+ "changes": [
+  {
+   "id": "op_a2a0e8f6",
+   "track": "bass",
+   "path": "hpf",
+   "line": "bass · High-pass: off → 30 Hz",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_ae10327b",
+   "track": "drums_kick",
+   "path": "hpf",
+   "line": "drums_kick · High-pass: off → 30 Hz",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_f6b0c710",
+   "track": "drums_overheads",
+   "path": "hpf",
+   "line": "drums_overheads · High-pass: off → 150 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -12.74,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       90.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_db852fed",
+   "track": "drums_snare",
+   "path": "hpf",
+   "line": "drums_snare · High-pass: off → 80 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -13.43,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       48.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_b82c1cf4",
+   "track": "drums_snare_2",
+   "path": "hpf",
+   "line": "drums_snare_2 · High-pass: off → 80 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -12.75,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       48.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_38e370b5",
+   "track": "drums_toms",
+   "path": "hpf",
+   "line": "drums_toms · High-pass: off → 30 Hz",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_e0644403",
+   "track": "guitar_acoustic",
+   "path": "hpf",
+   "line": "guitar_acoustic · High-pass: off → 100 Hz",
+   "badge": "missed",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -2.33,
+     "hit": false,
+     "expected": {
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_88459635",
+   "track": "guitar_electric_background",
+   "path": "hpf",
+   "line": "guitar_electric_background · High-pass: off → 100 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -11.63,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_3b6ea96f",
+   "track": "guitar_electric_intro",
+   "path": "hpf",
+   "line": "guitar_electric_intro · High-pass: off → 100 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -15.24,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_75982e7b",
+   "track": "guitar_electric_octaves",
+   "path": "hpf",
+   "line": "guitar_electric_octaves · High-pass: off → 100 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -10.5,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_ac829438",
+   "track": "guitar_electric_octaves_2",
+   "path": "hpf",
+   "line": "guitar_electric_octaves_2 · High-pass: off → 100 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -10.64,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_50923ace",
+   "track": "guitar_electric_rhythm_2_l",
+   "path": "hpf",
+   "line": "guitar_electric_rhythm_2_l · High-pass: off → 100 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -10.3,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_feda8ef6",
+   "track": "guitar_electric_rhythm_2_r",
+   "path": "hpf",
+   "line": "guitar_electric_rhythm_2_r · High-pass: off → 100 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -10.4,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_b040b6d1",
+   "track": "guitar_electric_rhythm_l",
+   "path": "hpf",
+   "line": "guitar_electric_rhythm_l · High-pass: off → 100 Hz",
+   "badge": "missed",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -2.27,
+     "hit": false,
+     "expected": {
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_dd9c0e7e",
+   "track": "guitar_electric_rhythm_r",
+   "path": "hpf",
+   "line": "guitar_electric_rhythm_r · High-pass: off → 100 Hz",
+   "badge": "missed",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -2.07,
+     "hit": false,
+     "expected": {
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_b7645088",
+   "track": "guitar_electric_solo",
+   "path": "hpf",
+   "line": "guitar_electric_solo · High-pass: off → 100 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -10.38,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_bc5e5681",
+   "track": "guitar_electric_solo_harmony",
+   "path": "hpf",
+   "line": "guitar_electric_solo_harmony · High-pass: off → 100 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -10.65,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_522450b7",
+   "track": "keys_piano",
+   "path": "hpf",
+   "line": "keys_piano · High-pass: off → 60 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -11.29,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       36.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_2de692ec",
+   "track": "perc_clap_sample",
+   "path": "hpf",
+   "line": "perc_clap_sample · High-pass: off → 30 Hz",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_73bdd60e",
+   "track": "ukelele",
+   "path": "hpf",
+   "line": "ukelele · High-pass: off → 100 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -11.69,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       60.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_14f42440",
+   "track": "vox_backing_c",
+   "path": "deesser",
+   "line": "vox_backing_c · De-esser: off → 4.0 kHz+, -30 dB, 4:1",
+   "badge": "missed",
+   "verification": [
+    {
+     "metric": "sibilance_par_db",
+     "measured": -0.75,
+     "hit": false,
+     "expected": {
+      "max_change_db": -1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_0182bdb3",
+   "track": "vox_backing_hi",
+   "path": "deesser",
+   "line": "vox_backing_hi · De-esser: off → 4.0 kHz+, -32 dB, 4:1",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "sibilance_par_db",
+     "measured": -1.61,
+     "hit": true,
+     "expected": {
+      "max_change_db": -1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_75c35233",
+   "track": "vox_backing_l",
+   "path": "hpf",
+   "line": "vox_backing_l · High-pass: off → 120 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -7.43,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       72.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_21d05b4f",
+   "track": "vox_backing_l",
+   "path": "deesser",
+   "line": "vox_backing_l · De-esser: off → 4.0 kHz+, -32 dB, 4:1",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "sibilance_par_db",
+     "measured": -1.96,
+     "hit": true,
+     "expected": {
+      "max_change_db": -1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_349d8d3a",
+   "track": "vox_backing_lo_l",
+   "path": "hpf",
+   "line": "vox_backing_lo_l · High-pass: off → 120 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -11.7,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       72.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_d8b154a0",
+   "track": "vox_backing_lo_l",
+   "path": "deesser",
+   "line": "vox_backing_lo_l · De-esser: off → 4.0 kHz+, -32 dB, 4:1",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "sibilance_par_db",
+     "measured": -1.26,
+     "hit": true,
+     "expected": {
+      "max_change_db": -1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_abac36e9",
+   "track": "vox_backing_lo_r",
+   "path": "hpf",
+   "line": "vox_backing_lo_r · High-pass: off → 120 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -11.36,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       72.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_199b4dce",
+   "track": "vox_backing_lo_r",
+   "path": "deesser",
+   "line": "vox_backing_lo_r · De-esser: off → 4.0 kHz+, -31 dB, 4:1",
+   "badge": "missed",
+   "verification": [
+    {
+     "metric": "sibilance_par_db",
+     "measured": 1.41,
+     "hit": false,
+     "expected": {
+      "max_change_db": -1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_7ec96950",
+   "track": "vox_backing_r",
+   "path": "hpf",
+   "line": "vox_backing_r · High-pass: off → 120 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -7.57,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       72.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_0e9f5162",
+   "track": "vox_backing_r",
+   "path": "deesser",
+   "line": "vox_backing_r · De-esser: off → 4.0 kHz+, -33 dB, 4:1",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "sibilance_par_db",
+     "measured": -2.36,
+     "hit": true,
+     "expected": {
+      "max_change_db": -1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_547170a4",
+   "track": "vox_backing_response",
+   "path": "hpf",
+   "line": "vox_backing_response · High-pass: off → 120 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -7.33,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       72.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_cd86e9b2",
+   "track": "vox_backing_response",
+   "path": "deesser",
+   "line": "vox_backing_response · De-esser: off → 4.0 kHz+, -38 dB, 4:1",
+   "badge": "missed",
+   "verification": [
+    {
+     "metric": "sibilance_par_db",
+     "measured": 5.63,
+     "hit": false,
+     "expected": {
+      "max_change_db": -1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_3ef78e98",
+   "track": "vox_lead",
+   "path": "hpf",
+   "line": "vox_lead · High-pass: off → 90 Hz",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "band_db",
+     "measured": -10.67,
+     "hit": true,
+     "expected": {
+      "band": [
+       20,
+       54.0
+      ],
+      "max_change_db": -3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_254a821b",
+   "track": "vox_lead",
+   "path": "deesser",
+   "line": "vox_lead · De-esser: off → 4.0 kHz+, -33 dB, 4:1",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "sibilance_par_db",
+     "measured": -2.0,
+     "hit": true,
+     "expected": {
+      "max_change_db": -1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_8c6a9111",
+   "track": "bass",
+   "path": "compressor",
+   "line": "bass · Compressor: off → 4:1 @ -18 dB, 15/150 ms",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "loudness_range",
+     "measured": -2.67,
+     "hit": true,
+     "expected": {
+      "max_change_db": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_628e1b14",
+   "track": "guitar_acoustic",
+   "path": "compressor",
+   "line": "guitar_acoustic · Compressor: off → 2:1 @ -22 dB, 15/150 ms",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "loudness_range",
+     "measured": -2.93,
+     "hit": true,
+     "expected": {
+      "max_change_db": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_cefbf975",
+   "track": "guitar_electric_rhythm_l",
+   "path": "compressor",
+   "line": "guitar_electric_rhythm_l · Compressor: off → 2:1 @ -23 dB, 15/150 ms",
+   "badge": "missed",
+   "verification": [
+    {
+     "metric": "loudness_range",
+     "measured": -0.25,
+     "hit": false,
+     "expected": {
+      "max_change_db": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_1659a5eb",
+   "track": "guitar_electric_rhythm_r",
+   "path": "compressor",
+   "line": "guitar_electric_rhythm_r · Compressor: off → 2:1 @ -23 dB, 15/150 ms",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "loudness_range",
+     "measured": -1.73,
+     "hit": true,
+     "expected": {
+      "max_change_db": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_92715a35",
+   "track": "keys_piano",
+   "path": "compressor",
+   "line": "keys_piano · Compressor: off → 2:1 @ -27 dB, 15/150 ms",
+   "badge": "missed",
+   "verification": [
+    {
+     "metric": "loudness_range",
+     "measured": -0.45,
+     "hit": false,
+     "expected": {
+      "max_change_db": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_ec7a1df5",
+   "track": "vox_backing_c",
+   "path": "compressor",
+   "line": "vox_backing_c · Compressor: off → 3.5:1 @ -21 dB, 8/120 ms",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "loudness_range",
+     "measured": -4.75,
+     "hit": true,
+     "expected": {
+      "max_change_db": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_c19a439d",
+   "track": "vox_backing_hi",
+   "path": "compressor",
+   "line": "vox_backing_hi · Compressor: off → 3.5:1 @ -20 dB, 8/120 ms",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "loudness_range",
+     "measured": -1.59,
+     "hit": true,
+     "expected": {
+      "max_change_db": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_2f7e8a4b",
+   "track": "vox_backing_l",
+   "path": "compressor",
+   "line": "vox_backing_l · Compressor: off → 3.5:1 @ -21 dB, 8/120 ms",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "loudness_range",
+     "measured": -3.78,
+     "hit": true,
+     "expected": {
+      "max_change_db": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_9c00d552",
+   "track": "vox_backing_lo_l",
+   "path": "compressor",
+   "line": "vox_backing_lo_l · Compressor: off → 3.5:1 @ -23 dB, 8/120 ms",
+   "badge": "missed",
+   "verification": [
+    {
+     "metric": "loudness_range",
+     "measured": 5.63,
+     "hit": false,
+     "expected": {
+      "max_change_db": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_128de9f5",
+   "track": "vox_backing_lo_r",
+   "path": "compressor",
+   "line": "vox_backing_lo_r · Compressor: off → 3.5:1 @ -22 dB, 8/120 ms",
+   "badge": "missed",
+   "verification": [
+    {
+     "metric": "loudness_range",
+     "measured": 7.62,
+     "hit": false,
+     "expected": {
+      "max_change_db": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_b45f1dff",
+   "track": "vox_backing_r",
+   "path": "compressor",
+   "line": "vox_backing_r · Compressor: off → 3.5:1 @ -21 dB, 8/120 ms",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "loudness_range",
+     "measured": -3.93,
+     "hit": true,
+     "expected": {
+      "max_change_db": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_e756e99a",
+   "track": "vox_backing_response",
+   "path": "compressor",
+   "line": "vox_backing_response · Compressor: off → 5:1 @ -31 dB, 8/120 ms",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "loudness_range",
+     "measured": -5.11,
+     "hit": true,
+     "expected": {
+      "max_change_db": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_776177eb",
+   "track": "vox_lead",
+   "path": "compressor",
+   "line": "vox_lead · Compressor: off → 3.5:1 @ -21 dB, 8/120 ms",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "loudness_range",
+     "measured": -3.49,
+     "hit": true,
+     "expected": {
+      "max_change_db": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_b91970bd",
+   "track": "guitar_acoustic",
+   "path": "pan",
+   "line": "guitar_acoustic · Pan: C → L40",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_556a650c",
+   "track": "ukelele",
+   "path": "pan",
+   "line": "ukelele · Pan: C → R40",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_6bd2751e",
+   "track": "guitar_electric_background",
+   "path": "pan",
+   "line": "guitar_electric_background · Pan: C → L40",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_b360355e",
+   "track": "guitar_electric_intro",
+   "path": "pan",
+   "line": "guitar_electric_intro · Pan: C → R40",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_36f280f8",
+   "track": "guitar_electric_octaves",
+   "path": "pan",
+   "line": "guitar_electric_octaves · Pan: C → L70",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_88c23975",
+   "track": "guitar_electric_octaves_2",
+   "path": "pan",
+   "line": "guitar_electric_octaves_2 · Pan: C → R70",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_4b9c01a7",
+   "track": "guitar_electric_rhythm_2_l",
+   "path": "pan",
+   "line": "guitar_electric_rhythm_2_l · Pan: C → L20",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_8f7ccf5e",
+   "track": "guitar_electric_rhythm_2_r",
+   "path": "pan",
+   "line": "guitar_electric_rhythm_2_r · Pan: C → R20",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_a089ec79",
+   "track": "vox_backing_c",
+   "path": "pan",
+   "line": "vox_backing_c · Pan: C → L40",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_b9012abd",
+   "track": "vox_backing_hi",
+   "path": "pan",
+   "line": "vox_backing_hi · Pan: C → R40",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_061eb4cc",
+   "track": "vox_backing_l",
+   "path": "pan",
+   "line": "vox_backing_l · Pan: C → L70",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_d8e8c8d5",
+   "track": "vox_backing_lo_l",
+   "path": "pan",
+   "line": "vox_backing_lo_l · Pan: C → R70",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_8882d443",
+   "track": "vox_backing_lo_r",
+   "path": "pan",
+   "line": "vox_backing_lo_r · Pan: C → L20",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_6489bf95",
+   "track": "vox_backing_outro",
+   "path": "pan",
+   "line": "vox_backing_outro · Pan: C → R20",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_7e879404",
+   "track": "drums_overheads",
+   "path": "reverb_send",
+   "line": "drums_overheads · Reverb send: 0.00 → 0.05",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_f8d0d7f4",
+   "track": "drums_snare",
+   "path": "reverb_send",
+   "line": "drums_snare · Reverb send: 0.00 → 0.08",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_36121d64",
+   "track": "drums_snare_2",
+   "path": "reverb_send",
+   "line": "drums_snare_2 · Reverb send: 0.00 → 0.08",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_3ae30a9b",
+   "track": "drums_toms",
+   "path": "reverb_send",
+   "line": "drums_toms · Reverb send: 0.00 → 0.04",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_6494ad98",
+   "track": "guitar_acoustic",
+   "path": "reverb_send",
+   "line": "guitar_acoustic · Reverb send: 0.00 → 0.10",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_a521a071",
+   "track": "guitar_electric_background",
+   "path": "reverb_send",
+   "line": "guitar_electric_background · Reverb send: 0.00 → 0.08",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_4a608aec",
+   "track": "guitar_electric_intro",
+   "path": "reverb_send",
+   "line": "guitar_electric_intro · Reverb send: 0.00 → 0.08",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_193e357f",
+   "track": "guitar_electric_octaves",
+   "path": "reverb_send",
+   "line": "guitar_electric_octaves · Reverb send: 0.00 → 0.08",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_7c75232f",
+   "track": "guitar_electric_octaves_2",
+   "path": "reverb_send",
+   "line": "guitar_electric_octaves_2 · Reverb send: 0.00 → 0.08",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_098e2be5",
+   "track": "guitar_electric_rhythm_2_l",
+   "path": "reverb_send",
+   "line": "guitar_electric_rhythm_2_l · Reverb send: 0.00 → 0.08",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_308132b7",
+   "track": "guitar_electric_rhythm_2_r",
+   "path": "reverb_send",
+   "line": "guitar_electric_rhythm_2_r · Reverb send: 0.00 → 0.08",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_9edd1c98",
+   "track": "guitar_electric_rhythm_l",
+   "path": "reverb_send",
+   "line": "guitar_electric_rhythm_l · Reverb send: 0.00 → 0.08",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_b90a7505",
+   "track": "guitar_electric_rhythm_r",
+   "path": "reverb_send",
+   "line": "guitar_electric_rhythm_r · Reverb send: 0.00 → 0.08",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_e959d218",
+   "track": "guitar_electric_solo",
+   "path": "reverb_send",
+   "line": "guitar_electric_solo · Reverb send: 0.00 → 0.08",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_90909df7",
+   "track": "guitar_electric_solo_harmony",
+   "path": "reverb_send",
+   "line": "guitar_electric_solo_harmony · Reverb send: 0.00 → 0.08",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_abac034a",
+   "track": "keys_piano",
+   "path": "reverb_send",
+   "line": "keys_piano · Reverb send: 0.00 → 0.12",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_e2502cb8",
+   "track": "perc_clap_1",
+   "path": "reverb_send",
+   "line": "perc_clap_1 · Reverb send: 0.00 → 0.04",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_ff46c9ab",
+   "track": "perc_clap_2",
+   "path": "reverb_send",
+   "line": "perc_clap_2 · Reverb send: 0.00 → 0.04",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_71242ef3",
+   "track": "perc_clap_3",
+   "path": "reverb_send",
+   "line": "perc_clap_3 · Reverb send: 0.00 → 0.04",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_75a42e05",
+   "track": "perc_clap_4",
+   "path": "reverb_send",
+   "line": "perc_clap_4 · Reverb send: 0.00 → 0.04",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_34b2fb17",
+   "track": "perc_clap_5",
+   "path": "reverb_send",
+   "line": "perc_clap_5 · Reverb send: 0.00 → 0.04",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_84118e01",
+   "track": "perc_clap_6",
+   "path": "reverb_send",
+   "line": "perc_clap_6 · Reverb send: 0.00 → 0.04",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_7e9a37a7",
+   "track": "perc_clap_sample",
+   "path": "reverb_send",
+   "line": "perc_clap_sample · Reverb send: 0.00 → 0.04",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_bfb83b6a",
+   "track": "ukelele",
+   "path": "reverb_send",
+   "line": "ukelele · Reverb send: 0.00 → 0.10",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_6644cba9",
+   "track": "vox_backing_c",
+   "path": "reverb_send",
+   "line": "vox_backing_c · Reverb send: 0.00 → 0.18",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_7d780eb9",
+   "track": "vox_backing_hi",
+   "path": "reverb_send",
+   "line": "vox_backing_hi · Reverb send: 0.00 → 0.18",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_b37a60a0",
+   "track": "vox_backing_l",
+   "path": "reverb_send",
+   "line": "vox_backing_l · Reverb send: 0.00 → 0.18",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_52502c70",
+   "track": "vox_backing_lo_l",
+   "path": "reverb_send",
+   "line": "vox_backing_lo_l · Reverb send: 0.00 → 0.18",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_8509a539",
+   "track": "vox_backing_lo_r",
+   "path": "reverb_send",
+   "line": "vox_backing_lo_r · Reverb send: 0.00 → 0.18",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_ffedb666",
+   "track": "vox_backing_outro",
+   "path": "reverb_send",
+   "line": "vox_backing_outro · Reverb send: 0.00 → 0.18",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_4dcb3475",
+   "track": "vox_backing_r",
+   "path": "reverb_send",
+   "line": "vox_backing_r · Reverb send: 0.00 → 0.18",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_98302bec",
+   "track": "vox_backing_response",
+   "path": "reverb_send",
+   "line": "vox_backing_response · Reverb send: 0.00 → 0.18",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_98dc2b74",
+   "track": "vox_lead",
+   "path": "reverb_send",
+   "line": "vox_lead · Reverb send: 0.00 → 0.12",
+   "badge": null,
+   "verification": []
+  },
+  {
+   "id": "op_e3bf98fb",
+   "track": "bass",
+   "path": "gain_db",
+   "line": "bass · Fader: +0.0 dB → -4.1 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -2.08,
+     "hit": true,
+     "expected": {
+      "group": "bass",
+      "range": [
+       -2.69,
+       -1.6
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_c4a2933e",
+   "track": "drums_kick",
+   "path": "gain_db",
+   "line": "drums_kick · Fader: +0.0 dB → -1.0 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -2.97,
+     "hit": true,
+     "expected": {
+      "group": "kick",
+      "range": [
+       -3.64,
+       -2.19
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_a58d043a",
+   "track": "drums_overheads",
+   "path": "gain_db",
+   "line": "drums_overheads · Fader: +0.0 dB → -3.4 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -10.14,
+     "hit": true,
+     "expected": {
+      "group": "cymbals",
+      "range": [
+       -11.42,
+       -9.41
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_b8d360d4",
+   "track": "drums_snare",
+   "path": "gain_db",
+   "line": "drums_snare · Fader: +0.0 dB → -6.3 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -5.3,
+     "hit": true,
+     "expected": {
+      "group": "snare",
+      "range": [
+       -6.73,
+       -4.98
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_8aa9fa6c",
+   "track": "drums_snare_2",
+   "path": "gain_db",
+   "line": "drums_snare_2 · Fader: +0.0 dB → -10.4 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -5.3,
+     "hit": true,
+     "expected": {
+      "group": "snare",
+      "range": [
+       -6.73,
+       -4.98
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_37106466",
+   "track": "drums_toms",
+   "path": "gain_db",
+   "line": "drums_toms · Fader: +0.0 dB → -19.9 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -12.12,
+     "hit": true,
+     "expected": {
+      "group": "drums_other",
+      "range": [
+       -15.33,
+       -11.48
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_d3d022a5",
+   "track": "guitar_acoustic",
+   "path": "gain_db",
+   "line": "guitar_acoustic · Fader: +0.0 dB → -9.1 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -1.09,
+     "hit": true,
+     "expected": {
+      "group": "guitars",
+      "range": [
+       -1.44,
+       -0.11
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_7c3166e5",
+   "track": "guitar_electric_background",
+   "path": "gain_db",
+   "line": "guitar_electric_background · Fader: +0.0 dB → -10.8 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -1.09,
+     "hit": true,
+     "expected": {
+      "group": "guitars",
+      "range": [
+       -1.44,
+       -0.11
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_fe28f073",
+   "track": "guitar_electric_intro",
+   "path": "gain_db",
+   "line": "guitar_electric_intro · Fader: +0.0 dB → -5.2 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -1.09,
+     "hit": true,
+     "expected": {
+      "group": "guitars",
+      "range": [
+       -1.44,
+       -0.11
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_78c7ef0e",
+   "track": "guitar_electric_octaves",
+   "path": "gain_db",
+   "line": "guitar_electric_octaves · Fader: +0.0 dB → -2.1 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -1.09,
+     "hit": true,
+     "expected": {
+      "group": "guitars",
+      "range": [
+       -1.44,
+       -0.11
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_e85be6ad",
+   "track": "guitar_electric_octaves_2",
+   "path": "gain_db",
+   "line": "guitar_electric_octaves_2 · Fader: +0.0 dB → -2.2 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -1.09,
+     "hit": true,
+     "expected": {
+      "group": "guitars",
+      "range": [
+       -1.44,
+       -0.11
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_baf3cdda",
+   "track": "guitar_electric_rhythm_2_l",
+   "path": "gain_db",
+   "line": "guitar_electric_rhythm_2_l · Fader: +0.0 dB → -4.4 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -1.09,
+     "hit": true,
+     "expected": {
+      "group": "guitars",
+      "range": [
+       -1.44,
+       -0.11
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_d609cf72",
+   "track": "guitar_electric_rhythm_2_r",
+   "path": "gain_db",
+   "line": "guitar_electric_rhythm_2_r · Fader: +0.0 dB → -3.4 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -1.09,
+     "hit": true,
+     "expected": {
+      "group": "guitars",
+      "range": [
+       -1.44,
+       -0.11
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_1317bc15",
+   "track": "guitar_electric_rhythm_l",
+   "path": "gain_db",
+   "line": "guitar_electric_rhythm_l · Fader: +0.0 dB → -8.8 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -1.09,
+     "hit": true,
+     "expected": {
+      "group": "guitars",
+      "range": [
+       -1.44,
+       -0.11
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_ed4c314a",
+   "track": "guitar_electric_rhythm_r",
+   "path": "gain_db",
+   "line": "guitar_electric_rhythm_r · Fader: +0.0 dB → -8.6 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -1.09,
+     "hit": true,
+     "expected": {
+      "group": "guitars",
+      "range": [
+       -1.44,
+       -0.11
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_3b7747b8",
+   "track": "guitar_electric_solo",
+   "path": "gain_db",
+   "line": "guitar_electric_solo · Fader: +0.0 dB → -5.4 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -1.09,
+     "hit": true,
+     "expected": {
+      "group": "guitars",
+      "range": [
+       -1.44,
+       -0.11
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_4302a61f",
+   "track": "guitar_electric_solo_harmony",
+   "path": "gain_db",
+   "line": "guitar_electric_solo_harmony · Fader: +0.0 dB → -7.4 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -1.09,
+     "hit": true,
+     "expected": {
+      "group": "guitars",
+      "range": [
+       -1.44,
+       -0.11
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_95178a09",
+   "track": "keys_piano",
+   "path": "gain_db",
+   "line": "keys_piano · Fader: +0.0 dB → -6.5 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -14.93,
+     "hit": true,
+     "expected": {
+      "group": "keys",
+      "range": [
+       -19.63,
+       -12.3
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_1110b465",
+   "track": "perc_clap_1",
+   "path": "gain_db",
+   "line": "perc_clap_1 · Fader: +0.0 dB → -16.5 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -12.12,
+     "hit": true,
+     "expected": {
+      "group": "drums_other",
+      "range": [
+       -15.33,
+       -11.48
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_b4c6fb9d",
+   "track": "perc_clap_2",
+   "path": "gain_db",
+   "line": "perc_clap_2 · Fader: +0.0 dB → -14.5 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -12.12,
+     "hit": true,
+     "expected": {
+      "group": "drums_other",
+      "range": [
+       -15.33,
+       -11.48
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_eaceebb5",
+   "track": "perc_clap_3",
+   "path": "gain_db",
+   "line": "perc_clap_3 · Fader: +0.0 dB → -14.2 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -12.12,
+     "hit": true,
+     "expected": {
+      "group": "drums_other",
+      "range": [
+       -15.33,
+       -11.48
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_ddea7492",
+   "track": "perc_clap_4",
+   "path": "gain_db",
+   "line": "perc_clap_4 · Fader: +0.0 dB → -19.8 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -12.12,
+     "hit": true,
+     "expected": {
+      "group": "drums_other",
+      "range": [
+       -15.33,
+       -11.48
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_71957d5f",
+   "track": "perc_clap_5",
+   "path": "gain_db",
+   "line": "perc_clap_5 · Fader: +0.0 dB → -15.8 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -12.12,
+     "hit": true,
+     "expected": {
+      "group": "drums_other",
+      "range": [
+       -15.33,
+       -11.48
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_fd4b4dbe",
+   "track": "perc_clap_6",
+   "path": "gain_db",
+   "line": "perc_clap_6 · Fader: +0.0 dB → -15.1 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -12.12,
+     "hit": true,
+     "expected": {
+      "group": "drums_other",
+      "range": [
+       -15.33,
+       -11.48
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_ec071007",
+   "track": "perc_clap_sample",
+   "path": "gain_db",
+   "line": "perc_clap_sample · Fader: +0.0 dB → -22.3 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -12.12,
+     "hit": true,
+     "expected": {
+      "group": "drums_other",
+      "range": [
+       -15.33,
+       -11.48
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_19c45184",
+   "track": "ukelele",
+   "path": "gain_db",
+   "line": "ukelele · Fader: +0.0 dB → -10.8 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -1.09,
+     "hit": true,
+     "expected": {
+      "group": "guitars",
+      "range": [
+       -1.44,
+       -0.11
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_809951b1",
+   "track": "vox_backing_c",
+   "path": "gain_db",
+   "line": "vox_backing_c · Fader: +0.0 dB → -11.9 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -3.46,
+     "hit": true,
+     "expected": {
+      "group": "backing_vocals",
+      "range": [
+       -5.01,
+       -2.68
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_28fdd6cf",
+   "track": "vox_backing_hi",
+   "path": "gain_db",
+   "line": "vox_backing_hi · Fader: +0.0 dB → -14.6 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -3.46,
+     "hit": true,
+     "expected": {
+      "group": "backing_vocals",
+      "range": [
+       -5.01,
+       -2.68
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_c73fb0f7",
+   "track": "vox_backing_l",
+   "path": "gain_db",
+   "line": "vox_backing_l · Fader: +0.0 dB → -11.6 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -3.46,
+     "hit": true,
+     "expected": {
+      "group": "backing_vocals",
+      "range": [
+       -5.01,
+       -2.68
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_97f8a233",
+   "track": "vox_backing_lo_l",
+   "path": "gain_db",
+   "line": "vox_backing_lo_l · Fader: +0.0 dB → -10.5 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -3.46,
+     "hit": true,
+     "expected": {
+      "group": "backing_vocals",
+      "range": [
+       -5.01,
+       -2.68
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_d6eee653",
+   "track": "vox_backing_lo_r",
+   "path": "gain_db",
+   "line": "vox_backing_lo_r · Fader: +0.0 dB → -11.3 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -3.46,
+     "hit": true,
+     "expected": {
+      "group": "backing_vocals",
+      "range": [
+       -5.01,
+       -2.68
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_3ffb7a0d",
+   "track": "vox_backing_outro",
+   "path": "gain_db",
+   "line": "vox_backing_outro · Fader: +0.0 dB → -7.1 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -3.46,
+     "hit": true,
+     "expected": {
+      "group": "backing_vocals",
+      "range": [
+       -5.01,
+       -2.68
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_1ec7a183",
+   "track": "vox_backing_r",
+   "path": "gain_db",
+   "line": "vox_backing_r · Fader: +0.0 dB → -11.3 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -3.46,
+     "hit": true,
+     "expected": {
+      "group": "backing_vocals",
+      "range": [
+       -5.01,
+       -2.68
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_c1d6b880",
+   "track": "vox_backing_response",
+   "path": "gain_db",
+   "line": "vox_backing_response · Fader: +0.0 dB → -3.5 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -3.46,
+     "hit": true,
+     "expected": {
+      "group": "backing_vocals",
+      "range": [
+       -5.01,
+       -2.68
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "op_28906cf6",
+   "track": "vox_lead",
+   "path": "gain_db",
+   "line": "vox_lead · Fader: +0.0 dB → +0.8 dB",
+   "badge": "measured",
+   "verification": [
+    {
+     "metric": "group_level",
+     "measured": -0.31,
+     "hit": true,
+     "expected": {
+      "group": "lead_vocal",
+      "range": [
+       -1.0,
+       1.0
+      ],
+      "shifts": {},
+      "tol": 0.5
+     }
+    }
+   ]
+  }
+ ],
+ "measured": {
+  "ops": 129,
+  "with_check": 78,
+  "measured": 68,
+  "missed": 10,
+  "share_of_checked": 0.872,
+  "share_of_all": 0.527
+ },
+ "summary_text": "No specific mix intent was provided, so the plan keeps the rule-based balance targets intact and sets vox_lead as the focus track. The main issue in the measurements is that vox_lead sits well below its typical range at -12.4 LU, quieter than the bass and several backing vocals, while most drums, guitars, keys, and percussion tracks are also under their target ranges. Letting the baseline mix bring tracks into their standard ranges alongside high-pass filtering and backing vocal de-essing will restore clarity and vocal leadership.",
+ "case": "T6",
+ "run": 1,
+ "error": null,
+ "timings": {
+  "upload_and_analysis_s": 55.84,
+  "automix_s": 107.14
+ },
+ "wall_s": 163.1,
+ "llm_problems": [],
+ "trace_files": [
+  "evals/results/exp2/T6/trace_automix_tr_9ec87ddb.json"
+ ],
+ "evidence_dir": "evals/results/exp2/T6",
+ "score": "Partial"
+}

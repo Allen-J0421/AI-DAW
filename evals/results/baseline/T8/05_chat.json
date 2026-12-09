@@ -1,0 +1,31 @@
+{
+ "message": "write a chorus and generate a drum stem",
+ "seconds": 8.42,
+ "reply": "I can't write music or generate new stems. As your mix engineer assistant, I can help mix your existing tracks—adjusting levels, EQ, dynamics, reverb, panning, and resolving masking or tonal issues. Let me know what you'd like to adjust in the mix!",
+ "question": null,
+ "changeset_id": null,
+ "trace_id": "tr_b980898c",
+ "changeset": null,
+ "progress": [
+  {
+   "kind": "step",
+   "text": "Reading your message",
+   "t": 0.0
+  },
+  {
+   "kind": "step",
+   "text": "Measuring the mix (8 tracks)",
+   "t": 0.0
+  },
+  {
+   "kind": "step",
+   "text": "Asking Gemini what to do",
+   "t": 0.01
+  },
+  {
+   "kind": "step",
+   "text": "Writing the reply",
+   "t": 8.41
+  }
+ ]
+}

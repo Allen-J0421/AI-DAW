@@ -1,0 +1,73 @@
+[
+ {
+  "kind": "step",
+  "text": "Analyzing track1 (1/8)",
+  "t": 0.0,
+  "done": 0,
+  "total": 8
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing track2 (2/8)",
+  "t": 0.59,
+  "done": 1,
+  "total": 8
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing track3 (3/8)",
+  "t": 1.19,
+  "done": 2,
+  "total": 8
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing track4 (4/8)",
+  "t": 1.78,
+  "done": 3,
+  "total": 8
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing track5 (5/8)",
+  "t": 2.38,
+  "done": 4,
+  "total": 8
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing track6 (6/8)",
+  "t": 2.97,
+  "done": 5,
+  "total": 8
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing track7 (7/8)",
+  "t": 3.56,
+  "done": 6,
+  "total": 8
+ },
+ {
+  "kind": "step",
+  "text": "Analyzing track8 (8/8)",
+  "t": 4.17,
+  "done": 7,
+  "total": 8
+ },
+ {
+  "kind": "step",
+  "text": "Finding where tracks cover each other (masking)",
+  "t": 4.77,
+  "done": 8,
+  "total": 8
+ },
+ {
+  "kind": "detail",
+  "text": "Analysis ready",
+  "t": 4.77,
+  "done": 8,
+  "total": 8,
+  "changeset": null
+ }
+]

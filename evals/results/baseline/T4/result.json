@@ -1,0 +1,41 @@
+{
+ "pid": "p_37868403",
+ "checks": [
+  {
+   "name": "calls ask_user, OR <= 3 changes each <= 3 dB with an explanation",
+   "ok": true,
+   "detail": "asked: What would you like to improve in the mix (which track or what sound issue)?"
+  }
+ ],
+ "reply": "What would you like to improve in the mix (which track or what sound issue)?",
+ "question": {
+  "question": "What would you like to improve in the mix (which track or what sound issue)?",
+  "options": [
+   "Clean up mud/low-end build-up",
+   "Make the lead vocal stand out more",
+   "Brighten or fix harshness/sibilance",
+   "Adjust overall balance or space (reverb)"
+  ]
+ },
+ "tools": [
+  "get_measurements",
+  "ask_user"
+ ],
+ "changes": [],
+ "case": "T4",
+ "run": 1,
+ "error": null,
+ "timings": {
+  "upload_and_analysis_s": 5.29,
+  "setup_automix_s": 10.83,
+  "chat_s": 5.1
+ },
+ "wall_s": 21.2,
+ "llm_problems": [],
+ "trace_files": [
+  "evals/results/baseline/T4/trace_setup_automix_tr_f5cb2737.json",
+  "evals/results/baseline/T4/trace_chat_tr_e5f75f66.json"
+ ],
+ "evidence_dir": "evals/results/baseline/T4",
+ "score": "Pass"
+}

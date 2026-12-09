@@ -1,0 +1,10 @@
+{
+ "vox_lead": "lead_vocal",
+ "drums_kick": "kick",
+ "drums_snare": "snare",
+ "drums_overheads": "overheads",
+ "bass": "bass",
+ "guitar_electric_rhythm_l": "electric_guitar",
+ "guitar_electric_rhythm_r": "electric_guitar",
+ "keys_synth_lo": "keys"
+}
